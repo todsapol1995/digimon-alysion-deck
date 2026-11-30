@@ -40,13 +40,13 @@ const DECKS = {
       "BD3-007": 1, "BT2-065": 2, "BT2-066": 1, "BT3-072": 2, "BT3-073": 1,
       "BD3-008": 2, "BT2-089": 2,
       "BT2-106": 1, "BT3-106": 2, "BT4-096": 1, "BD3-009": 3 } },
-  Purple: { name: "Purple Myotismon Recursion", arch: ["MaloMyotismon", "Plutomon", "Beelzemon"], egg: { "BT3-006": 4, "BT2-007": 1 },
-    main: { "BT2-068": 3, "BT2-069": 4, "BT2-070": 4, "BT3-079": 1, "ST6-04": 2,
-      "BT2-074": 3, "ST6-08": 2, "BT2-072": 4, "BT3-080": 1,
+  Purple: { name: "Purple MetalGarurumon (Option Burst)", arch: ["MetalGarurumon"], egg: { "BT3-006": 4, "BT4-006": 1 },
+    main: { "BT2-069": 4, "ST6-04": 3, "BT3-077": 2, "BT2-070": 2, "ST6-03": 2,
+      "BT2-074": 3, "ST6-08": 3, "ST6-06": 4, "BT2-072": 1,
+      "BT3-088": 2, "BT2-075": 3, "BT3-085": 1, "ST6-11": 2,
+      "P-027": 4, "BT4-087": 2, "BT2-081": 1, "BT2-083": 1,
       "BT2-090": 3,
-      "BD2-006": 2, "BT2-075": 3, "BT3-088": 2, "BT3-085": 1,
-      "BT2-079": 1, "BT2-111": 3, "BT4-087": 1, "BT2-083": 1,
-      "BT4-111": 2, "BT2-108": 1, "ST6-16": 2, "BT2-110": 2, "ST6-15": 2 } },
+      "ST6-16": 3, "ST6-15": 2, "BT2-110": 2 } },
 };
 module.exports = DECKS;
 if (require.main === module) {
