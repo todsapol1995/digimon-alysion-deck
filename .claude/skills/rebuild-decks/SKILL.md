@@ -72,3 +72,6 @@ description: จัดเด็คแนะนำใหม่จากการ�
 - ถ้าเป็น git repo: commit `tools/decks.js tools/report.js data/recommended.json เด็คแนะนำ.md` แล้ว `git push` ไป `main`
   → GitHub Actions deploy เว็บใหม่เอง (~2 นาที) — **ห้าม commit `data/collection.json` ที่ไม่ได้ pull มาล่าสุด** (จะทับที่ผู้ใช้แก้บนเว็บ)
 - ถ้ามีกติกาหรือข้อสังเกตใหม่ที่ควรจำ ให้อัปเดตหัวข้อ "เด็คแนะนำ" ใน CLAUDE.md
+
+## หมายเหตุ: รายการคราฟเพิ่ม (ups) ต้องแก้ตามด้วย
+- เมื่อผู้ใช้ได้/คราฟการ์ดที่อยู่ใน `ups` ของ NOTES (report.js) แล้ว ต้องเอาออกหรือลดจำนวน + แก้ `upsNote` — `report.js` จะขึ้น `WARN` ถ้า มีอยู่ + คราฟเพิ่ม เกิน 4 (หรือ 1 ถ้าถูกจำกัด)

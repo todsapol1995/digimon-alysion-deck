@@ -751,19 +751,19 @@
    "weak": "ตัวบอสส่วนใหญ่มีใบเดียว (VenomMyotismon 2) → ต้องพึ่งการวนจาก trash; Matt มี 2 ใบ (เด็คชุมชนใส่ 3–4); Digimon ส่วนใหญ่ DP ต่ำ ถ้าคู่แข่งไม่ยอมแลกตัว Retaliation จะไม่ได้ทำงาน",
    "ups": [
     [
-     "BT3-006",
-     3
-    ],
-    [
      "BT2-090",
      1
     ],
     [
      "BT3-092",
      1
+    ],
+    [
+     "BT3-079",
+     3
     ]
    ],
-   "upsNote": "DemiMeramon (ไข่ จั่วเมื่อตาย) ใส่ 76% ของเด็คม่วงทั้งหมด, Matt ใส่ 83% ของเด็คสายนี้ (Gabumon BT2-069 ×3 และ Death Claw ×2 มีครบแล้ว), MaloMyotismon เข้ากับ Arukenimon/Mummymon ที่คุณมีอยู่ — ถ้าได้ MaloMyotismon แล้วค่อยใส่ Immortal Vampire กลับ (ตอนนี้เอาออก: ใช้ 8 memory แต่ Myotismon ส่วนใหญ่ราคาลงแค่ 6–7 และไม่ได้ effect ตอนวิวัฒน์). งบเยอะ: Lilithmon ×3 (2,400 CP)"
+   "upsNote": "DemiMeramon ครบ 4 ใบแล้ว (คราฟ 2026-11-30). Tsukaimon BT3-079 ×3 (120 CP, ใส่ 71% ของเด็คสายนี้: ตายแล้วได้ memory) ถูกและคุ้ม, Matt ใส่ 83% ของเด็คสายนี้ (Gabumon BT2-069 ×3 และ Death Claw ×2 มีครบแล้ว), MaloMyotismon เข้ากับ Arukenimon/Mummymon ที่คุณมีอยู่ — ถ้าได้ MaloMyotismon แล้วค่อยใส่ Immortal Vampire กลับ (ตอนนี้เอาออก: ใช้ 8 memory แต่ Myotismon ส่วนใหญ่ราคาลงแค่ 6–7 และไม่ได้ effect ตอนวิวัฒน์). งบเยอะ: Lilithmon ×3 (2,400 CP)"
   }
  ]
 }

@@ -40,8 +40,8 @@ const NOTES = {
   Purple: {
     plan: "วนซากจาก trash: Digi-Egg DemiMeramon ×4 (★ คราฟครบ 4 ใบ 2026-11-30 แทน Pagumon 2 + Yaamon 1 — ทัวร์นาเมนต์ใส่ 4 ใบเป็นหลัก; inherit ตัวเราถูกลบ = จั่ว 1 ทิ้ง 1 เติม trash) + Pagumon ×1. ตัว Lv3 ส่วนใหญ่มี On Deletion (จั่ว/ได้ memory/ทิ้งการ์ดลง trash; Tsukaimon ตายแล้วได้ memory, Gazimon ×2 กันคู่แข่งเพิ่ม memory — ★ ใส่ 41% ของเด็คม่วง ส่วนใหญ่ 2 ใบ, ใบที่ 2 ได้ 2026-11-29 แทน Gabumon BT4-076) → Night Raid ×2 เรียก Lv3 กลับจาก trash ฟรี (2 memory; ใบที่ 2 แทน Necrophobia — 2026-11-30 ตามสถิติรวม Alysion + ทัวร์นาเมนต์: Night Raid ใส่ 4 ใบเป็นหลักในทัวร์นาเมนต์ ส่วน Necrophobia แทบไม่มีใครใช้), Anubismon ×2 (Lv6 วิวัฒน์ถูกแค่ 3) ลง Lv3 จาก trash ฟรีตอนวิวัฒน์. Vilemon ×4 (Blocker; 2 ใบแทน Devimon BT4-081 — 2026-11-30 ตามสถิติรวม Alysion + ทัวร์นาเมนต์) / Saberdramon ×2 / Garurumon BT2-073 ×2 (inherit: ตัวเราตาย = ได้ memory — เข้ากับ Death Claw และการแลกตัวด้วย Retaliation). Lv5: Myotismon BD2-006 ×3 ลบ Lv3 ตอนวิวัฒน์ + inherit Retaliation, Myotismon BT2-075 ×2 (★ วิวัฒน์แค่ 2 — และชื่อ Myotismon ไว้ต่อสาย MaloMyotismon/Immortal Vampire ภายหลัง), LadyDevimon ×2 (ใส่ 55% ของเด็คม่วง: จั่ว 2 ทิ้ง 2 เติม trash + inherit ใช้ Option แล้วลบ Lv3), SkullMeramon ×1 (แทน Cerberusmon — 2026-11-30 ตามสถิติรวม Alysion + ทัวร์นาเมนต์). ตัวจบ VenomMyotismon / Beelzemon (Impmon วิวัฒน์ได้ถูกเมื่อ trash ≥10) / Plutomon / Millenniummon (ส่งตัวคู่แข่งลงใต้เด็ค, ตายแล้วเกิดใหม่). Matt Ishida ×2 ตั้ง memory เป็น 3 ทุกเทิร์น + ดึงการ์ดม่วง/Option กลับจาก trash, Jack Raid ×4 (ใช้ 0 memory) ได้ memory ตามจำนวน trash — ต้นเกมใช้ไม่ได้ แต่ราว T6 trash ถึง ~10 ใบ (การ์ดที่โดนตี security + ตัวที่ตาย) แล้วจะคุ้มมาก; ใส่ 64% ของเด็คม่วง ส่วนใหญ่ 4 ใบ, Gabumon BT2-069 ×3 (ตัวเริ่มที่ดีที่สุดของสี ตายแล้วจั่ว 2 ทิ้ง 1 = เติม trash ไปด้วย). Death Claw ×2 (1 memory) สละตัวเราเองเพื่อลบตัว Lv.4 ลงมาของคู่แข่ง — สละ Gabumon/Impmon/Tapirmon แล้วได้ On Deletion (จั่ว/ลง trash) เป็นของแถม และยังมี Security effect ลบตัว Lv.4 ลงมาด้วย. Trump Sword ×2 (7 memory) ลบตัวคู่แข่งที่ยังไม่ suspend ได้ทุกเลเวล — ตัวเดียวในเด็คที่จัดการบอส Lv.6 ได้ (เด็คม่วงชุมชนที่ใส่ ส่วนใหญ่ใส่ 2–3 ใบ; ที่ใส่ 1 ใบคือมี Hell's Gate ด้วย ซึ่งเรายังไม่มี)",
     weak: "ตัวบอสส่วนใหญ่มีใบเดียว (VenomMyotismon 2) → ต้องพึ่งการวนจาก trash; Matt มี 2 ใบ (เด็คชุมชนใส่ 3–4); Digimon ส่วนใหญ่ DP ต่ำ ถ้าคู่แข่งไม่ยอมแลกตัว Retaliation จะไม่ได้ทำงาน",
-    ups: [["BT3-006", 3], ["BT2-090", 1], ["BT3-092", 1]],
-    upsNote: "DemiMeramon (ไข่ จั่วเมื่อตาย) ใส่ 76% ของเด็คม่วงทั้งหมด, Matt ใส่ 83% ของเด็คสายนี้ (Gabumon BT2-069 ×3 และ Death Claw ×2 มีครบแล้ว), MaloMyotismon เข้ากับ Arukenimon/Mummymon ที่คุณมีอยู่ — ถ้าได้ MaloMyotismon แล้วค่อยใส่ Immortal Vampire กลับ (ตอนนี้เอาออก: ใช้ 8 memory แต่ Myotismon ส่วนใหญ่ราคาลงแค่ 6–7 และไม่ได้ effect ตอนวิวัฒน์). งบเยอะ: Lilithmon ×3 (2,400 CP)",
+    ups: [["BT2-090", 1], ["BT3-092", 1], ["BT3-079", 3]],
+    upsNote: "DemiMeramon ครบ 4 ใบแล้ว (คราฟ 2026-11-30). Tsukaimon BT3-079 ×3 (120 CP, ใส่ 71% ของเด็คสายนี้: ตายแล้วได้ memory) ถูกและคุ้ม, Matt ใส่ 83% ของเด็คสายนี้ (Gabumon BT2-069 ×3 และ Death Claw ×2 มีครบแล้ว), MaloMyotismon เข้ากับ Arukenimon/Mummymon ที่คุณมีอยู่ — ถ้าได้ MaloMyotismon แล้วค่อยใส่ Immortal Vampire กลับ (ตอนนี้เอาออก: ใช้ 8 memory แต่ Myotismon ส่วนใหญ่ราคาลงแค่ 6–7 และไม่ได้ effect ตอนวิวัฒน์). งบเยอะ: Lilithmon ×3 (2,400 CP)",
   },
 };
 const kind = (c) => c.type === "Digi-Egg" ? "Digi-Egg" : c.type === "Digimon" ? "Lv." + c.level : c.type;
@@ -63,6 +63,9 @@ for (const [col, d] of Object.entries(DECKS)) {
   md += `**คราฟเพิ่ม (คุ้มสุด):**\n\n`;
   for (const [id, n] of N.ups) {
     const c = C[id], v = (price[c.rarity] || 0) * n, isCoin = c.rarity === "P";
+    // "craft n more" must still make sense with the current collection (e.g. card already crafted → stale suggestion)
+    const lim = c.restriction ? 1 : 4;
+    if ((COLL.cards[id] || 0) + n > lim) console.warn(`WARN ${col}: คราฟเพิ่ม ${id} ${c.name} ×${n} แต่มีแล้ว ${COLL.cards[id] || 0} (เกิน ${lim}) — แก้ ups/upsNote ใน NOTES`);
     isCoin ? (coin += v) : (cp += v);
     md += `- ${n}× ${id} ${c.name} (${c.rarity}) — ${v.toLocaleString()} ${isCoin ? "coin" : "CP"}\n`;
   }
