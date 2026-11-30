@@ -7,6 +7,7 @@ import path from "node:path";
 const LIST_URL = "https://digimonmeta.com/deck-list/";
 export const META_AHEAD = 3;      // keep decks up to this many packs ahead of the game
 const MAX_AGE = 20 * 3600 * 1000; // sync once a day (a little less, so the hourly run never drifts past a day)
+const FORMAT = 2;                 // bump when the saved deck fields change, so old files are re-fetched
 const UA = { "User-Agent": "Mozilla/5.0 (local deck analyzer)" };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -37,6 +38,7 @@ function parsePage(html, page) {
     decks.push({
       name: (q.get("dn") || "").trim(), date: toIso(q.get("date")), country: q.get("cn") || "", player: q.get("au") || "",
       place: q.get("pl") || "", placeNum: placeNum(q.get("pl")), tournament: q.get("tn") || "", colors, cards, page,
+      q: q.toString(), // query string of the deck's own page: https://digimonmeta.com/deck-list/deckinfo2/?<q>
     });
   }
   return decks;
@@ -49,7 +51,7 @@ export async function syncMeta(dataDir, cards, log = console.log, { force = fals
   const eraLimit = latestBD + META_AHEAD;
   let prev = null;
   try { prev = JSON.parse(await readFile(file, "utf8")); } catch {}
-  if (!force && prev && prev.eraLimit === eraLimit && Date.now() - prev.fetchedAt < MAX_AGE) {
+  if (!force && prev && prev.format === FORMAT && prev.eraLimit === eraLimit && Date.now() - prev.fetchedAt < MAX_AGE) {
     log(`digimonmeta: up to date (${prev.decks.length} decks, fetched ${new Date(prev.fetchedAt).toISOString()})`);
     return null;
   }
@@ -82,7 +84,7 @@ export async function syncMeta(dataDir, cards, log = console.log, { force = fals
     await sleep(300);
   }
   if (!decks.length) throw new Error("digimonmeta: no decks parsed (page format changed?)");
-  const out = { source: LIST_URL, fetchedAt: Date.now(), latestBD, eraLimit, ahead: META_AHEAD, pages, decks };
+  const out = { format: FORMAT, source: LIST_URL, fetchedAt: Date.now(), latestBD, eraLimit, ahead: META_AHEAD, pages, decks };
   await writeFile(file, JSON.stringify(out));
   log(`  ${decks.length} tournament decks kept`);
   return { decks: decks.length, eraLimit };

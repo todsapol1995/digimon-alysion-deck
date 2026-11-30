@@ -92,12 +92,14 @@ function notInGame(id) { return (NOT_IN_GAME[id] ||= { id, name: id, type: "?", 
 // digimonmeta deck → same shape as an Alysion deck
 function prepMeta(m) {
   const d = prepDeck({ id: m.id, name: m.name, cards: m.cards, publishedAt: m.date ? Date.parse(m.date) : 0, src: "meta",
-    place: m.place, placeNum: m.placeNum, tournament: m.tournament, player: m.player, country: m.country, page: m.page, metaColors: m.colors });
+    place: m.place, placeNum: m.placeNum, tournament: m.tournament, player: m.player, country: m.country, page: m.page, q: m.q, metaColors: m.colors });
   // Era = newest booster (BT number) the deck uses
   d.era = Math.max(0, ...Object.keys(m.cards).map((id) => +(id.match(/^BT(\d+)-/)?.[1] || 0)));
   return d;
 }
-const deckLink = (d) => (d.src === "meta" ? `https://digimonmeta.com/deck-list/${encodeURIComponent(d.page || "")}/` : DECK_URL(d.id));
+// digimonmeta: the deck's own page (deckinfo2), or the deck-list page it came from for files saved before `q` existed
+const deckLink = (d) => (d.src !== "meta" ? DECK_URL(d.id)
+  : d.q ? `https://digimonmeta.com/deck-list/deckinfo2/?${d.q}` : `https://digimonmeta.com/deck-list/${encodeURIComponent(d.page || "")}/`);
 const placeShort = (p) => String(p || "").replace(/(\d+)(st|nd|rd|th) Place/i, "#$1");
 const metaTag = (d) => (d.src === "meta"
   ? `<span class="badge meta" title="${esc(`${d.place} · ${d.tournament} · ${d.player} (${d.country})`)}">🏆 ${esc(placeShort(d.place))}</span>${d.missCopies ? ` <span class="badge miss" title="การ์ดที่ยังไม่มีใน Alysion ${d.missIds} แบบ">ขาด ${d.missCopies} ใบ</span>` : ""}`
