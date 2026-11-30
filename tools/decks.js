@@ -40,7 +40,7 @@ const DECKS = {
       "BD3-007": 1, "BT2-065": 1, "BT4-073": 2, "BT3-072": 2, "BT3-073": 1,
       "BD3-008": 2, "BT2-089": 2,
       "BT2-106": 1, "BT3-106": 2, "BT4-096": 1, "BD3-009": 3 } },
-  Purple: { name: "Purple Myotismon Recursion", arch: ["MaloMyotismon", "Plutomon", "Beelzemon"], egg: { "BT2-007": 3, "BT3-006": 1, "BT2-008": 1 },
+  Purple: { name: "Purple Myotismon Recursion", arch: ["MaloMyotismon", "Plutomon", "Beelzemon"], egg: { "BT3-006": 4, "BT2-007": 1 },
     main: { "BT2-068": 3, "BT2-069": 3, "BT2-070": 1, "BT4-079": 2, "BT3-079": 1, "BT3-077": 2,
       "BT2-074": 2, "BT2-072": 4, "BT2-073": 2, "BT3-080": 2,
       "BT2-090": 2,
