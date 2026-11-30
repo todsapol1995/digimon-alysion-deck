@@ -339,3 +339,6 @@ body.readonly .craftinputs input { pointer-events: none; background: transparent
   background: repeating-linear-gradient(45deg, var(--panel2), var(--panel2) 6px, var(--line) 6px, var(--line) 7px); color: var(--muted); aspect-ratio: 5 / 7; height: auto; }
 .noimg.notingame b { color: var(--text, #ddd); font-size: 11px; }
 .dcard .noimg.notingame span, .tile .noimg.notingame span { position: static; background: none; font-size: 9px; font-weight: 400; padding: 0; }
+.packsum { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0 8px; }
+.packchip { font-size: 12px; padding: 2px 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel2); }
+.packchip.nig { border-style: dashed; color: var(--muted); }

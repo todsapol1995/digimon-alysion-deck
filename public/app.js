@@ -567,6 +567,19 @@ const byCraft = (a, b) => a.cost - b.cost || a.coin - b.coin;
 const fmtCraft = (t) => (hasCraft()
   ? `<span class="price"><b>${t.cost.toLocaleString()}</b> CP${t.coin ? ` · <b class="coin">${t.coin.toLocaleString()}</b> coin` : ""}</span>${t.unpriced ? ` <span class="muted" title="rarity ที่ยังไม่ได้ใส่ราคา">(+${t.unpriced} ใบไม่มีราคา)</span>` : ""}`
   : "");
+// Missing cards grouped by pack: "BD-03 ×5 · 1,200 CP" (cards not in the game yet get their own group)
+const packRank = (p) => { const m = String(p).match(/^(BD|ST|SD)-0*(\d+)$/); return m ? { BD: 0, SD: 1, ST: 2 }[m[1]] * 100 + +m[2] : p === "SHOP" ? 300 : 900; };
+function packBreakdown(missing) {
+  if (!missing.length) return "";
+  const groups = groupBy(missing, (m) => (m.c.notInGame ? "ไม่มีในเกม" : m.c.pack || "?"));
+  const rows = [...groups].sort((a, b) => packRank(a[0]) - packRank(b[0])).map(([p, ms]) => {
+    const n = ms.reduce((s, m) => s + m.n, 0);
+    const t = craftTotal(ms);
+    const price = p === "ไม่มีในเกม" ? "" : t.cost || t.coin ? ` · ${fmtCraft(t)}` : "";
+    return `<span class="packchip${p === "ไม่มีในเกม" ? " nig" : ""}" title="${esc(packLabel(p) || p)}"><b>${esc(p)}</b> ×${n}${price}</span>`;
+  });
+  return `<div class="packsum"><span class="muted small">ขาดแยกตามซอง:</span> ${rows.join("")}</div>`;
+}
 // How much of a deck's list you own (each card capped at the copies the deck runs)
 function deckCompletion(d) {
   let need = 0, have = 0, unknown = 0;
@@ -663,7 +676,7 @@ function collNear(root, colors) {
       : (x, y) => y[1].pct - x[1].pct || x[1].missing.length - y[1].missing.length);
     cell.innerHTML = `<div class="archexpbox">
       <div class="glabel">Core ที่ยังขาด ${a.miss.length ? `(${a.miss.reduce((s, m) => s + m.n, 0)} ใบ${hasCraft() ? ` · ${fmtCraft(a.craft)}` : ""})` : ""}</div>
-      ${a.miss.length ? `<div class="tgrid">${a.miss.map(missTile).join("")}</div>` : `<p class="muted">มีการ์ด Core ครบแล้ว 🎉</p>`}
+      ${packBreakdown(a.miss)}${a.miss.length ? `<div class="tgrid">${a.miss.map(missTile).join("")}</div>` : `<p class="muted">มีการ์ด Core ครบแล้ว 🎉</p>`}
       <div class="glabel">เด็คในกลุ่มนี้ (${ds.length}) — กดเพื่อดูใบที่ขาด</div></div>`;
     for (const [d, c] of ds) cell.firstElementChild.appendChild(nearDeckRow(d, c, false));
   };
@@ -703,6 +716,7 @@ function nearDeckRow(d, c, showArch) {
     <span class="craftcell">${fmtCraft(c.craft)}</span>
     <span class="muted">ขาด ${c.need - c.have} ใบ${c.unknown ? ` <span title="การ์ดสีที่ยังไม่ได้กรอก อาจมีอยู่แล้ว">(${c.unknown} ใบเป็นสีที่ยังไม่กรอก)</span>` : ""}</span>
     <a href="${esc(deckLink(d))}" target="_blank" rel="noopener" class="muted small">ต้นฉบับ ↗</a></summary>
+    ${packBreakdown(c.missing)}
     <div class="tgrid">${c.missing.map(missTile).join("") || `<p class="muted">ครบทุกใบแล้ว 🎉</p>`}</div>`;
   return det;
 }
