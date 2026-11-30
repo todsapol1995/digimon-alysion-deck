@@ -342,3 +342,4 @@ body.readonly .craftinputs input { pointer-events: none; background: transparent
 .packsum { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0 8px; }
 .packchip { font-size: 12px; padding: 2px 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel2); }
 .packchip.nig { border-style: dashed; color: var(--muted); }
+.nearrow.cheapest > summary { border-left: 3px solid var(--core); padding-left: 6px; }

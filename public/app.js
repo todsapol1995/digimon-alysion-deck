@@ -646,14 +646,18 @@ function collNear(root, colors) {
     const miss = [];
     for (const r of core) { const t = Math.max(1, Math.round(r.avg)); need += t; const h = Math.min(owned(r.c.id), t); have += h; if (h < t) miss.push({ c: r.c, n: t - h }); }
     const best = ds.map((d) => comp.get(d)).sort((a, b) => b.pct - a.pct)[0];
-    const cheapest = ds.map((d) => comp.get(d).craft).sort(byCraft)[0];
-    return { name, ds, miss, n: ds.length, core: core.length, pct: need ? (have / need) * 100 : 0, best: best.pct, craft: craftTotal(miss), cheapest };
-  }).sort(nearSort === "craft" && hasCraft() ? (a, b) => byCraft(a.craft, b.craft) || b.pct - a.pct : (a, b) => b.pct - a.pct || b.best - a.best);
+    // cheapest deck of the group to complete (fewest missing cards breaks ties, e.g. before prices are set)
+    const cheapDeck = [...ds].sort((x, y) => byCraft(comp.get(x).craft, comp.get(y).craft) || comp.get(y).pct - comp.get(x).pct)[0];
+    const cheapest = comp.get(cheapDeck).craft;
+    return { name, ds, miss, n: ds.length, core: core.length, pct: need ? (have / need) * 100 : 0, best: best.pct, craft: craftTotal(miss), cheapest, cheapDeck };
+  }).sort(!hasCraft() || nearSort === "pct" ? (a, b) => b.pct - a.pct || b.best - a.best
+    : nearSort === "cheap" ? (a, b) => byCraft(a.cheapest, b.cheapest) || b.pct - a.pct
+    : (a, b) => byCraft(a.craft, b.craft) || b.pct - a.pct);
 
   const sortSw = document.createElement("div");
   sortSw.className = "modesw sortsw";
-  sortSw.innerHTML = `<span class="muted small">เรียงตาม:</span>${[["pct", "% การ์ดครบ"], ["craft", "ใช้ CP น้อยสุด"]]
-    .map(([m, l]) => `<button data-s="${m}" class="${nearSort === m ? "on" : ""}" ${m === "craft" && !hasCraft() ? "disabled title=\"ตั้งค่าคราฟด้านบนก่อน\"" : ""}>${l}</button>`).join("")}`;
+  sortSw.innerHTML = `<span class="muted small">เรียงตาม:</span>${[["pct", "% Core ครบ"], ["craft", "CP ทำ Core ครบน้อยสุด"], ["cheap", "CP เด็คถูกสุดน้อยสุด"]]
+    .map(([m, l]) => `<button data-s="${m}" class="${nearSort === m ? "on" : ""}" ${m !== "pct" && !hasCraft() ? "disabled title=\"ตั้งค่าคราฟด้านบนก่อน\"" : ""}>${l}</button>`).join("")}`;
   sortSw.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b || b.disabled) return; nearSort = b.dataset.s; localStorage.setItem("alysion.nearSort", nearSort); renderCollection(); });
   root.appendChild(sortSw);
 
@@ -671,13 +675,18 @@ function collNear(root, colors) {
   const fillExp = (tr) => {
     const a = archs[tr.dataset.i], cell = tr.nextElementSibling.firstElementChild;
     if (cell.childElementCount) return;
-    const ds = a.ds.map((d) => [d, comp.get(d)]).sort(nearSort === "craft" && hasCraft()
+    const ds = a.ds.map((d) => [d, comp.get(d)]).sort(nearSort !== "pct" && hasCraft()
       ? (x, y) => byCraft(x[1].craft, y[1].craft) || y[1].pct - x[1].pct
       : (x, y) => y[1].pct - x[1].pct || x[1].missing.length - y[1].missing.length);
     cell.innerHTML = `<div class="archexpbox">
       <div class="glabel">Core ที่ยังขาด ${a.miss.length ? `(${a.miss.reduce((s, m) => s + m.n, 0)} ใบ${hasCraft() ? ` · ${fmtCraft(a.craft)}` : ""})` : ""}</div>
       ${packBreakdown(a.miss)}${a.miss.length ? `<div class="tgrid">${a.miss.map(missTile).join("")}</div>` : `<p class="muted">มีการ์ด Core ครบแล้ว 🎉</p>`}
-      <div class="glabel">เด็คในกลุ่มนี้ (${ds.length}) — กดเพื่อดูใบที่ขาด</div></div>`;
+      <div class="glabel">เด็คที่ทำให้ครบได้ถูกสุดในกลุ่ม</div></div>`;
+    const cd = comp.get(a.cheapDeck);
+    const cheapRow = nearDeckRow(a.cheapDeck, cd, false);
+    cheapRow.classList.add("cheapest");
+    cell.firstElementChild.appendChild(cheapRow);
+    cell.firstElementChild.insertAdjacentHTML("beforeend", `<div class="glabel">เด็คในกลุ่มนี้ (${ds.length}) — กดเพื่อดูใบที่ขาด</div>`);
     for (const [d, c] of ds) cell.firstElementChild.appendChild(nearDeckRow(d, c, false));
   };
   sec.querySelectorAll("tr.archrow").forEach((tr) => {
@@ -694,7 +703,7 @@ function collNear(root, colors) {
   root.appendChild(sec);
 
   // Deck view: top decks by completion, expandable list of missing cards
-  const top = [...comp].sort(nearSort === "craft" && hasCraft()
+  const top = [...comp].sort(nearSort !== "pct" && hasCraft()
     ? (a, b) => byCraft(a[1].craft, b[1].craft) || b[1].pct - a[1].pct
     : (a, b) => b[1].pct - a[1].pct || a[1].missing.length - b[1].missing.length).slice(0, 40);
   const list = document.createElement("article");
