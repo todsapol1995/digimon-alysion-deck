@@ -32,7 +32,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Sync from alysioncards.com
+      - name: Reuse the published tournament decks (digimonmeta.com is re-read once a day)
+        run: curl -sfL -o data/metadecks.json https://todsapol1995.github.io/digimon-alysion-deck/data/metadecks.json || rm -f data/metadecks.json
+      - name: Sync from alysioncards.com (+ digimonmeta.com)
         run: node sync.mjs
       - name: Build site
         run: |

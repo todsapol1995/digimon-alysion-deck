@@ -10,7 +10,8 @@
 <body>
 <header>
   <div class="brand">Alysion Deck Analyzer <span id="modeTag" class="muted">· local</span>
-    <a class="srclink" href="https://alysioncards.com/decks" target="_blank" rel="noopener" title="เปิดเว็บต้นทาง alysioncards.com">alysioncards.com ↗</a></div>
+    <a class="srclink" href="https://alysioncards.com/decks" target="_blank" rel="noopener" title="เปิดเว็บต้นทาง alysioncards.com">alysioncards.com ↗</a>
+    <a class="srclink" href="https://digimonmeta.com/deck-list/" target="_blank" rel="noopener" title="เด็คทัวร์นาเมนต์ TCG จาก digimonmeta.com">digimonmeta.com ↗</a></div>
   <nav>
     <button class="tab active" data-view="arch">Archetypes</button>
     <button class="tab" data-view="stats">สถิติตามสี</button>
@@ -29,6 +30,38 @@
 <div class="layout">
   <aside id="filters">
     <h3>Filter</h3>
+    <div class="group">
+      <div class="glabel">แหล่งข้อมูลเด็ค</div>
+      <div id="fSrc" class="modesw srcsw">
+        <button data-s="alysion" title="เด็คชุมชนจาก alysioncards.com">Alysion</button>
+        <button data-s="meta" title="เด็คทัวร์นาเมนต์ TCG จริงจาก digimonmeta.com">digimonmeta</button>
+        <button data-s="both">รวม 2 เว็บ</button>
+      </div>
+    </div>
+    <div id="metaOpts" class="metaopts" hidden>
+      <label title="จำนวนใบในเด็คที่เป็นการ์ดที่ยังไม่มีในเกม Alysion">การ์ดที่ไม่มีใน Alysion
+        <select id="fMiss">
+          <option value="0">ไม่มีเลย (ครบ 100%)</option>
+          <option value="4">ขาดได้ ≤ 4 ใบ</option>
+          <option value="8">ขาดได้ ≤ 8 ใบ</option>
+          <option value="12">ขาดได้ ≤ 12 ใบ</option>
+          <option value="20">ขาดได้ ≤ 20 ใบ</option>
+          <option value="-1">ทั้งหมด</option>
+        </select>
+      </label>
+      <label title="ซองใหม่สุดที่เด็คใช้ (ซอง BD-0N ในเกม = BT N ของ TCG)">ใช้การ์ดถึงซอง
+        <select id="fEra"></select>
+      </label>
+      <label>อันดับในทัวร์นาเมนต์
+        <select id="fPlace">
+          <option value="0">ทั้งหมด</option>
+          <option value="1">อันดับ 1</option>
+          <option value="2">Top 2</option>
+          <option value="4">Top 4</option>
+        </select>
+      </label>
+      <p class="hint" id="metaInfo"></p>
+    </div>
     <label>ค้นหาชื่อเด็ค / archetype
       <input id="fSearch" type="search" placeholder="เช่น Imperialdramon" />
     </label>

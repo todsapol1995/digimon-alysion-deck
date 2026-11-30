@@ -2,6 +2,7 @@
 import { mkdir, writeFile, readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
+import { syncMeta } from "./meta.mjs";
 
 const BASE = "https://alysioncards.com";
 const IMG = "https://images.alysioncards.com";
@@ -105,7 +106,12 @@ export async function sync(log = console.log) {
     if (staples) await writeFile(path.join(DATA_DIR, "staples.json"), JSON.stringify(s));
     log(`  ${staples} staple cards`);
   } catch (e) { log(`  staple guide skipped: ${e.message}`); }
-  return { cards: Object.keys(cards).length, decks: decks.length, staples };
+
+  // Tournament decks (digimonmeta.com): once a day; on failure keep the previous metadecks.json
+  let meta = null;
+  try { meta = await syncMeta(DATA_DIR, cards, log, { force: process.env.META_FORCE === "1" }); }
+  catch (e) { log(`  digimonmeta skipped: ${e.message}`); }
+  return { cards: Object.keys(cards).length, decks: decks.length, staples, meta };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

@@ -327,3 +327,15 @@ body.readonly .craftinputs input { pointer-events: none; background: transparent
   .chead2 { flex-wrap: wrap; gap: 4px 8px; }
   .chead2 > b { flex-basis: 100%; }
 }
+
+/* Deck source (Alysion / digimonmeta) */
+.srcsw { margin-bottom: 6px; }
+.metaopts { border-left: 2px solid var(--line); padding-left: 8px; margin-bottom: 10px; }
+.metaopts .hint { margin-top: 4px; }
+.badge.meta { background: #4a3a10; color: #f3c64b; }
+.badge.miss { background: #4a1d22; color: #ff9aa2; }
+.chip.srcchip { cursor: default; border-color: var(--accent); color: var(--accent); }
+.noimg.notingame { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center;
+  background: repeating-linear-gradient(45deg, var(--panel2), var(--panel2) 6px, var(--line) 6px, var(--line) 7px); color: var(--muted); aspect-ratio: 5 / 7; height: auto; }
+.noimg.notingame b { color: var(--text, #ddd); font-size: 11px; }
+.dcard .noimg.notingame span, .tile .noimg.notingame span { position: static; background: none; font-size: 9px; font-weight: 400; padding: 0; }

@@ -29,6 +29,7 @@
 | File | หน้าที่ |
 |---|---|
 | `sync.mjs` | ดึงการ์ด + เด็คทั้งหมด → `data/cards.json`, `data/decks.json` (การ์ดเก็บ effect text, evo, DP, `pack` ฯลฯ ด้วย) + ไกด์ staple → `data/staples.json` (ถ้าดึงไกด์ไม่ได้จะเก็บไฟล์เดิมไว้ ไม่ทำให้ sync ล้ม) |
+| `meta.mjs` | ดึงเด็คทัวร์นาเมนต์ TCG จาก digimonmeta.com → `data/metadecks.json` (เรียกจาก sync.mjs, วันละครั้ง, ล้มแล้วใช้ไฟล์เดิม) |
 | `server.mjs` | Node http server (ไม่มี dependency) port 3000, serve `public/` + `/data/`, `POST /api/refresh?maxAge=<sec>` สั่ง sync, `PUT /api/collection` บันทึกการ์ดที่มี |
 | `data/collection.json` | การ์ดที่ผู้ใช้มี (กรอกเอง/แก้ในแท็บ การ์ดของฉัน) — **อย่าลบ/เขียนทับ** |
 | `public/index.html`, `app.js`, `style.css` | หน้าเว็บทั้งหมด (vanilla JS, คำนวณสถิติฝั่ง client) |
@@ -81,6 +82,17 @@ Shortcut บน Desktop: `Deck Analyzer.lnk` → `wscript "Open Deck Analyzer.vb
 - **Staple tags (★ สีทอง)**: การ์ดที่อยู่ในไกด์ staple (111 ใบ) มี ★ บนรูป/ชื่อ (hover = เหตุผลจากไกด์), popup มีกล่อง Staple + บรรทัด Pack, checkbox "เฉพาะการ์ด Staple" ในหมวดแสดงเฉพาะการ์ด (ซ่อนการ์ดอื่น ไม่เปลี่ยน %)
 - **Hover** รูปการ์ด = ภาพขยาย, **คลิก** = popup ความสามารถ (effect/inherited/security…, keyword highlight) + ปุ่มเพิ่มในตัวกรอง
   - รูปที่มี `data-card` จะได้ behavior นี้อัตโนมัติ (event delegation ใน app.js)
+
+## แหล่งข้อมูลเด็ค 2 เว็บ (เพิ่ม 2026-11-30)
+- ปุ่มบนสุดของ Filter: **Alysion / digimonmeta / รวม 2 เว็บ** (`alysion.src`) — มีผลทุกแท็บที่ใช้เด็ค (Archetypes, สถิติ, Staple %, Decks, การ์ดของฉัน) ยกเว้นเด็คแนะนำ
+- digimonmeta: หน้า https://digimonmeta.com/deck-list/ แยก ~38 หน้าตามยุคซอง; แต่ละแถวมีลิงก์ `deckinfo2?dn=&date=&cn=&au=&pl=&tn=&dg=4nBT1-001a…`
+  - ซองในเกม BD-0N = BT N ของ TCG → เก็บเฉพาะหน้าที่ยุค (BT สูงสุดที่เด็คในหน้าใช้) ≤ BD ล่าสุด + `META_AHEAD` (3) — เกมออกซองใหม่แล้วขยายเอง
+  - ณ 2026-11-30: 2,456 เด็ค (ถึง BT7), ครบ 100% Alysion ~783 เด็ค
+  - GitHub Actions: ดึงไฟล์ที่ deploy ไว้กลับมาก่อน (`curl …/data/metadecks.json`) แล้ว sync จะข้ามถ้ายังไม่ครบ 20 ชม. (`META_FORCE=1` บังคับ)
+- ตัวกรองเด็ค digimonmeta: การ์ดที่ไม่มีใน Alysion (นับเป็นใบ: 0/≤4/≤8/≤12/≤20/ทั้งหมด, `alysion.metaMiss`), ใช้การ์ดถึงซอง
+  (ยุคต่อเด็ค = BT สูงสุดในเด็ค; ปัจจุบัน/+1/+2/+3, `alysion.metaEra`), อันดับ (ทั้งหมด/1/Top2/Top4, `alysion.metaPlace`)
+- การ์ดที่ไม่มีใน Alysion (`notInGame`) = กล่องลายเทา "ไม่มีใน Alysion", **ไม่นับในสถิติ/การแยก archetype/สีหลัก**; ตัดเด็คซ้ำใช้กับทั้ง 2 แหล่ง
+- ยังไม่ได้ทำ: ใช้สถิติ digimonmeta ช่วยจัดเด็คแนะนำ (ผู้ใช้ยังลังเล)
 
 ## เด็คแนะนำจากการ์ดที่มี (ทำแล้ว 2026-11-27) → `เด็คแนะนำ.md`
 - เด็คละสี 6 สี (White มี 3 ใบ: Omnimon ใส่เด็คแดง, Millenniummon ใส่เด็คม่วง) + แผนเล่น/จุดอ่อน/คราฟเพิ่ม (CP)
