@@ -12,20 +12,20 @@
   "BT4-097": 2,
   "BT4-111": 4,
   "BT3-006": 4,
-  "BT3-076": 4,
-  "BT3-077": 4,
+  "BT3-076": 5,
+  "BT3-077": 7,
   "BT3-078": 2,
   "BT3-079": 1,
   "BT3-080": 3,
   "BT3-082": 1,
-  "BT3-084": 1,
+  "BT3-084": 2,
   "BT3-085": 3,
   "BT3-086": 1,
   "BT3-087": 2,
   "BT3-088": 2,
   "BT3-090": 2,
   "BT3-108": 1,
-  "BT3-109": 4,
+  "BT3-109": 5,
   "BD3-010": 2,
   "BT2-007": 6,
   "BT2-008": 3,
@@ -55,15 +55,15 @@
   "BT4-100": 1,
   "BT4-113": 2,
   "BT3-001": 1,
-  "BT3-007": 5,
+  "BT3-007": 6,
   "BT3-008": 1,
-  "BT3-010": 2,
-  "BT3-011": 2,
-  "BT3-012": 1,
-  "BT3-013": 2,
-  "BT3-015": 1,
-  "BT3-017": 3,
-  "BT3-098": 1,
+  "BT3-010": 3,
+  "BT3-011": 3,
+  "BT3-012": 2,
+  "BT3-013": 3,
+  "BT3-015": 2,
+  "BT3-017": 4,
+  "BT3-098": 2,
   "BT2-001": 5,
   "BT2-009": 2,
   "BT2-010": 4,
@@ -117,10 +117,10 @@
   "BT4-102": 1,
   "BT4-103": 1,
   "BT4-114": 1,
-  "BT3-023": 2,
+  "BT3-023": 3,
   "BT3-024": 1,
   "BT3-028": 1,
-  "BT3-093": 1,
+  "BT3-093": 2,
   "BT3-099": 1,
   "BT3-100": 2,
   "BT2-002": 2,
@@ -180,11 +180,11 @@
   "BT4-105": 2,
   "BT3-033": 1,
   "BT3-037": 3,
-  "BT3-038": 2,
+  "BT3-038": 3,
   "BT3-039": 2,
   "BT3-041": 2,
   "BT3-042": 1,
-  "BT3-043": 2,
+  "BT3-043": 3,
   "BT3-102": 1,
   "BT2-033": 3,
   "BT2-034": 4,
@@ -227,16 +227,16 @@
   "BT4-095": 2,
   "BT4-107": 1,
   "BT4-108": 1,
-  "BT3-044": 1,
-  "BT3-045": 1,
+  "BT3-044": 2,
+  "BT3-045": 2,
   "BT3-046": 2,
-  "BT3-048": 2,
+  "BT3-048": 4,
   "BT3-049": 2,
   "BT3-050": 1,
-  "BT3-051": 3,
+  "BT3-051": 4,
   "BT3-055": 3,
   "BT3-094": 1,
-  "BT3-104": 1,
+  "BT3-104": 2,
   "BT2-004": 4,
   "BT2-042": 7,
   "BT2-044": 2,
@@ -287,15 +287,15 @@
   "BT4-073": 3,
   "BT4-075": 1,
   "BT4-110": 2,
-  "BT3-005": 1,
+  "BT3-005": 2,
   "BT3-060": 4,
-  "BT3-063": 3,
+  "BT3-063": 4,
   "BT3-065": 1,
   "BT3-066": 1,
   "BT3-067": 1,
-  "BT3-068": 4,
-  "BT3-069": 4,
-  "BT3-071": 3,
+  "BT3-068": 5,
+  "BT3-069": 8,
+  "BT3-071": 4,
   "BT3-072": 2,
   "BT3-073": 1,
   "BT3-074": 2,
@@ -322,12 +322,12 @@
   "BT2-106": 2,
   "BT2-112": 1,
   "BD3-001": 4,
-  "BD3-003": 1,
-  "BD3-004": 1,
+  "BD3-003": 2,
+  "BD3-004": 3,
   "BD3-005": 2,
   "BD3-006": 1,
   "BD3-007": 1,
-  "BD3-008": 2,
+  "BD3-008": 3,
   "BD3-009": 3,
   "BD2-005": 5,
   "BD2-010": 3,
@@ -377,10 +377,10 @@
   "BT4-106": 2,
   "BD4-010": 1,
   "BT3-027": 1,
-  "BT3-110": 1,
-  "BT3-057": 1,
-  "BT3-020": 2,
-  "BT3-009": 1,
+  "BT3-110": 2,
+  "BT3-057": 2,
+  "BT3-020": 3,
+  "BT3-009": 2,
   "BT2-081": 1,
   "BT2-051": 1,
   "BT2-017": 1,
@@ -427,7 +427,25 @@
   "BT1-038": 2,
   "BT1-018": 2,
   "BT2-099": 2,
-  "BT2-003": 1
+  "BT2-003": 1,
+  "BT3-112": 1,
+  "BT3-105": 1,
+  "BT3-021": 1,
+  "BT3-096": 1,
+  "BT3-081": 1,
+  "BT3-089": 1,
+  "BT3-036": 1,
+  "BT3-003": 1,
+  "BT3-058": 1,
+  "BT3-062": 1,
+  "BT3-034": 1,
+  "BT3-061": 3,
+  "BT3-101": 1,
+  "BT3-026": 1,
+  "BT3-059": 1,
+  "BT3-035": 1,
+  "BT3-083": 1,
+  "BD3-002": 1
  },
  "decks": [
   {
@@ -592,7 +610,7 @@
     ],
     [
      "BT3-003",
-     2
+     1
     ]
    ],
    "upsNote": "T.K. Takaishi ใส่ 100% ในเด็คเหลืองชุมชน (memory + ค้น security) — มีแล้ว 1 คราฟอีก 3, Magnadramon เพิ่มอีก 2 ให้ครบ 3, Holy Wave / Upamon ราคาถูก. Lucemon ใบที่ 2 ค่อยคราฟเมื่อเด็คนี้เติม trash ได้เร็วขึ้น. จุดอ่อนจากการจำลอง: Lv3 ราคาลง 4–5 (Salamon/BushiAgumon) ทำให้เทิร์นแรกๆ ติดขัดบ่อยกว่าสีอื่น (~1.9 เทิร์น/เกม) — T.K. ช่วยเรื่อง memory ได้ตรงจุด"
@@ -671,15 +689,15 @@
     "BT2-005": 1
    },
    "main": {
-    "BD3-003": 1,
+    "BD3-003": 2,
     "BT2-054": 3,
     "BT2-055": 3,
-    "BT4-063": 2,
+    "BT4-063": 1,
     "BT2-052": 3,
-    "BD3-004": 1,
-    "BT4-067": 2,
+    "BD3-004": 3,
+    "BT4-067": 1,
     "BT2-058": 4,
-    "BT2-057": 2,
+    "BT2-057": 1,
     "BT3-067": 1,
     "BT2-056": 1,
     "BD3-005": 2,
@@ -692,23 +710,23 @@
     "BT2-066": 1,
     "BT3-072": 2,
     "BT3-073": 1,
-    "BD3-008": 2,
+    "BD3-008": 3,
     "BT2-089": 2,
     "BT2-106": 1,
     "BT3-106": 2,
     "BT4-096": 1,
-    "BD3-009": 3
+    "BD3-009": 2
    },
-   "plan": "กำแพง Blocker: ตัว Blocker เต็มทุกเลเวล (Pteromon, Gotsumon, Galemon, Sealsdramon 6000, Guardromon 7000, Andromon ×3, Machinedramon (Blocker + ลงแล้ว De-Digivolve 2 ตัวคู่แข่ง 2 ตัว — ใหม่จาก BD-02), WarGreymon BT2-065 ×2, BryweLudramon inherit Blocker) + Shoto Kazama ได้ memory เมื่อมี Blocker, Izzy Izumi (★) ได้ memory/ค้นการ์ดในเด็คดำล้วน. Commandramon ×2 (ตายแล้วเรียก Commandramon ตัวใหม่จาก 3 ใบบน = แลกตัวไม่เสียบอร์ด), Numemon (★ วิวัฒน์ 1), WereGarurumon: Sagittarius (Jamming + Blocker ตอนเทิร์นคู่แข่ง, ต่อเป็น CresGarurumon ได้), Black Gale Armor ×3 (ทุกตัว +2000 DP จนจบเทิร์นคู่แข่ง — ชุมชนใส่ 4; ใบที่ 3 แทน Looking Back… — 2026-11-30 ตามสถิติรวม Alysion + ทัวร์นาเมนต์), Guardromon ×4 / Hagurumon ×3 (ใบที่ 3 แทน Baboongamon / Psychemon — 2026-11-30 ตามสถิติรวม Alysion + ทัวร์นาเมนต์; Guardromon ใบที่ 4 จาก BD-02 แทน Sealsdramon 1 ใบ). BD-02: Andromon BT2-061 ×1 (Blocker 7000, ใส่ 44% ของเด็คดำ) แทน MetalGreymon 1 + Andromon BD2-005 1, Machinedramon + WarGreymon ใบที่ 2 แทน BanchoGolemon ×2. ฝั่งบุกใช้ MetalGreymon BT2-063 ×2 (Reboot, inherit Security A. +1) / GrandGalemon / Zephagamon และ Beast Cyclone ×2 (★ ใบที่ 2 ได้ 2026-11-29 แทน Psychemon 1 ใบ) เพิ่ม Security A. +1 ให้ทุก Blocker/Reboot. ลบตัวด้วย Andromon BD2-005 ×3 (วิวัฒน์แล้วลบตัวคู่แข่ง; ใส่ 45% ของสาย — BD-02 2026-12-02 แทน MetalGreymon 1 + Andromon BT2-061 1), Infinity Cannon",
-   "weak": "Zephagamon มี 1 ใบ (เด็คชุมชนใส่ 3–4), Galemon/Pteromon อย่างละใบ → ใช้สาย ALYSION ได้ไม่เต็ม; Blocker หลายตัวโจมตีไม่ได้/เสีย memory ตอนตี → เกมยาว ปิดช้า",
+   "plan": "กำแพง Blocker: ตัว Blocker เต็มทุกเลเวล (Pteromon, Gotsumon, Galemon, Sealsdramon 6000, Guardromon 7000, Andromon ×3, Machinedramon (Blocker + ลงแล้ว De-Digivolve 2 ตัวคู่แข่ง 2 ตัว — ใหม่จาก BD-02), WarGreymon BT2-065 ×2, BryweLudramon inherit Blocker) + Shoto Kazama ได้ memory เมื่อมี Blocker, Izzy Izumi (★) ได้ memory/ค้นการ์ดในเด็คดำล้วน. Commandramon ×1 (ตายแล้วเรียก Commandramon ตัวใหม่จาก 3 ใบบน = แลกตัวไม่เสียบอร์ด), Numemon (★ วิวัฒน์ 1), WereGarurumon: Sagittarius (Jamming + Blocker ตอนเทิร์นคู่แข่ง, ต่อเป็น CresGarurumon ได้), Black Gale Armor ×2 (ทุกตัว +2000 DP จนจบเทิร์นคู่แข่ง — ส่วนใหญ่ใส่ 2). BD-03 2026-12-02: Pteromon ×2 / Galemon ×3 / Shoto Kazama ×3 (สาย Zephagamon ใส่ 90–100%) แทน Commandramon 1, Sealsdramon 1, Greymon 1, Black Gale Armor 1, Guardromon ×4 / Hagurumon ×3 (ใบที่ 3 แทน Baboongamon / Psychemon — 2026-11-30 ตามสถิติรวม Alysion + ทัวร์นาเมนต์; Guardromon ใบที่ 4 จาก BD-02 แทน Sealsdramon 1 ใบ). BD-02: Andromon BT2-061 ×1 (Blocker 7000, ใส่ 44% ของเด็คดำ) แทน MetalGreymon 1 + Andromon BD2-005 1, Machinedramon + WarGreymon ใบที่ 2 แทน BanchoGolemon ×2. ฝั่งบุกใช้ MetalGreymon BT2-063 ×2 (Reboot, inherit Security A. +1) / GrandGalemon / Zephagamon และ Beast Cyclone ×2 (★ ใบที่ 2 ได้ 2026-11-29 แทน Psychemon 1 ใบ) เพิ่ม Security A. +1 ให้ทุก Blocker/Reboot. ลบตัวด้วย Andromon BD2-005 ×3 (วิวัฒน์แล้วลบตัวคู่แข่ง; ใส่ 45% ของสาย — BD-02 2026-12-02 แทน MetalGreymon 1 + Andromon BT2-061 1), Infinity Cannon",
+   "weak": "Zephagamon มี 1 ใบ (เด็คชุมชนใส่ 3–4), Pteromon 2 / GrandGalemon 2 → ใช้สาย ALYSION ได้ยังไม่เต็ม; Blocker หลายตัวโจมตีไม่ได้/เสีย memory ตอนตี → เกมยาว ปิดช้า",
    "ups": [
     [
      "BD3-004",
-     3
+     1
     ],
     [
      "BD3-003",
-     3
+     2
     ],
     [
      "BD3-005",
@@ -723,7 +741,7 @@
      3
     ]
    ],
-   "upsNote": "การ์ดชุด BD-03 สาย Zephagamon ใส่ 76–94% ของเด็คดำชุมชน; ในยอดนี้รวม Zephagamon ×3 (2,400 CP) ซึ่งเป็นตัวที่เปลี่ยนเด็คนี้เป็นเด็ค meta ได้เลย — ถ้ายังไม่คราฟ Zephagamon จะเหลือ 960 CP"
+   "upsNote": "การ์ดชุด BD-03 สาย Zephagamon ใส่ 76–94% ของเด็คดำชุมชน; ในยอดนี้รวม Zephagamon ×3 (2,400 CP) ซึ่งเป็นตัวที่เปลี่ยนเด็คนี้เป็นเด็ค meta ได้เลย (ได้ Pteromon/Galemon/Shoto เพิ่มจาก BD-03 2026-12-02 แล้ว)"
   },
   {
    "color": "Purple",
@@ -766,7 +784,7 @@
     ],
     [
      "BT3-083",
-     4
+     3
     ],
     [
      "BT3-088",
@@ -777,7 +795,7 @@
      1
     ]
    ],
-   "upsNote": "Hell's Gate ×2 (400 CP) สำคัญสุด: ลบบอส Lv6+ และใช้ฟรีผ่าน Digi-Burst ของ MetalGarurumon ได้; Meramon ×4 ถูกมาก (160 CP) ต่อ SkullMeramon; LadyDevimon ใบที่ 3, Millenniummon ใบที่ 2 (800 CP) ถ้างบเหลือ"
+   "upsNote": "Hell's Gate ×2 (400 CP) สำคัญสุด: ลบบอส Lv6+ และใช้ฟรีผ่าน Digi-Burst ของ MetalGarurumon ได้; Meramon ×3 (มีแล้ว 1, 120 CP) ต่อ SkullMeramon; LadyDevimon ใบที่ 3, Millenniummon ใบที่ 2 (800 CP) ถ้างบเหลือ"
   }
  ]
 }
