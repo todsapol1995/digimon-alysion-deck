@@ -650,14 +650,15 @@ function collNear(root, colors) {
     const cheapDeck = [...ds].sort((x, y) => byCraft(comp.get(x).craft, comp.get(y).craft) || comp.get(y).pct - comp.get(x).pct)[0];
     const cheapest = comp.get(cheapDeck).craft;
     return { name, ds, miss, n: ds.length, core: core.length, pct: need ? (have / need) * 100 : 0, best: best.pct, craft: craftTotal(miss), cheapest, cheapDeck };
-  }).sort(!hasCraft() || nearSort === "pct" ? (a, b) => b.pct - a.pct || b.best - a.best
+  }).sort(nearSort === "best" ? (a, b) => b.best - a.best || b.pct - a.pct
+    : !hasCraft() || nearSort === "pct" ? (a, b) => b.pct - a.pct || b.best - a.best
     : nearSort === "cheap" ? (a, b) => byCraft(a.cheapest, b.cheapest) || b.pct - a.pct
     : (a, b) => byCraft(a.craft, b.craft) || b.pct - a.pct);
 
   const sortSw = document.createElement("div");
   sortSw.className = "modesw sortsw";
-  sortSw.innerHTML = `<span class="muted small">เรียงตาม:</span>${[["pct", "% Core ครบ"], ["craft", "CP ทำ Core ครบน้อยสุด"], ["cheap", "CP เด็คถูกสุดน้อยสุด"]]
-    .map(([m, l]) => `<button data-s="${m}" class="${nearSort === m ? "on" : ""}" ${m !== "pct" && !hasCraft() ? "disabled title=\"ตั้งค่าคราฟด้านบนก่อน\"" : ""}>${l}</button>`).join("")}`;
+  sortSw.innerHTML = `<span class="muted small">เรียงตาม:</span>${[["pct", "% Core ครบ"], ["best", "% เด็คดีสุด"], ["craft", "CP ทำ Core ครบน้อยสุด"], ["cheap", "CP เด็คถูกสุดน้อยสุด"]]
+    .map(([m, l]) => `<button data-s="${m}" class="${nearSort === m ? "on" : ""}" ${m !== "pct" && m !== "best" && !hasCraft() ? "disabled title=\"ตั้งค่าคราฟด้านบนก่อน\"" : ""}>${l}</button>`).join("")}`;
   sortSw.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b || b.disabled) return; nearSort = b.dataset.s; localStorage.setItem("alysion.nearSort", nearSort); renderCollection(); });
   root.appendChild(sortSw);
 
@@ -665,17 +666,18 @@ function collNear(root, colors) {
   sec.className = "cpanel";
   const cols = hasCraft() ? 6 : 4;
   sec.innerHTML = `<div class="chead2"><b>Archetype</b> <span class="muted">กดแถวเพื่อดูเด็คในกลุ่ม · % = มีการ์ด Core (≥${state.core}%) ครบตามจำนวนใบที่นิยมใส่ · เด็คดีสุด = เด็คในกลุ่มที่มีการ์ดครบมากสุด</span></div>
-    <table class="dtable ctable"><thead><tr><th>Archetype</th><th>เด็ค</th><th>Core ครบ</th>${hasCraft() ? `<th title="CP / coin ที่ต้องใช้เพื่อให้มีการ์ด Core ครบ">ทำ Core ครบ</th><th title="CP / coin ของเด็คที่ถูกสุดในกลุ่มให้ครบทั้งเด็ค">เด็คถูกสุด</th>` : ""}<th>เด็คดีสุด</th></tr></thead><tbody>
+    <table class="dtable ctable"><thead><tr><th>Archetype</th><th>เด็ค</th><th>Core ครบ</th><th title="% การ์ดครบของเด็คที่ใกล้ครบที่สุดในกลุ่ม">เด็คดีสุด</th>${hasCraft() ? `<th title="CP / coin ที่ต้องใช้เพื่อให้มีการ์ด Core ครบ">ทำ Core ครบ</th><th title="CP / coin ของเด็คที่ถูกสุดในกลุ่มให้ครบทั้งเด็ค">เด็คถูกสุด</th>` : ""}</tr></thead><tbody>
     ${archs.map((a, i) => `<tr data-arch="${esc(a.name)}" data-i="${i}" class="archrow${collArchOpen.has(a.name) ? " open" : ""}"><td><span class="caret">▸</span> <b>${esc(a.name)}</b>
         <a href="#" class="archjump muted small" title="เปิดกลุ่มนี้ในแท็บ Archetypes">Archetypes ↗</a></td><td>${a.n}</td>
       <td class="pcell">${pctBar(a.pct)}<b>${a.pct.toFixed(0)}%</b> <span class="muted">(${a.core} ใบ)</span></td>
-      ${hasCraft() ? `<td>${fmtCraft(a.craft)}</td><td>${fmtCraft(a.cheapest)}</td>` : ""}<td>${a.best.toFixed(0)}%</td></tr>
+      <td class="pcell">${pctBar(a.best)}<b>${a.best.toFixed(0)}%</b></td>
+      ${hasCraft() ? `<td>${fmtCraft(a.craft)}</td><td>${fmtCraft(a.cheapest)}</td>` : ""}</tr>
       <tr class="archexp" hidden><td colspan="${cols}"></td></tr>`).join("")}</tbody></table>`;
   // Expanded row: Core cards still missing + every deck of the archetype (each opens to its missing cards)
   const fillExp = (tr) => {
     const a = archs[tr.dataset.i], cell = tr.nextElementSibling.firstElementChild;
     if (cell.childElementCount) return;
-    const ds = a.ds.map((d) => [d, comp.get(d)]).sort(nearSort !== "pct" && hasCraft()
+    const ds = a.ds.map((d) => [d, comp.get(d)]).sort(nearSort !== "pct" && nearSort !== "best" && hasCraft()
       ? (x, y) => byCraft(x[1].craft, y[1].craft) || y[1].pct - x[1].pct
       : (x, y) => y[1].pct - x[1].pct || x[1].missing.length - y[1].missing.length);
     cell.innerHTML = `<div class="archexpbox">
@@ -703,7 +705,7 @@ function collNear(root, colors) {
   root.appendChild(sec);
 
   // Deck view: top decks by completion, expandable list of missing cards
-  const top = [...comp].sort(nearSort !== "pct" && hasCraft()
+  const top = [...comp].sort(nearSort !== "pct" && nearSort !== "best" && hasCraft()
     ? (a, b) => byCraft(a[1].craft, b[1].craft) || b[1].pct - a[1].pct
     : (a, b) => b[1].pct - a[1].pct || a[1].missing.length - b[1].missing.length).slice(0, 40);
   const list = document.createElement("article");
