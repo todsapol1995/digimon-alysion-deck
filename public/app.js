@@ -985,7 +985,7 @@ function render() {
   if (state.staplesOnly) chips.push(["แสดงเฉพาะ ★ Staple", "staples"]);
   if (state.types.size || state.levels.size) chips.push([`แสดงการ์ด: ${esc([...state.types, ...[...state.levels].sort().map((l) => "Lv." + l)].join(", "))}`, "show"]);
   const removed = ALL_DECKS.length - DECKS.length;
-  const srcLabel = Object.keys(SOURCES).filter((k) => state.srcs.has(k)).map((k) => SOURCES[k]).join(" + ");
+  const srcLabel = Object.keys(SOURCES).every((k) => state.srcs.has(k)) ? "ทุกแหล่ง" : Object.keys(SOURCES).filter((k) => state.srcs.has(k)).map((k) => SOURCES[k]).join(" + ");
   $("#summary").innerHTML = `<span class="chip srcchip">${srcLabel}</span> <b>${decks.length}</b> / ${DECKS.length} เด็ค${removed ? ` <span class="muted" title="เด็คที่การ์ดตรงกันทุกใบถูกนับเป็นเด็คเดียว">(ตัดเด็คซ้ำออก ${removed})</span>` : ""} · <b>${archs}</b> archetype ${chips.map(([c, k]) => `<span class="chip on fchip">${c} <b class="x" data-clear="${k}" title="เอาตัวกรองนี้ออก">✕</b></span>`).join(" ")}`;
   $("#archView").hidden = state.view !== "arch";
   $("#statsView").hidden = state.view !== "stats";
@@ -1002,7 +1002,8 @@ function syncInputs() {
   $("#fSearch").value = state.search; $("#fCard").value = state.card; $("#fArch").value = state.arch; $("#fDate").value = state.days;
   $("#fStaple").checked = state.staplesOnly;
   $("#fDedupe").checked = state.dedupe;
-  document.querySelectorAll("#fSrc button").forEach((b) => b.classList.toggle("on", state.srcs.has(b.dataset.s)));
+  const allOn = Object.keys(SOURCES).every((k) => state.srcs.has(k));
+  document.querySelectorAll("#fSrc button").forEach((b) => b.classList.toggle("on", b.dataset.s === "all" ? allOn : !allOn && state.srcs.has(b.dataset.s)));
   $("#metaOpts").hidden = !state.srcs.has("meta");
   $("#fMiss").value = state.metaMiss; $("#fPlace").value = state.metaPlace;
   $("#fEra").innerHTML = [0, 1, 2, 3].filter((k) => !META || k <= (META.ahead ?? 3)).map((k) =>
@@ -1129,8 +1130,13 @@ bind("#fSearch", "search"); bind("#fCard", "card"); bind("#fArch", "arch", Strin
 bind("#fStaple", "staplesOnly", Boolean, "change");
 $("#fSrc").addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b) return;
-  // Toggle a source; at least one stays on
-  if (state.srcs.has(b.dataset.s)) { if (state.srcs.size > 1) state.srcs.delete(b.dataset.s); } else state.srcs.add(b.dataset.s);
+  // "ทั้งหมด" = every source; otherwise toggle one source (at least one stays on).
+  // While "ทั้งหมด" is on, clicking a single source switches to just that source.
+  const all = Object.keys(SOURCES);
+  if (b.dataset.s === "all") state.srcs = new Set(all);
+  else if (all.every((k) => state.srcs.has(k))) state.srcs = new Set([b.dataset.s]);
+  else if (state.srcs.has(b.dataset.s)) { if (state.srcs.size > 1) state.srcs.delete(b.dataset.s); }
+  else state.srcs.add(b.dataset.s);
   localStorage.setItem("alysion.src", [...state.srcs].join(",")); state.arch = "";
   applyDedupe(); syncInputs(); render();
 });

@@ -42,6 +42,10 @@ jobs:
           cp -r public/. _site/
           cp data/*.json _site/data/
           touch _site/.nojekyll
+          # Pages lets browsers cache files for 10 min: tag app.js/style.css with the commit so a new
+          # index.html never runs with an old cached app.js
+          sed -i "s/\"app\.js\"/\"app.js?v=${GITHUB_SHA::7}\"/; s/\"style\.css\"/\"style.css?v=${GITHUB_SHA::7}\"/" _site/index.html
+          grep -q "app.js?v=" _site/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

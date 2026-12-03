@@ -329,7 +329,7 @@ body.readonly .craftinputs input { pointer-events: none; background: transparent
 }
 
 /* Deck source (Alysion / digimonmeta) */
-.srcsw { margin-bottom: 6px; }
+.srcsw { margin-bottom: 6px; display: grid; grid-template-columns: 1fr 1fr; }
 .metaopts { border-left: 2px solid var(--line); padding-left: 8px; margin-bottom: 10px; }
 .metaopts .hint { margin-top: 4px; }
 .badge.meta { background: #4a3a10; color: #f3c64b; }

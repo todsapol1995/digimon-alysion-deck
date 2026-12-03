@@ -108,7 +108,9 @@ Shortcut บน Desktop: `Deck Analyzer.lnk` → `wscript "Open Deck Analyzer.vb
 - เด็ค: `{ id (deck_num), name, url, pilot, season, date, code (Alysion deck code), cp (Synthesis CP), colors, cards (main+egg, รหัสแบบ alysioncards), egg: [ids], side, addedAt }`
 - รหัสการ์ด digimoncard.io → alysioncards: `BD04-07` → `BD4-007`, `SD02-03` → `SD2-03` (`toAlysionId` ใน importer); ชื่อบางใบต่างกัน (SD1-07 = "Crimson Impale" vs "Burning Drive")
 - 178 เด็คแรก (2026-12-04) มาจาก export เก่าที่ไม่มีวันที่ (`date: null`)
-- หน้าเว็บ (2026-12-04): ปุ่มแหล่งเด็ค **Alysion / Master Rank / digimonmeta เลือกได้หลายอัน** (toggle, ต้องเหลืออย่างน้อย 1)
+- หน้าเว็บ (2026-12-04): ปุ่มแหล่งเด็ค **Alysion / Master Rank / digimonmeta เลือกได้หลายอัน** (toggle, ต้องเหลืออย่างน้อย 1) + ปุ่ม **ทั้งหมด**
+  (ตอนเปิดทั้งหมดแล้วกดแหล่งเดียว = เหลือแหล่งนั้นแหล่งเดียว)
+  - deploy.yml ใส่ `?v=<commit>` ให้ app.js/style.css ใน index.html — Pages cache 10 นาที เคยเจอ index.html ใหม่ + app.js เก่า → "undefined" + ปุ่ม Master Rank โชว์ 1140 เด็ค
   → `state.srcs` (Set) เก็บใน `alysion.src` เป็น "alysion,mr" (ค่าเก่า "both" = alysion+meta); `prepMR` ใน app.js, id = `"mr"+deck_num`,
   badge 👑 Master Rank (hover = season/pilot/deck code/CP), ลิงก์ = หน้าเด็ค digimoncard.io; ตัวกรอง digimonmeta โชว์เมื่อเปิด meta
 - ยังไม่ได้ใส่ใน `tools/pool.js` (เครื่องมือจัดเด็คยังใช้แค่ Alysion + digimonmeta)
