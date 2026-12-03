@@ -1,5 +1,5 @@
 // Card value table for one colour (for incomplete recommended decks).
-// Usage: node tools/score.js . <Color> [--all] [--src=both|alysion|meta]  (pool rules: tools/pool.js)   (--all = also cards with 0% use)
+// Usage: node tools/score.js . <Color> [--all] [--src=all|both|alysion|mr|meta]  (pool rules: tools/pool.js)   (--all = also cards with 0% use)
 // Columns: ours/own, colour% (deduped decks of that main colour), arch% (decks of the deck's `arch` list, combined),
 // per-archetype %, typical copies (most common count among decks that run it), ★ staple note.
 // score = colour% + arch% + 30 if staple — a starting point only; combos and the path to the complete
@@ -25,7 +25,7 @@ const rows = [...ids].filter(id => C[id] && own[id]).map(id => {
   const s = stap[id], cp = pct(col, id), ap = pct(archAll, id);
   return { id, c: C[id], cp, ap, s, score: Math.round(100 * cp + 100 * ap + (s ? 30 : 0)) };
 }).filter(r => ALL || r.score > 0 || used[r.id]).sort((a, b) => ord(a.c) - ord(b.c) || b.score - a.score);
-console.log(`${color} [src=${POOL.src}]: colour ${count(col)} decks | arch ${archs.map(a => `${a} ${count(byArch[a])}`).join(", ")}  (A=Alysion M=tournament; % weighted, Alysion-only cards from Alysion decks)`);
+console.log(`${color} [src=${POOL.src}]: colour ${count(col)} decks | arch ${archs.map(a => `${a} ${count(byArch[a])}`).join(", ")}  (A=Alysion R=Master Rank T=tournament; % weighted, Master Rank ×1.3, Alysion-only cards from in-game decks)`);
 console.log("kind   id       name                 ours/own col% arch% typ  score " + archs.map(a => a.slice(0, 8).padStart(8)).join(" ") + "  staple");
 for (const r of rows) {
   const note = r.s ? "★ " + (Array.isArray(r.s) ? r.s.map(x => x.note).join("; ") : r.s.note || "") : "";

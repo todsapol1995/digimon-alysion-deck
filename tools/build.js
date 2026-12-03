@@ -1,4 +1,4 @@
-// Usage: node build.js <projectDir> [--src=both|alysion|meta]  (deck pool + weights: tools/pool.js)
+// Usage: node build.js <projectDir> [--src=all|both|alysion|mr|meta]  (deck pool + weights: tools/pool.js)
 const fs = require("fs"), path = require("path");
 const P = process.argv[2];
 const POOL = require("./pool")(P);

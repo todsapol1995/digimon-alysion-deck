@@ -94,7 +94,7 @@ Shortcut บน Desktop: `Deck Analyzer.lnk` → `wscript "Open Deck Analyzer.vb
 - ตัวกรองเด็ค digimonmeta: การ์ดที่ไม่มีใน Alysion (นับเป็นใบ: 0/≤4/≤8/≤12/≤20/ทั้งหมด, `alysion.metaMiss`), ใช้การ์ดถึงซอง
   (ยุคต่อเด็ค = BT สูงสุดในเด็ค; ปัจจุบัน/+1/+2/+3, `alysion.metaEra`), อันดับ (ทั้งหมด/1/Top2/Top4, `alysion.metaPlace`)
 - การ์ดที่ไม่มีใน Alysion (`notInGame`) = กล่องลายเทา "ไม่มีใน Alysion", **ไม่นับในสถิติ/การแยก archetype/สีหลัก**; ตัดเด็คซ้ำใช้กับทั้ง 2 แหล่ง
-- **เครื่องมือจัดเด็คใช้สถิติรวม 2 เว็บ** (2026-11-30, ผู้ใช้ตกลง) ผ่าน `tools/pool.js` (build/score ใช้แล้ว; `--src=alysion|meta|both` ค่าเริ่ม both):
+- **เครื่องมือจัดเด็คใช้สถิติรวมทุกแหล่ง** (2026-11-30, ผู้ใช้ตกลง; เพิ่ม Master Rank 2026-12-04 ดูหัวข้อแหล่งเด็คที่ 3) ผ่าน `tools/pool.js` (build/score ใช้แล้ว; `--src=alysion|meta|both` ค่าเริ่ม both):
   เด็คทัวร์นาเมนต์เฉพาะที่การ์ดครบ 100% Alysion · น้ำหนัก อันดับ 1 = 1.0, Top 4 = 0.8, อื่น 0.6, เด็คชุมชน Alysion 0.7 ·
   การ์ดเฉพาะเกม (BD/SD) คิด % จากเด็ค Alysion เท่านั้น · จำนวนใบตัดตาม restriction ของเกม · แสดงในเครื่องมือเท่านั้น (ไม่แสดงในเว็บ)
 - แท็บการ์ดของฉัน → เด็คที่ใกล้ต่อได้: กางเด็ค/archetype แล้วมี "ขาดแยกตามซอง" (ซอง ×ใบ · CP/coin) — `packBreakdown` ใน app.js
@@ -113,7 +113,7 @@ Shortcut บน Desktop: `Deck Analyzer.lnk` → `wscript "Open Deck Analyzer.vb
   - deploy.yml ใส่ `?v=<commit>` ให้ app.js/style.css ใน index.html — Pages cache 10 นาที เคยเจอ index.html ใหม่ + app.js เก่า → "undefined" + ปุ่ม Master Rank โชว์ 1140 เด็ค
   → `state.srcs` (Set) เก็บใน `alysion.src` เป็น "alysion,mr" (ค่าเก่า "both" = alysion+meta); `prepMR` ใน app.js, id = `"mr"+deck_num`,
   badge 👑 Master Rank (hover = season/pilot/deck code/CP), ลิงก์ = หน้าเด็ค digimoncard.io; ตัวกรอง digimonmeta โชว์เมื่อเปิด meta
-- ยังไม่ได้ใส่ใน `tools/pool.js` (เครื่องมือจัดเด็คยังใช้แค่ Alysion + digimonmeta)
+- `tools/pool.js` ใช้ Master Rank แล้ว (2026-12-04, ผู้ใช้ตกลง): **น้ำหนัก 1.3 ต่อเด็ค สูงสุด** (ทัวร์ฯ #1 1.0 / Top4 0.8 / อื่น 0.6, ชุมชน Alysion 0.7); การ์ด BD/SD คิดจาก Alysion + Master Rank; `--src` ค่าเริ่ม `all` (`both` = Alysion+digimonmeta แบบเดิม, `mr`, `alysion,mr` ได้) — หมายเหตุ: Master Rank มีแค่ ~171 เด็ค น้ำหนักรวมยังน้อยกว่าทัวร์ฯ (~750 เด็ค)
 
 ## เด็คแนะนำจากการ์ดที่มี (ทำแล้ว 2026-11-27) → `เด็คแนะนำ.md`
 - เด็คละสี 6 สี (White มี 3 ใบ: Omnimon ใส่เด็คแดง, Millenniummon ใส่เด็คม่วง) + แผนเล่น/จุดอ่อน/คราฟเพิ่ม (CP)
