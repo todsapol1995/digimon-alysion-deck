@@ -333,6 +333,7 @@ body.readonly .craftinputs input { pointer-events: none; background: transparent
 .metaopts { border-left: 2px solid var(--line); padding-left: 8px; margin-bottom: 10px; }
 .metaopts .hint { margin-top: 4px; }
 .badge.meta { background: #4a3a10; color: #f3c64b; }
+.badge.mr { background: #3b1d5a; color: #d9b8ff; }
 .badge.miss { background: #4a1d22; color: #ff9aa2; }
 .chip.srcchip { cursor: default; border-color: var(--accent); color: var(--accent); }
 .noimg.notingame { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center;

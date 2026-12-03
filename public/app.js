@@ -8,7 +8,13 @@ const ALIAS_KEY = "alysion.archAlias";
 let CARDS = {};
 let DECKS = [];     // decks in use (deduplicated when state.dedupe is on)
 let ALL_DECKS = []; // every deck from the chosen source(s), after the digimonmeta filters
-let SRC_DECKS = { alysion: [], meta: [] }; // prepared decks per source
+let SRC_DECKS = { alysion: [], mr: [], meta: [] }; // prepared decks per source
+// Deck sources (several can be on): alysioncards.com community, digimoncard.io Master Rank, digimonmeta.com tournaments
+const SOURCES = { alysion: "Alysion", mr: "Master Rank", meta: "digimonmeta" };
+const parseSrc = (v) => { // "both" = the old Alysion + digimonmeta setting
+  const l = (v === "both" ? "alysion,meta" : v || "alysion").split(",").filter((x) => SOURCES[x]);
+  return new Set(l.length ? l : ["alysion"]);
+};
 let META = null;    // data/metadecks.json header (fetchedAt, latestBD, eraLimit, …)
 let syncedAt = 0;
 const expanded = new Set();
@@ -17,7 +23,7 @@ const state = { view: "arch", search: "", card: "", colors: new Set(), arch: "",
   archLayout: localStorage.getItem("alysion.archLayout") || "grid",
   dedupe: localStorage.getItem("alysion.dedupe") !== "0",
   // Deck source: alysioncards.com community decks, digimonmeta.com tournament decks (paper TCG), or both
-  src: localStorage.getItem("alysion.src") || "alysion",
+  srcs: parseSrc(localStorage.getItem("alysion.src")),
   metaMiss: Number(localStorage.getItem("alysion.metaMiss") ?? 0), // max copies of cards not in Alysion (-1 = any)
   metaEra: Number(localStorage.getItem("alysion.metaEra") ?? 0),   // packs ahead of the game's latest BD pack
   metaPlace: Number(localStorage.getItem("alysion.metaPlace") ?? 0) }; // 0 = any placement, else top N
@@ -40,7 +46,7 @@ function buildPool() {
     (state.metaMiss < 0 || d.missCopies <= state.metaMiss) &&
     d.era <= latestBD() + state.metaEra &&
     (!state.metaPlace || (d.placeNum && d.placeNum <= state.metaPlace)));
-  ALL_DECKS = state.src === "alysion" ? SRC_DECKS.alysion : state.src === "meta" ? meta : [...SRC_DECKS.alysion, ...meta];
+  ALL_DECKS = [...(state.srcs.has("alysion") ? SRC_DECKS.alysion : []), ...(state.srcs.has("mr") ? SRC_DECKS.mr : []), ...(state.srcs.has("meta") ? meta : [])];
 }
 function applyDedupe() {
   buildPool();
@@ -98,10 +104,17 @@ function prepMeta(m) {
   return d;
 }
 // digimonmeta: the deck's own page (deckinfo2), or the deck-list page it came from for files saved before `q` existed
-const deckLink = (d) => (d.src !== "meta" ? DECK_URL(d.id)
+// digimoncard.io Master Rank deck → same shape as an Alysion deck (date = deck page date; older imports have none)
+function prepMR(m) {
+  return prepDeck({ id: "mr" + m.id, name: m.name, cards: m.cards, publishedAt: m.date ? Date.parse(m.date) : 0, src: "mr",
+    url: m.url, player: m.pilot, season: m.season, code: m.code, cp: m.cp });
+}
+const deckLink = (d) => (d.src === "mr" ? d.url : d.src !== "meta" ? DECK_URL(d.id)
   : d.q ? `https://digimonmeta.com/deck-list/deckinfo2/?${d.q}` : `https://digimonmeta.com/deck-list/${encodeURIComponent(d.page || "")}/`);
 const placeShort = (p) => String(p || "").replace(/(\d+)(st|nd|rd|th) Place/i, "#$1");
-const metaTag = (d) => (d.src === "meta"
+const metaTag = (d) => (d.src === "mr"
+  ? `<span class="badge mr" title="${esc(`Master Rank Season ${d.season ?? "?"} · ${d.player || ""}${d.code ? ` · Deck code ${d.code}` : ""}${d.cp ? ` · ${d.cp.toLocaleString()} CP` : ""}`)}">👑 Master Rank</span>`
+  : d.src === "meta"
   ? `<span class="badge meta" title="${esc(`${d.place} · ${d.tournament} · ${d.player} (${d.country})`)}">🏆 ${esc(placeShort(d.place))}</span>${d.missCopies ? ` <span class="badge miss" title="การ์ดที่ยังไม่มีใน Alysion ${d.missIds} แบบ">ขาด ${d.missCopies} ใบ</span>` : ""}`
   : "");
 
@@ -289,12 +302,12 @@ function renderArch(decks) {
 function renderDecks(decks) {
   const root = $("#deckView");
   const sorted = [...decks].sort((a, b) => (b.publishedAt || 0) - (a.publishedAt || 0));
-  const hasMeta = decks.some((d) => d.src === "meta");
-  root.innerHTML = `<table class="dtable"><thead><tr><th>ชื่อเด็ค</th><th>Archetype</th><th>สี</th><th>ใบ</th>${hasMeta ? "<th>ทัวร์นาเมนต์</th>" : ""}<th>${hasMeta ? "วันที่" : "เผยแพร่"}</th><th></th></tr></thead><tbody></tbody></table>`;
+  const hasMeta = decks.some((d) => d.src !== "alysion");
+  root.innerHTML = `<table class="dtable"><thead><tr><th>ชื่อเด็ค</th><th>Archetype</th><th>สี</th><th>ใบ</th>${hasMeta ? "<th>ที่มา</th>" : ""}<th>${hasMeta ? "วันที่" : "เผยแพร่"}</th><th></th></tr></thead><tbody></tbody></table>`;
   const tb = root.querySelector("tbody");
   for (const d of sorted) {
     const tr = document.createElement("tr");
-    tr.innerHTML = `<td>${esc(d.name || "(ไม่มีชื่อ)")}${state.dedupe && d.dupes ? ` <span class="badge" title="มีเด็คที่การ์ดตรงกันทุกใบอีก ${d.dupes} เด็ค (นับรวมเป็นเด็คนี้)">+${d.dupes} ซ้ำ</span>` : ""} ${metaTag(d)}</td><td><a href="#" class="archlink">${esc(d.arch)}</a></td><td>${d.colors.map(colorDot).join("")}</td><td>${d.total}</td>${hasMeta ? `<td class="small">${d.src === "meta" ? `${esc(d.tournament)} <span class="muted">· ${esc(d.player)}</span>` : `<span class="muted">Alysion</span>`}</td>` : ""}<td>${fmtDate(d.publishedAt)}</td><td><a href="${deckLink(d)}" target="_blank" rel="noopener">เปิด ↗</a></td>`;
+    tr.innerHTML = `<td>${esc(d.name || "(ไม่มีชื่อ)")}${state.dedupe && d.dupes ? ` <span class="badge" title="มีเด็คที่การ์ดตรงกันทุกใบอีก ${d.dupes} เด็ค (นับรวมเป็นเด็คนี้)">+${d.dupes} ซ้ำ</span>` : ""} ${metaTag(d)}</td><td><a href="#" class="archlink">${esc(d.arch)}</a></td><td>${d.colors.map(colorDot).join("")}</td><td>${d.total}</td>${hasMeta ? `<td class="small">${d.src === "meta" ? `${esc(d.tournament)} <span class="muted">· ${esc(d.player)}</span>` : d.src === "mr" ? `Master Rank S${d.season ?? "?"} <span class="muted">· ${esc(d.player)}</span>` : `<span class="muted">Alysion</span>`}</td>` : ""}<td>${fmtDate(d.publishedAt)}</td><td><a href="${deckLink(d)}" target="_blank" rel="noopener">เปิด ↗</a></td>`;
     tr.querySelector(".archlink").addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); state.arch = d.arch; state.view = "arch"; expanded.add(d.arch); syncInputs(); render(); });
     const detail = document.createElement("tr");
     detail.className = "ddetail"; detail.hidden = true;
@@ -972,7 +985,7 @@ function render() {
   if (state.staplesOnly) chips.push(["แสดงเฉพาะ ★ Staple", "staples"]);
   if (state.types.size || state.levels.size) chips.push([`แสดงการ์ด: ${esc([...state.types, ...[...state.levels].sort().map((l) => "Lv." + l)].join(", "))}`, "show"]);
   const removed = ALL_DECKS.length - DECKS.length;
-  const srcLabel = { alysion: "Alysion", meta: "digimonmeta", both: "Alysion + digimonmeta" }[state.src];
+  const srcLabel = Object.keys(SOURCES).filter((k) => state.srcs.has(k)).map((k) => SOURCES[k]).join(" + ");
   $("#summary").innerHTML = `<span class="chip srcchip">${srcLabel}</span> <b>${decks.length}</b> / ${DECKS.length} เด็ค${removed ? ` <span class="muted" title="เด็คที่การ์ดตรงกันทุกใบถูกนับเป็นเด็คเดียว">(ตัดเด็คซ้ำออก ${removed})</span>` : ""} · <b>${archs}</b> archetype ${chips.map(([c, k]) => `<span class="chip on fchip">${c} <b class="x" data-clear="${k}" title="เอาตัวกรองนี้ออก">✕</b></span>`).join(" ")}`;
   $("#archView").hidden = state.view !== "arch";
   $("#statsView").hidden = state.view !== "stats";
@@ -989,8 +1002,8 @@ function syncInputs() {
   $("#fSearch").value = state.search; $("#fCard").value = state.card; $("#fArch").value = state.arch; $("#fDate").value = state.days;
   $("#fStaple").checked = state.staplesOnly;
   $("#fDedupe").checked = state.dedupe;
-  document.querySelectorAll("#fSrc button").forEach((b) => b.classList.toggle("on", b.dataset.s === state.src));
-  $("#metaOpts").hidden = state.src === "alysion";
+  document.querySelectorAll("#fSrc button").forEach((b) => b.classList.toggle("on", state.srcs.has(b.dataset.s)));
+  $("#metaOpts").hidden = !state.srcs.has("meta");
   $("#fMiss").value = state.metaMiss; $("#fPlace").value = state.metaPlace;
   $("#fEra").innerHTML = [0, 1, 2, 3].filter((k) => !META || k <= (META.ahead ?? 3)).map((k) =>
     `<option value="${k}">${k ? `+${k} ซอง (ถึง BT${latestBD() + k})` : `ปัจจุบัน (ถึง BT${latestBD()} = BD-0${latestBD()})`}</option>`).join("");
@@ -1071,18 +1084,19 @@ async function load() {
   const bust = ONLINE ? `?t=${Date.now()}` : ""; // GitHub Pages caches files ~10 min
   const optional = (url) => fetch(url + bust).then((r) => (r.ok ? r.json() : { cards: {} })).catch(() => ({ cards: {} }));
   const collP = ONLINE && ghToken() ? ghLoadCollection().catch(() => optional("data/collection.json")) : optional("data/collection.json");
-  const [cards, decks, staples, coll, rec, meta] = await Promise.all([
+  const [cards, decks, staples, coll, rec, meta, mr] = await Promise.all([
     fetch("data/cards.json" + bust).then((r) => r.json()),
     fetch("data/decks.json" + bust).then((r) => r.json()),
     optional("data/staples.json"),
     collP,
     optional("data/recommended.json"),
     fetch("data/metadecks.json" + bust).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    fetch("data/masterrank.json" + bust).then((r) => (r.ok ? r.json() : null)).catch(() => null),
   ]);
   CARDS = cards; syncedAt = decks.syncedAt; STAPLES = staples.cards || {};
   REC = rec.decks || []; REC_META = { builtAt: rec.builtAt, snapshot: rec.collectionSnapshot || null };
   COLL = { colorsEntered: [], ...coll, cards: coll.cards || {} };
-  SRC_DECKS = { alysion: decks.decks.map((d) => prepDeck({ ...d, src: "alysion" })), meta: (meta?.decks || []).map(prepMeta) };
+  SRC_DECKS = { alysion: decks.decks.map((d) => prepDeck({ ...d, src: "alysion" })), mr: (mr?.decks || []).map(prepMR), meta: (meta?.decks || []).map(prepMeta) };
   META = meta ? { fetchedAt: meta.fetchedAt, latestBD: meta.latestBD, eraLimit: meta.eraLimit, ahead: meta.ahead } : null;
   buildPool();
   DECKS = state.dedupe ? dedupeDecks(ALL_DECKS) : ALL_DECKS;
@@ -1115,7 +1129,9 @@ bind("#fSearch", "search"); bind("#fCard", "card"); bind("#fArch", "arch", Strin
 bind("#fStaple", "staplesOnly", Boolean, "change");
 $("#fSrc").addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b) return;
-  state.src = b.dataset.s; localStorage.setItem("alysion.src", state.src); state.arch = "";
+  // Toggle a source; at least one stays on
+  if (state.srcs.has(b.dataset.s)) { if (state.srcs.size > 1) state.srcs.delete(b.dataset.s); } else state.srcs.add(b.dataset.s);
+  localStorage.setItem("alysion.src", [...state.srcs].join(",")); state.arch = "";
   applyDedupe(); syncInputs(); render();
 });
 for (const [id, key] of [["#fMiss", "metaMiss"], ["#fEra", "metaEra"], ["#fPlace", "metaPlace"]])

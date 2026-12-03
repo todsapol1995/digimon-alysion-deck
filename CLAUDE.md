@@ -85,7 +85,7 @@ Shortcut บน Desktop: `Deck Analyzer.lnk` → `wscript "Open Deck Analyzer.vb
   - รูปที่มี `data-card` จะได้ behavior นี้อัตโนมัติ (event delegation ใน app.js)
 
 ## แหล่งข้อมูลเด็ค 2 เว็บ (เพิ่ม 2026-11-30)
-- ปุ่มบนสุดของ Filter: **Alysion / digimonmeta / รวม 2 เว็บ** (`alysion.src`) — มีผลทุกแท็บที่ใช้เด็ค (Archetypes, สถิติ, Staple %, Decks, การ์ดของฉัน) ยกเว้นเด็คแนะนำ
+- ปุ่มบนสุดของ Filter: **Alysion / Master Rank / digimonmeta** เลือกได้หลายอัน (`alysion.src`; ดูหัวข้อแหล่งเด็คที่ 3) — มีผลทุกแท็บที่ใช้เด็ค (Archetypes, สถิติ, Staple %, Decks, การ์ดของฉัน) ยกเว้นเด็คแนะนำ
 - digimonmeta: หน้า https://digimonmeta.com/deck-list/ แยก ~38 หน้าตามยุคซอง; แต่ละแถวมีลิงก์ `deckinfo2?dn=&date=&cn=&au=&pl=&tn=&dg=4nBT1-001a…`
   - ซองในเกม BD-0N = BT N ของ TCG → เก็บเฉพาะหน้าที่ยุค (BT สูงสุดที่เด็คในหน้าใช้) ≤ BD ล่าสุด + `META_AHEAD` (3) — เกมออกซองใหม่แล้วขยายเอง
   - ณ 2026-11-30: 2,456 เด็ค (ถึง BT7), ครบ 100% Alysion ~783 เด็ค
@@ -98,6 +98,20 @@ Shortcut บน Desktop: `Deck Analyzer.lnk` → `wscript "Open Deck Analyzer.vb
   เด็คทัวร์นาเมนต์เฉพาะที่การ์ดครบ 100% Alysion · น้ำหนัก อันดับ 1 = 1.0, Top 4 = 0.8, อื่น 0.6, เด็คชุมชน Alysion 0.7 ·
   การ์ดเฉพาะเกม (BD/SD) คิด % จากเด็ค Alysion เท่านั้น · จำนวนใบตัดตาม restriction ของเกม · แสดงในเครื่องมือเท่านั้น (ไม่แสดงในเว็บ)
 - แท็บการ์ดของฉัน → เด็คที่ใกล้ต่อได้: กางเด็ค/archetype แล้วมี "ขาดแยกตามซอง" (ซอง ×ใบ · CP/coin) — `packBreakdown` ใน app.js
+
+## แหล่งเด็คที่ 3: Master Rank จาก digimoncard.io (เพิ่ม 2026-12-04)
+- https://digimoncard.io/category/format/alysion/master-rank → `data/masterrank.json` (**commit ลง repo**, ไม่อยู่ใน .gitignore, workflow ไม่เขียนทับ)
+- เว็บนี้มี Cloudflare bot check + robots.txt ห้าม AI agent → **ดึงอัตโนมัติจาก GitHub Actions/Claude ไม่ได้ และห้ามทำตัวหลบ** — ผู้ใช้อัปเดตเอง (manual):
+  1. เปิดหน้า Master Rank ในเบราว์เซอร์ → F12 Console → วาง `tools/masterrank-scrape.js` → ได้ไฟล์ `masterrank-new-<date>.json` (เฉพาะเด็คใหม่:
+     เทียบเลขเด็คกับ masterrank.json ที่ deploy บน Pages + localStorage `alysion.masterrank.known`; หยุดไล่ Load More เมื่อหน้าไม่มีเด็คใหม่)
+  2. `node tools/import-masterrank.mjs <ไฟล์>` → เพิ่มเฉพาะเลขเด็คที่ยังไม่มี (`--update` = เขียนทับ) แล้ว commit + push
+- เด็ค: `{ id (deck_num), name, url, pilot, season, date, code (Alysion deck code), cp (Synthesis CP), colors, cards (main+egg, รหัสแบบ alysioncards), egg: [ids], side, addedAt }`
+- รหัสการ์ด digimoncard.io → alysioncards: `BD04-07` → `BD4-007`, `SD02-03` → `SD2-03` (`toAlysionId` ใน importer); ชื่อบางใบต่างกัน (SD1-07 = "Crimson Impale" vs "Burning Drive")
+- 178 เด็คแรก (2026-12-04) มาจาก export เก่าที่ไม่มีวันที่ (`date: null`)
+- หน้าเว็บ (2026-12-04): ปุ่มแหล่งเด็ค **Alysion / Master Rank / digimonmeta เลือกได้หลายอัน** (toggle, ต้องเหลืออย่างน้อย 1)
+  → `state.srcs` (Set) เก็บใน `alysion.src` เป็น "alysion,mr" (ค่าเก่า "both" = alysion+meta); `prepMR` ใน app.js, id = `"mr"+deck_num`,
+  badge 👑 Master Rank (hover = season/pilot/deck code/CP), ลิงก์ = หน้าเด็ค digimoncard.io; ตัวกรอง digimonmeta โชว์เมื่อเปิด meta
+- ยังไม่ได้ใส่ใน `tools/pool.js` (เครื่องมือจัดเด็คยังใช้แค่ Alysion + digimonmeta)
 
 ## เด็คแนะนำจากการ์ดที่มี (ทำแล้ว 2026-11-27) → `เด็คแนะนำ.md`
 - เด็คละสี 6 สี (White มี 3 ใบ: Omnimon ใส่เด็คแดง, Millenniummon ใส่เด็คม่วง) + แผนเล่น/จุดอ่อน/คราฟเพิ่ม (CP)
