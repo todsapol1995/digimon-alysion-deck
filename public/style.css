@@ -344,3 +344,12 @@ body.readonly .craftinputs input { pointer-events: none; background: transparent
 .packchip { font-size: 12px; padding: 2px 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel2); }
 .packchip.nig { border-style: dashed; color: var(--muted); }
 .nearrow.cheapest > summary { border-left: 3px solid var(--core); padding-left: 6px; }
+
+/* การ์ดของฉัน → เด็คที่ใกล้ต่อได้: whole deck list (มี/ใช้) */
+.fulldeck { margin-top: 10px; }
+.fulldeck > summary { cursor: pointer; color: var(--accent); font-size: 13px; }
+.fulldeck .dgrid { margin-top: 8px; }
+.dcard.own.full span { background: #1f5c34e6; }
+.dcard.own.part span { background: #7a5a12e6; }
+.dcard.own.none img { opacity: .35; filter: grayscale(.8); }
+.dcard.own.none span { background: #6b1f27e6; }

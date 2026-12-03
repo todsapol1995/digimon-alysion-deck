@@ -741,7 +741,21 @@ function nearDeckRow(d, c, showArch) {
     <span class="muted">ขาด ${c.need - c.have} ใบ${c.unknown ? ` <span title="การ์ดสีที่ยังไม่ได้กรอก อาจมีอยู่แล้ว">(${c.unknown} ใบเป็นสีที่ยังไม่กรอก)</span>` : ""}</span>
     <a href="${esc(deckLink(d))}" target="_blank" rel="noopener" class="muted small">ต้นฉบับ ↗</a></summary>
     ${packBreakdown(c.missing)}
-    <div class="tgrid">${c.missing.map(missTile).join("") || `<p class="muted">ครบทุกใบแล้ว 🎉</p>`}</div>`;
+    <div class="tgrid">${c.missing.map(missTile).join("") || `<p class="muted">ครบทุกใบแล้ว 🎉</p>`}</div>
+    <details class="fulldeck"><summary>ดูการ์ดทั้งเด็ค (${d.total} ใบ)</summary><div class="dgrid"></div></details>`;
+  // Whole list, drawn the first time it is opened: owned copies vs copies the deck runs
+  const full = det.querySelector(".fulldeck");
+  full.addEventListener("toggle", () => {
+    const grid = full.querySelector(".dgrid");
+    if (!full.open || grid.innerHTML) return;
+    const items = [...d.items].sort((a, b) => (TYPE_ORDER[a.c.type] ?? 9) - (TYPE_ORDER[b.c.type] ?? 9) || (a.c.level || 0) - (b.c.level || 0));
+    grid.innerHTML = items.map((i) => {
+      const have = Math.min(owned(i.id), i.n);
+      const cls = i.c.notInGame ? "" : have >= i.n ? " full" : have ? " part" : " none";
+      const tip = i.c.notInGame ? "ไม่มีใน Alysion" : `มี ${owned(i.id)} ใบ · เด็คใช้ ${i.n} ใบ`;
+      return `<div class="dcard own${cls}" title="${esc(tip)}">${stapleBadge(i.id, "tstaple")}${imgTag(i.c)}<span>${have}/${i.n}</span></div>`;
+    }).join("");
+  });
   return det;
 }
 
