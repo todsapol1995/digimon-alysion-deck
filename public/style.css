@@ -353,3 +353,15 @@ body.readonly .craftinputs input { pointer-events: none; background: transparent
 .dcard.own.part span { background: #7a5a12e6; }
 .dcard.own.none img { opacity: .35; filter: grayscale(.8); }
 .dcard.own.none span { background: #6b1f27e6; }
+
+/* Master Rank one-click update */
+.mrupd { margin: 4px 0 8px; font-size: 12px; }
+.mrupd > summary { cursor: pointer; color: var(--accent); }
+.mrupd ol { margin: 6px 0 4px 18px; padding: 0; }
+.mrupd li { margin-bottom: 4px; }
+.mrbm { display: inline-block; padding: 2px 8px; border: 1px solid #d9b8ff; border-radius: 6px; background: #3b1d5a; color: #d9b8ff !important; text-decoration: none; cursor: grab; }
+#mrImport { position: fixed; right: 16px; bottom: 16px; z-index: 1000; max-width: 360px; padding: 12px 14px; border-radius: 10px;
+  background: #1b1430; border: 1px solid #d9b8ff; color: #eee; box-shadow: 0 6px 24px #0008; font-size: 13px; }
+#mrImport .mrstat { margin-top: 6px; }
+#mrImport .mract { margin-top: 8px; display: flex; gap: 8px; }
+#mrImport .mract a { color: #d9b8ff; }

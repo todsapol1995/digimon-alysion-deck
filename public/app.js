@@ -1081,6 +1081,107 @@ function setEditUi() {
   b.textContent = ghToken() ? "🔓 ออกจากโหมดแก้ไข" : "🔒 โหมดแก้ไข";
   b.title = ghToken() ? "ลบ token ออกจากเบราว์เซอร์นี้" : "ใส่ GitHub token (เฉพาะเจ้าของ) เพื่อแก้จำนวนการ์ด/ราคา";
 }
+// ---------- Master Rank update (bookmarklet on digimoncard.io → this page → GitHub) ----------
+// public/masterrank-bookmarklet.js reads only the new decks on digimoncard.io and opens this page with them in
+// #mr-import=<json>; we validate, merge (same rules as tools/import-masterrank.mjs) and, after the owner clicks
+// save, commit data/masterrank.json with the owner's token.
+let MR_DB = null; // data/masterrank.json as loaded
+const toAlysionId = (id) => {
+  let m = String(id).match(/^BD0*(\d+)-0*(\d+)$/);
+  if (m) return `BD${m[1]}-${m[2].padStart(3, "0")}`;
+  m = String(id).match(/^SD0*(\d+)-0*(\d+)$/);
+  return m ? `SD${m[1]}-${m[2].padStart(2, "0")}` : String(id);
+};
+const mrConvert = (counts) => { const o = {}; for (const [id, n] of Object.entries(counts || {})) { const k = toAlysionId(id); o[k] = (o[k] || 0) + (Number(n) || 0); } return o; };
+// New decks merged into db (decks already there are kept as they are). Returns { db, added }.
+function mrMerge(db, scraped) {
+  db = db && Array.isArray(db.decks) ? db : { format: 1, source: "https://digimoncard.io/category/format/alysion/master-rank", decks: [] };
+  const byId = new Map(db.decks.map((d) => [d.id, d]));
+  const now = new Date().toISOString();
+  let added = 0;
+  for (const d of scraped.decks || []) {
+    const id = Number(d.id);
+    const main = mrConvert(d.main), egg = mrConvert(d.egg), side = mrConvert(d.side);
+    if (!id || byId.has(id) || !Object.keys(main).length) continue;
+    const cards = { ...main };
+    for (const [k, n] of Object.entries(egg)) cards[k] = (cards[k] || 0) + n;
+    byId.set(id, { id, name: String(d.name || ""), url: String(d.url || ""), pilot: d.pilot ?? null, season: d.season ?? null, date: d.date ?? null,
+      code: d.code ?? null, cp: d.cp ?? null, colors: Array.isArray(d.colors) ? d.colors : [], cards, egg: Object.keys(egg), side, addedAt: now });
+    added++;
+  }
+  return { db: { ...db, updatedAt: now, decks: [...byId.values()].sort((a, b) => b.id - a.id) }, added };
+}
+async function mrSaveToGitHub(scraped, retry = true) {
+  const f = await gh(`/contents/data/masterrank.json?ref=${GH.branch}&t=${Date.now()}`);
+  const { db, added } = mrMerge(JSON.parse(b64ToText(f.content)), scraped);
+  if (!added) return 0;
+  try {
+    await gh("/contents/data/masterrank.json", { method: "PUT", body: JSON.stringify({
+      message: `Update Master Rank decks: +${added} (from website)`, branch: GH.branch, sha: f.sha, content: textToB64(JSON.stringify(db)) }) });
+  } catch (e) {
+    if (retry && /\b(409|422)\b/.test(e.message)) return mrSaveToGitHub(scraped, false); // changed meanwhile: read again
+    throw e;
+  }
+  return added;
+}
+// Decks arrive in the URL fragment (#mr-import=<json>), so anyone could craft such a link: check every field,
+// and save only after the owner clicks the button.
+const MR_CARD_ID = /^[A-Z]{1,3}\d{0,2}-\d{1,3}$/;
+function mrValidDeck(d) {
+  const okCounts = (o) => o && typeof o === "object" && Object.entries(o).every(([k, n]) => MR_CARD_ID.test(k) && Number.isInteger(n) && n >= 1 && n <= 50);
+  return d && Number.isInteger(d.id) && d.id > 0 && typeof d.url === "string" && d.url.startsWith("https://digimoncard.io/deck/")
+    && typeof d.name === "string" && d.name.length <= 300 && okCounts(d.main) && okCounts(d.egg || {}) && okCounts(d.side || {})
+    && Object.values(d.main).reduce((a, n) => a + n, 0) <= 60;
+}
+function mrImportReceiver() {
+  if (!location.hash.startsWith("#mr-import=")) return;
+  let data = null;
+  try { data = JSON.parse(decodeURIComponent(location.hash.slice("#mr-import=".length))); } catch {}
+  history.replaceState(null, "", location.pathname + location.search); // drop the data from the address bar
+  const box = document.createElement("div");
+  box.id = "mrImport";
+  box.innerHTML = `<b>👑 อัปเดต Master Rank</b><div class="mrstat"></div><div class="mract"></div>`;
+  document.body.appendChild(box);
+  const stat = (t) => (box.querySelector(".mrstat").textContent = t);
+  const act = box.querySelector(".mract");
+  const button = (label, fn) => { const b = document.createElement("button"); b.textContent = label; b.onclick = fn; act.appendChild(b); };
+  const decks = Array.isArray(data?.decks) ? data.decks : null;
+  if (!decks || !decks.length || !decks.every(mrValidDeck)) { stat("ข้อมูลที่ส่งมาไม่ถูกต้อง — ไม่ได้บันทึกอะไร"); button("ปิด", () => box.remove()); return; }
+  const pending = { scrapedAt: String(data.scrapedAt || new Date().toISOString()), decks };
+  const ask = () => {
+    act.innerHTML = "";
+    stat(`ได้เด็คใหม่ ${decks.length} เด็คจาก digimoncard.io`);
+    if (!ONLINE) { // local server: hand the file to tools/import-masterrank.mjs
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([JSON.stringify({ format: "masterrank-scrape/1", ...pending }, null, 1)], { type: "application/json" }));
+      a.download = `masterrank-new-${pending.scrapedAt.slice(0, 10)}.json`; a.textContent = "ดาวน์โหลดไฟล์ (ใช้กับ tools/import-masterrank.mjs)";
+      act.appendChild(a); return;
+    }
+    if (!ghToken()) { stat(`ได้เด็คใหม่ ${decks.length} เด็ค — เปิดโหมดแก้ไข (🔒 มุมขวาบน) ก่อน แล้วกดบันทึก`); }
+    button(`บันทึก ${decks.length} เด็คขึ้น GitHub`, save);
+    button("ยกเลิก", () => box.remove());
+  };
+  const save = async () => {
+    if (!ghToken()) { stat("ยังไม่ได้เปิดโหมดแก้ไข — กด 🔒 โหมดแก้ไข มุมขวาบนก่อน"); return; }
+    act.innerHTML = "";
+    stat("กำลังบันทึกขึ้น GitHub…");
+    try {
+      const added = await mrSaveToGitHub(pending);
+      stat(added ? `เพิ่ม ${added} เด็คใหม่ · บันทึกขึ้น GitHub แล้ว ✓ (เว็บจะอัปเดตใน ~2 นาที)` : "เด็คเหล่านี้มีอยู่แล้ว — ไม่มีอะไรต้องบันทึก ✓");
+      button("ปิด", () => box.remove());
+    } catch (e) { stat("บันทึกไม่สำเร็จ: " + e.message); button("ลองอีกครั้ง", save); button("ยกเลิก", () => box.remove()); }
+  };
+  ask();
+}
+// Install link: the bookmarklet source with this page's URL filled in
+fetch("masterrank-bookmarklet.js").then((r) => (r.ok ? r.text() : "")).then((code) => {
+  const a = $("#mrBookmarklet");
+  if (!code || !a) return;
+  const app = location.origin + location.pathname.replace(/index\.html$/, "");
+  a.href = "javascript:" + encodeURIComponent(code.replace('"__APP__"', JSON.stringify(app)));
+}).catch(() => {});
+$("#mrBookmarklet")?.addEventListener("click", (e) => { e.preventDefault(); alert("ลากปุ่มนี้ไปวางที่แถบ Bookmark (Ctrl+Shift+B ถ้ายังไม่เห็นแถบ)\nแล้วกดปุ่มนั้นตอนเปิดหน้า Master Rank ของ digimoncard.io"); });
+
 $("#editBtn").addEventListener("click", async () => {
   if (ghToken()) { if (confirm("ออกจากโหมดแก้ไข และลบ token ออกจากเบราว์เซอร์นี้?")) { localStorage.removeItem(TOKEN_KEY); collSha = null; setEditUi(); render(); } return; }
   const t = (prompt("วาง GitHub token (fine-grained, สิทธิ์ Contents + Actions: Read and write เฉพาะ repo นี้)\ntoken จะเก็บไว้ในเบราว์เซอร์นี้เท่านั้น") || "").trim();
@@ -1111,6 +1212,7 @@ async function load() {
   CARDS = cards; syncedAt = decks.syncedAt; STAPLES = staples.cards || {};
   REC = rec.decks || []; REC_META = { builtAt: rec.builtAt, snapshot: rec.collectionSnapshot || null };
   COLL = { colorsEntered: [], ...coll, cards: coll.cards || {} };
+  MR_DB = mr;
   SRC_DECKS = { alysion: decks.decks.map((d) => prepDeck({ ...d, src: "alysion" })), mr: (mr?.decks || []).map(prepMR), meta: (meta?.decks || []).map(prepMeta) };
   META = meta ? { fetchedAt: meta.fetchedAt, latestBD: meta.latestBD, eraLimit: meta.eraLimit, ahead: meta.ahead } : null;
   buildPool();
@@ -1192,5 +1294,6 @@ async function refreshAndLoad() {
 // Phones: the filter panel is folded; tapping its "Filter" heading opens/closes it
 $("#filters > h3").addEventListener("click", () => $("#filters").classList.toggle("open"));
 setEditUi();
+mrImportReceiver();
 refreshAndLoad();
 setInterval(refreshAndLoad, 60 * 60 * 1000);

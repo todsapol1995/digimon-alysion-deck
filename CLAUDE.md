@@ -106,6 +106,13 @@ Shortcut บน Desktop: `Deck Analyzer.lnk` → `wscript "Open Deck Analyzer.vb
   1. เปิดหน้า Master Rank ในเบราว์เซอร์ → F12 Console → วาง `tools/masterrank-scrape.js` → ได้ไฟล์ `masterrank-new-<date>.json` (เฉพาะเด็คใหม่:
      เทียบเลขเด็คกับ masterrank.json ที่ deploy บน Pages + localStorage `alysion.masterrank.known`; หยุดไล่ Load More เมื่อหน้าไม่มีเด็คใหม่)
   2. `node tools/import-masterrank.mjs <ไฟล์>` → เพิ่มเฉพาะเลขเด็คที่ยังไม่มี (`--update` = เขียนทับ) แล้ว commit + push
+  - **ทางลัด Bookmark (2026-12-07)**: Filter → "👑 อัปเดตเด็ค Master Rank" มีลิงก์ให้ลากไปแถบ Bookmark (`public/masterrank-bookmarklet.js`,
+    app ใส่ URL ตัวเองแทน `"__APP__"` แล้วทำเป็น `javascript:` link). กดบนหน้า Master Rank → แผงมุมขวาล่างไล่เฉพาะเด็คใหม่ →
+    ปุ่ม "ส่งเข้าเว็บแอป" เปิดเว็บแอปด้วย `#mr-import=<json>` → `mrImportReceiver` ใน app.js ตรวจข้อมูล (`mrValidDeck`) ลบ hash ออก
+    แล้วรอผู้ใช้กด "บันทึก N เด็คขึ้น GitHub" (ต้องโหมดแก้ไข) → `mrSaveToGitHub` merge (`mrMerge` = กติกาเดียวกับ importer) + commit ผ่าน Contents API
+    - **ไม่ใช้ postMessage/window.opener**: digimoncard.io อาจส่ง `Cross-Origin-Opener-Policy: same-origin` ซึ่งตัดการเชื่อมแท็บ
+    - ลิงก์ข้อมูลใครก็สร้างได้ → ต้องตรวจทุก field + ต้องกดยืนยันก่อนบันทึกเสมอ; บน localhost ได้ปุ่มดาวน์โหลดไฟล์แทน (ใช้กับ importer)
+    - แก้ bookmarklet แล้วผู้ใช้ต้องลากปุ่มไปวางใหม่ (โค้ดอยู่ใน bookmark)
 - เด็ค: `{ id (deck_num), name, url, pilot, season, date, code (Alysion deck code), cp (Synthesis CP), colors, cards (main+egg, รหัสแบบ alysioncards), egg: [ids], side, addedAt }`
 - รหัสการ์ด digimoncard.io → alysioncards: `BD04-07` → `BD4-007`, `SD02-03` → `SD2-03` (`toAlysionId` ใน importer); ชื่อบางใบต่างกัน (SD1-07 = "Crimson Impale" vs "Burning Drive")
 - 178 เด็คแรก (2026-12-04) มาจาก export เก่าที่ไม่มีวันที่ (`date: null`)
