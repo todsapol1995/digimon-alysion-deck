@@ -1086,9 +1086,11 @@ function setEditUi() {
 // #mr-import=<json>; we validate, merge (same rules as tools/import-masterrank.mjs) and, after the owner clicks
 // save, commit data/masterrank.json with the owner's token.
 let MR_DB = null; // data/masterrank.json as loaded
+// digimoncard.io still uses the old BD-02 numbers (see MR_RENUMBER in tools/import-masterrank.mjs).
+const MR_RENUMBER = { "BD2-005": "BD2-006", "BD2-006": "BD2-007", "BD2-007": "BD2-005" };
 const toAlysionId = (id) => {
   let m = String(id).match(/^BD0*(\d+)-0*(\d+)$/);
-  if (m) return `BD${m[1]}-${m[2].padStart(3, "0")}`;
+  if (m) { const k = `BD${m[1]}-${m[2].padStart(3, "0")}`; return MR_RENUMBER[k] || k; }
   m = String(id).match(/^SD0*(\d+)-0*(\d+)$/);
   return m ? `SD${m[1]}-${m[2].padStart(2, "0")}` : String(id);
 };

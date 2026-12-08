@@ -16,9 +16,12 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DB = path.join(ROOT, "data", "masterrank.json");
 const SOURCE = "https://digimoncard.io/category/format/alysion/master-rank";
 
+// digimoncard.io still uses the old BD-02 numbers; alysioncards.com renumbered three cards to match the printed
+// cards (2026-12-08): Yukinamon 007→005, Andromon 005→006, Myotismon 006→007. Keep in sync with public/app.js.
+export const MR_RENUMBER = { "BD2-005": "BD2-006", "BD2-006": "BD2-007", "BD2-007": "BD2-005" };
 export function toAlysionId(id) {
   let m = String(id).match(/^BD0*(\d+)-0*(\d+)$/);
-  if (m) return `BD${m[1]}-${m[2].padStart(3, "0")}`;
+  if (m) { const k = `BD${m[1]}-${m[2].padStart(3, "0")}`; return MR_RENUMBER[k] || k; }
   m = String(id).match(/^SD0*(\d+)-0*(\d+)$/);
   if (m) return `SD${m[1]}-${m[2].padStart(2, "0")}`;
   return String(id);

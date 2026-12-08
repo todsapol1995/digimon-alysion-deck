@@ -115,6 +115,11 @@ Shortcut บน Desktop: `Deck Analyzer.lnk` → `wscript "Open Deck Analyzer.vb
     - แก้ bookmarklet แล้วผู้ใช้ต้องลากปุ่มไปวางใหม่ (โค้ดอยู่ใน bookmark)
 - เด็ค: `{ id (deck_num), name, url, pilot, season, date, code (Alysion deck code), cp (Synthesis CP), colors, cards (main+egg, รหัสแบบ alysioncards), egg: [ids], side, addedAt }`
 - รหัสการ์ด digimoncard.io → alysioncards: `BD04-07` → `BD4-007`, `SD02-03` → `SD2-03` (`toAlysionId` ใน importer); ชื่อบางใบต่างกัน (SD1-07 = "Crimson Impale" vs "Burning Drive")
+  - **alysioncards เปลี่ยนเลข BD-02 สามใบ** ให้ตรงกับเลขที่พิมพ์บนการ์ด (เห็นครั้งแรกราว 2026-12-04, ย้ายข้อมูล 2026-12-08):
+    Yukinamon 007→**005**, Andromon 005→**006**, Myotismon 006→**007** — digimoncard.io ยังใช้เลขเดิม → `MR_RENUMBER`
+    (import-masterrank.mjs + app.js) แปลงให้; collection.json / decks.js / masterrank.json ย้ายเป็นเลขใหม่แล้ว
+    ถ้า digimoncard.io เปลี่ยนตามเมื่อไหร่ต้องลบ `MR_RENUMBER` (เช็ก: เด็คดำ Andromon ต้องได้ BD2-006)
+    · `data/cards.json` ในเครื่องอาจเก่า (ไม่ commit) — รัน `node sync.mjs` ก่อนเชื่อชื่อการ์ดจากรหัส
 - 178 เด็คแรก (2026-12-04) มาจาก export เก่าที่ไม่มีวันที่ (`date: null`)
 - หน้าเว็บ (2026-12-04): ปุ่มแหล่งเด็ค **Alysion / Master Rank / digimonmeta เลือกได้หลายอัน** (toggle, ต้องเหลืออย่างน้อย 1) + ปุ่ม **ทั้งหมด**
   (ตอนเปิดทั้งหมดแล้วกดแหล่งเดียว = เหลือแหล่งนั้นแหล่งเดียว)
