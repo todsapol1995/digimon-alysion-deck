@@ -22,7 +22,7 @@
   "BT3-085": 3,
   "BT3-086": 1,
   "BT3-087": 2,
-  "BT3-088": 2,
+  "BT3-088": 3,
   "BT3-090": 2,
   "BT3-108": 1,
   "BT3-109": 5,
@@ -431,7 +431,7 @@
   "BT3-112": 1,
   "BT3-105": 1,
   "BT3-021": 1,
-  "BT3-096": 1,
+  "BT3-096": 2,
   "BT3-081": 1,
   "BT3-089": 1,
   "BT3-036": 1,
@@ -444,7 +444,7 @@
   "BT3-026": 1,
   "BT3-059": 1,
   "BT3-035": 1,
-  "BT3-083": 1,
+  "BT3-083": 2,
   "BD3-002": 1,
   "BT4-104": 2,
   "BT4-086": 1,
@@ -774,11 +774,12 @@
     "BT3-076": 1,
     "BT2-074": 4,
     "ST6-08": 3,
-    "ST6-06": 3,
-    "BT3-088": 2,
+    "BT3-083": 2,
+    "ST6-06": 1,
+    "BT3-088": 3,
     "BT2-075": 3,
     "BT3-085": 1,
-    "ST6-11": 2,
+    "ST6-11": 1,
     "P-027": 4,
     "BT4-087": 2,
     "BT2-081": 1,
@@ -789,8 +790,8 @@
     "BT2-110": 2,
     "BD4-010": 2
    },
-   "plan": "สาย MetalGarurumon ม่วง (สายนิยมสุดของสีม่วง: ทัวร์นาเมนต์ + Alysion; เปลี่ยนจากสาย Myotismon/Beelzemon 2026-11-30 เมื่อได้ MetalGarurumon P-027 ×4). บอส MetalGarurumon P-027 ×4 (วิวัฒน์จาก Lv5 ม่วง 3 memory): Digi-Burst 2 = ใช้ Option ม่วงราคา ≤7 ในมือฟรี → Trump Sword (ลบตัวที่ยังไม่นอน รวมบอส Lv6), Nail Bone (เรียก Lv3 + Lv4 จาก trash) โดยไม่เสีย memory. Dracmon ST6-04 ×2 ลงแล้วคืน Option ราคา 1 หรือ 7 จาก trash ขึ้นมือ = Trump Sword / Nail Bone / Death Claw วนใช้ได้เรื่อยๆ. Nail Bone ×3 (ใส่ 80% ของสาย) เติมบอร์ดจาก trash, security ก็เรียก Lv4 ลงมา. ทางขึ้น: Gabumon BT2-069 ×4 (ตายแล้วจั่ว 2 ทิ้ง 1) / Candlemon ×2 (2026-12-01: Lv3 ราคา 2 DP 3000 ใส่ 70% ของสาย แทน Gabumon ST6-03 ×2) / Garurumon ST6-06 ×4 (inherit ตีแล้วจั่ว 1 ทิ้ง 1 = เติม trash) → WereGarurumon ST6-11 (inherit +2000 DP เมื่อ trash ≥5) → MetalGarurumon; Devimon BT2-074 ×4 (Retaliation; ใบที่ 4 แทน Vilemon 2026-12-01) + Devimon ST6-08 ×3 (Blocker) กันหน้า, Gazimon ×2 กันคู่แข่งเพิ่ม memory, Tapirmon ×3 ตายแล้วจั่ว (ใส่ 89% ของสาย). Lv5 LadyDevimon ×2 (จั่ว 2 ทิ้ง 2 + inherit ใช้ Option แล้วลบ Lv3), Myotismon BT2-075 ×3 (วิวัฒน์แค่ 2), SkullMeramon. Anubismon ×2 วิวัฒน์ถูก ลง Lv3 จาก trash ฟรี, MetalGarurumon BT2-081 (ตีแล้วลง Lv3 จาก trash), Millenniummon ปิดเกม. Matt Ishida ×3 ตั้ง memory เป็น 3 ทุกเทิร์น + ดึงการ์ดม่วง/Option กลับจาก trash. Death Claw ×2 สละตัวเราเพื่อลบ Lv4 ลงมา (2026-12-04 ปรับตามสถิติ Master Rank: Dark Retribution BD4-010 ×2 — ลบตัว Lv5 ลงไป ใส่ 75% ของเด็ค Master Rank ม่วง; ลด Garurumon ST6-06 4→3, Candlemon 2→1)",
-   "weak": "Hell's Gate (ลบ Lv6+ ใส่ 70% ของสาย) ยังไม่มี — รับมือบอสด้วย Trump Sword ×2 (วนด้วย Dracmon / ใช้ฟรีผ่าน MetalGarurumon) อย่างเดียว (Dark Retribution ลบได้แค่ Lv5 ลงไป); Meramon (Lv4 ของสาย SkullMeramon ใส่ 60%) ยังไม่มี ใช้ Garurumon ST6-06 แทน; ถ้า MetalGarurumon ไม่มา Lv5 ส่วนใหญ่ไม่มีความสามารถ → เกมช้า. สายเดิม Beelzemon (มี ×3 + Impmon ×4) ยังจัดได้ถ้าอยากเล่นแบบลบตัว Lv4 ตอนวิวัฒน์",
+   "plan": "สาย MetalGarurumon ม่วง (สายนิยมสุดของสีม่วง: ทัวร์นาเมนต์ + Alysion; เปลี่ยนจากสาย Myotismon/Beelzemon 2026-11-30 เมื่อได้ MetalGarurumon P-027 ×4). บอส MetalGarurumon P-027 ×4 (วิวัฒน์จาก Lv5 ม่วง 3 memory): Digi-Burst 2 = ใช้ Option ม่วงราคา ≤7 ในมือฟรี → Trump Sword (ลบตัวที่ยังไม่นอน รวมบอส Lv6), Nail Bone (เรียก Lv3 + Lv4 จาก trash) โดยไม่เสีย memory. Dracmon ST6-04 ×2 ลงแล้วคืน Option ราคา 1 หรือ 7 จาก trash ขึ้นมือ = Trump Sword / Nail Bone / Death Claw วนใช้ได้เรื่อยๆ. Nail Bone ×3 (ใส่ 80% ของสาย) เติมบอร์ดจาก trash, security ก็เรียก Lv4 ลงมา. ทางขึ้น: Gabumon BT2-069 ×4 (ตายแล้วจั่ว 2 ทิ้ง 1) / Candlemon ×2 (2026-12-01: Lv3 ราคา 2 DP 3000 ใส่ 70% ของสาย แทน Gabumon ST6-03 ×2) / Meramon ×2 → SkullMeramon, Garurumon ST6-06 ×1 (inherit ตีแล้วจั่ว 1 ทิ้ง 1 = เติม trash) → WereGarurumon ST6-11 (inherit +2000 DP เมื่อ trash ≥5) → MetalGarurumon; Devimon BT2-074 ×4 (Retaliation; ใบที่ 4 แทน Vilemon 2026-12-01) + Devimon ST6-08 ×3 (Blocker) กันหน้า, Gazimon ×2 กันคู่แข่งเพิ่ม memory, Tapirmon ×3 ตายแล้วจั่ว (ใส่ 89% ของสาย). Lv5 LadyDevimon ×2 (จั่ว 2 ทิ้ง 2 + inherit ใช้ Option แล้วลบ Lv3), Myotismon BT2-075 ×3 (วิวัฒน์แค่ 2), SkullMeramon. Anubismon ×2 วิวัฒน์ถูก ลง Lv3 จาก trash ฟรี, MetalGarurumon BT2-081 (ตีแล้วลง Lv3 จาก trash), Millenniummon ปิดเกม. Matt Ishida ×3 ตั้ง memory เป็น 3 ทุกเทิร์น + ดึงการ์ดม่วง/Option กลับจาก trash. Death Claw ×2 สละตัวเราเพื่อลบ Lv4 ลงมา (2026-12-04 ปรับตามสถิติ Master Rank: Dark Retribution BD4-010 ×2 — ลบตัว Lv5 ลงไป ใส่ 75% ของเด็ค Master Rank ม่วง; ลด Garurumon ST6-06 4→3, Candlemon 2→1) (2026-12-08: ได้การ์ดเพิ่ม → Meramon ×2 แทน Garurumon ST6-06 2 ใบ (Meramon ★ วิวัฒน์ถูก ใส่ 61% ของสาย vs Garurumon 8%), LadyDevimon ใบที่ 3 แทน WereGarurumon ST6-11 1 ใบ (72% vs 10%))",
+   "weak": "Hell's Gate (ลบ Lv6+ ใส่ 70% ของสาย) ยังไม่มี — รับมือบอสด้วย Trump Sword ×2 (วนด้วย Dracmon / ใช้ฟรีผ่าน MetalGarurumon) อย่างเดียว (Dark Retribution ลบได้แค่ Lv5 ลงไป); Meramon มี 2 ใบ (สายใส่ x4); ถ้า MetalGarurumon ไม่มา Lv5 ส่วนใหญ่ไม่มีความสามารถ → เกมช้า. สายเดิม Beelzemon (มี ×3 + Impmon ×4) ยังจัดได้ถ้าอยากเล่นแบบลบตัว Lv4 ตอนวิวัฒน์",
    "ups": [
     [
      "BT4-112",
@@ -798,18 +799,14 @@
     ],
     [
      "BT3-083",
-     3
-    ],
-    [
-     "BT3-088",
-     1
+     2
     ],
     [
      "BT2-083",
      1
     ]
    ],
-   "upsNote": "Hell's Gate ×2 (400 CP) สำคัญสุด: ลบบอส Lv6+ และใช้ฟรีผ่าน Digi-Burst ของ MetalGarurumon ได้; Meramon ×3 (มีแล้ว 1, 120 CP) ต่อ SkullMeramon; LadyDevimon ใบที่ 3, Millenniummon ใบที่ 2 (800 CP) ถ้างบเหลือ"
+   "upsNote": "Hell's Gate ×2 (400 CP) สำคัญสุด: ลบบอส Lv6+ และใช้ฟรีผ่าน Digi-Burst ของ MetalGarurumon ได้; Meramon อีก 2 ให้ครบ 4 (160 CP) ต่อ SkullMeramon; Mimi Tachikawa BT3-096 (มี 2, ได้ memory เมื่อใช้ Option) ยังไม่ใส่เพราะ Tamer+Option เต็ม 12 แล้ว ตัวเลือกที่มีใส่สูงกว่า; Millenniummon ใบที่ 2 (800 CP) ถ้างบเหลือ"
   }
  ]
 }
