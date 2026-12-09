@@ -553,7 +553,8 @@
     "SD2-02": 4,
     "BD2-002": 4,
     "BT1-029": 2,
-    "ST2-03": 2,
+    "ST2-03": 1,
+    "P-004": 1,
     "SD2-03": 4,
     "BD2-003": 4,
     "BT4-025": 2,
@@ -565,9 +566,9 @@
     "SD2-06": 4,
     "BD2-008": 3,
     "ST2-13": 4,
-    "SD2-07": 1
+    "ST2-16": 1
    },
-   "plan": "Yukinamon ตัวเต็มแบบเด็คชุมชน: ตัดการ์ดใต้ตัวคู่แข่งทุกจังหวะ — Renamon SD2-02 (ลงแล้วตัด 1 + inherit ตีแล้วตัด), Viximon SD2-01 (inherit ตีแล้วตัด), Sekkamon SD2-04 (วิวัฒน์แล้วตัด 2 + inherit ตีแล้ว unsuspend), Valner SD2-06 (ตั้ง memory 3 + พักตัวเพื่อตัด 1), Yukinamon BD2-005 (ตัด 3 + Blocker). จบด้วย Yukinamon SD2-05 ×4: ตีตัวที่ยังไม่นอนได้ และในการต่อสู้นับ 'จำนวนการ์ดใต้' แทน DP → ตัวคู่แข่งที่โดนตัดจนเหลือน้อยแพ้หมด. Renamon BD2-002 ค้นการ์ด ALYSION, Tenkomon SD2-03 จั่ว, Pale Death ×1 เด้งตัว Lv.4 ลงมา. Gabumon ST2-03 ×4 (inherit: ตีแล้วตัดการ์ดใต้ตัว Lv.5 ลงมา) ทำให้ตัวบนทุกตัวตัดได้อีกจังหวะ, Omnimon ×2 (ใบที่ 2 จาก BD-01 2026-12-02 แทน WereGarurumon ST2-08 — Omnimon ใส่ 55% ของเด็คฟ้า), Hammer Spark ×4 (+1 memory ฟรี, ★ ใส่ 79% ของสาย ส่วนใหญ่ 4 ใบ — ใบที่ 3–4 ได้เพิ่ม 2026-12-02 แทน Joe Kido และ Pale Death 1 ใบ) เร่งขึ้น Yukinamon เร็วขึ้น. BD-02 รอบ 2 (2026-12-02): Renamon BD2-002 ×4 แทน Gabumon ST2-03 1, Tenkomon BD2-003 ×4 แทน Lobomon 1, Valner BD2-008 ×3 แทน The Ray of Victory (ทั้ง 3 ใบใส่ 88–94% ของสาย). 2026-11-30 (เปิด BD-02): Viximon BD2-001 ×4 แทน SD2-01 2 ใบ (BD2 ใส่ 80% ของสาย), Tenkomon BD2-003 ×3 แทน Ikkakumon, Sekkamon BD2-004 ×4 แทน Gabumon ST2-03 1 ใบ (2026-12-08: Yukinamon BD2-005 ×2 — alysioncards เปลี่ยนเลข BD-02 (Yukinamon 007→005, Andromon 005→006, Myotismon 006→007) ทำให้ช่วง 12-04 เด็คนี้มี Myotismon หลุดเข้ามา 1 ใบ; ใส่ 79% ของสาย Yukinamon ใบละ 2)",
+   "plan": "Yukinamon ตัวเต็มแบบเด็คชุมชน: ตัดการ์ดใต้ตัวคู่แข่งทุกจังหวะ — Renamon SD2-02 (ลงแล้วตัด 1 + inherit ตีแล้วตัด), Viximon SD2-01 (inherit ตีแล้วตัด), Sekkamon SD2-04 (วิวัฒน์แล้วตัด 2 + inherit ตีแล้ว unsuspend), Valner SD2-06 (ตั้ง memory 3 + พักตัวเพื่อตัด 1), Yukinamon BD2-005 (ตัด 3 + Blocker). จบด้วย Yukinamon SD2-05 ×4: ตีตัวที่ยังไม่นอนได้ และในการต่อสู้นับ 'จำนวนการ์ดใต้' แทน DP → ตัวคู่แข่งที่โดนตัดจนเหลือน้อยแพ้หมด. Renamon BD2-002 ค้นการ์ด ALYSION, Tenkomon SD2-03 จั่ว, Cocytus Breath ×1 เด้งตัวคู่แข่งขึ้นมือได้ทุกเลเวล. Gabumon ST2-03 ×1 (inherit: ตีแล้วตัดการ์ดใต้ตัว Lv.5 ลงมา) + Gomamon P-004 ×1 (inherit: ได้ memory เมื่อการ์ดใต้ตัวคู่แข่งโดนทิ้ง) ทำให้ตัวบนทุกตัวตัดได้อีกจังหวะ, Omnimon ×2 (ใบที่ 2 จาก BD-01 2026-12-02 แทน WereGarurumon ST2-08 — Omnimon ใส่ 55% ของเด็คฟ้า), Hammer Spark ×4 (+1 memory ฟรี, ★ ใส่ 79% ของสาย ส่วนใหญ่ 4 ใบ — ใบที่ 3–4 ได้เพิ่ม 2026-12-02 แทน Joe Kido และ Pale Death 1 ใบ) เร่งขึ้น Yukinamon เร็วขึ้น. BD-02 รอบ 2 (2026-12-02): Renamon BD2-002 ×4 แทน Gabumon ST2-03 1, Tenkomon BD2-003 ×4 แทน Lobomon 1, Valner BD2-008 ×3 แทน The Ray of Victory (ทั้ง 3 ใบใส่ 88–94% ของสาย). 2026-11-30 (เปิด BD-02): Viximon BD2-001 ×4 แทน SD2-01 2 ใบ (BD2 ใส่ 80% ของสาย), Tenkomon BD2-003 ×3 แทน Ikkakumon, Sekkamon BD2-004 ×4 แทน Gabumon ST2-03 1 ใบ (2026-12-08: Yukinamon BD2-005 ×2 — alysioncards เปลี่ยนเลข BD-02 (Yukinamon 007→005, Andromon 005→006, Myotismon 006→007) ทำให้ช่วง 12-04 เด็คนี้มี Myotismon หลุดเข้ามา 1 ใบ; ใส่ 79% ของสาย Yukinamon ใบละ 2) (2026-12-09 ตรวจการ์ดที่มีแต่ยังไม่ใส่: Cocytus Breath ×1 (เด้งตัวคู่แข่งขึ้นมือได้ทุกเลเวล = รับมือบอส, ใส่ 66%) แทน Pale Death; Gomamon P-004 ×1 แทน Gabumon ST2-03 1)",
    "weak": "Lv.4 10 ใบ (Lobomon 2 — วิวัฒน์บน Tamer สีฟ้าได้ด้วย); เจอเด็คที่ลงตัวไม่มีการ์ดใต้เยอะๆ (เช่น rookie rush) แผนตัดการ์ดใต้จะทำอะไรไม่ได้ ต้องพึ่ง Pale Death (เหลือ 1 ใบ) / Yukinamon ตีตรง",
    "ups": [
     [
@@ -586,8 +587,9 @@
     "WarGreymon"
    ],
    "egg": {
-    "BT1-006": 4,
-    "BT4-003": 1
+    "BT1-006": 2,
+    "BT4-003": 2,
+    "BT3-003": 1
    },
    "main": {
     "BT2-034": 4,
@@ -595,16 +597,17 @@
     "BT4-038": 3,
     "BT4-115": 1,
     "BT1-045": 2,
+    "BT1-049": 1,
     "BT4-094": 1,
     "BT2-035": 1,
     "BT3-037": 4,
     "BT4-042": 4,
     "BT1-051": 1,
-    "BD1-008": 2,
+    "BD1-008": 1,
     "BT3-038": 1,
     "BT3-039": 2,
     "BT2-038": 2,
-    "BT4-046": 1,
+    "BT4-046": 2,
     "BT1-061": 1,
     "BT1-062": 2,
     "BT3-043": 2,
@@ -612,12 +615,11 @@
     "BT4-048": 1,
     "BT2-087": 2,
     "BT1-087": 1,
-    "BT1-105": 1,
     "BT4-104": 2,
     "BT2-098": 3,
     "BT4-106": 2
    },
-   "plan": "คอนโทรลลด DP: แทบทุกตัวมีเอฟเฟกต์ −DP ตอนลง/วิวัฒน์ (MagnaAngemon −3000, Mistymon 2×−3000, SlashAngemon −8000, WarGrowlmon Digi-Burst −4000) + option Blast Fire (ตั้ง DP = 3000) / Eden's Javelin ×3 (จั่ว 1 + −1000 ต่อการ์ดในมือ; ใบที่ 2 แทน Symphony No.1 — 2026-11-30 ตามสถิติรวม Alysion + ทัวร์นาเมนต์, ใบที่ 3 จาก BD-02 แทน GeoGreymon 1 ใบ). Kentaurosmon ลด Security Attack ของคู่แข่งได้ 5 ตัว และ Salamon/Magnadramon/Tactical Retreat ช่วยเติม security เมื่อโดนกดดัน. Kari Kamiya ให้ memory เมื่อ security เหลือ ≤3, T.K. Takaishi ×1 (ได้จาก BD-01 2026-12-02 แทน Tactical Retreat!; ใส่ 94% ของเด็คเหลือง). ใหม่จาก BD-04: Purge Shine ×2 (คู่แข่งทั้งกระดาน −3000 — กวาด Lv.3/Lv.4), Tai Kamiya (+1000 DP ทุกตัวเมื่อ security ≤3 และได้ memory เมื่อลบด้วย DP 0). Piddomon ×3 (★ Blocker วิวัฒน์ 1, ใส่ 43% ของเด็คเหลือง ส่วนใหญ่ 4 ใบ — ใบที่ 2–3 จาก BD-04 2026-12-02 แทน Angemon / Meicoomon), Antylamon (★ วิวัฒน์ถูกต่อจาก Turuiemon), Magnadramon ×2 (ใบที่ 2 จาก BD-02 2026-12-02 แทน ShineGreymon — สาย Magnadramon ใส่ 100%), Blinding Ray (ทิ้ง security 1 ใบ ได้ 2 memory — ใส่ 71% ของเด็ค Master Rank เหลือง). BushiAgumon ×3 (Rush ตีได้ทันทีที่ลง, ใส่ 56% ของสายที่เทียบ ส่วนใหญ่ 4 ใบ — ใบที่ 3 จาก BD-04 2026-12-02 แทน Tinkermon). Salamon BT2-034 ×4 (★ ใส่ 76% ของเด็คเหลือง — ใบที่ 3–4 จาก BD-02 แทน Kudamon ×2 ที่แทบไม่มีใครใส่: ตายแล้วเติม security). Lucemon ×1 (ใส่ 92% ของ archetype ที่เทียบ) เป็นตัวปลายเกม — ลงถูกเมื่อ trash ≥10 ซึ่งเด็คนี้ถึงช้า อย่าเก็บไว้ในมือแรกถ้าไม่มี Lv.3 ตัวอื่น (mulligan) (2026-12-04 ปรับตามสถิติ Master Rank: Code Cracking → Blinding Ray ×1 — ใส่ 71% ของเด็ค Master Rank เหลือง) (2026-12-08: Blinding Ray ×2 แทน GeoGreymon BT2-035 1 ใบ — ไกด์ Staple บอกใส่เต็มจำนวน, สาย WarGreymon ใส่ 88%) (2026-12-08 ปรับสัดส่วน: Blast Fire เหลือ 1 → Piddomon ใบที่ 4 — Blocker ราคาวิวัฒน์ถูก ใส่ 99% ในสาย WarGreymon) (2026-12-09 BD-03: Turuiemon ครบ 4 (94% ของสาย WarGreymon) แทน GeoGreymon 1, Salamon BT3-033 ใบที่ 2 (51%) แทน Agumon BT2-033 1) (2026-12-09 BD-01: Tsukaimon BT1-045 ใบที่ 2 (58% ของสาย WarGreymon) แทน Agumon BT2-033 ใบสุดท้าย)",
+   "plan": "คอนโทรลลด DP: แทบทุกตัวมีเอฟเฟกต์ −DP ตอนลง/วิวัฒน์ (MagnaAngemon ×1 −3000, WarGrowlmon ×2 Digi-Burst −4000, Mistymon 2×−3000, SlashAngemon −8000, WarGrowlmon Digi-Burst −4000) + option Eden's Javelin ×3 (จั่ว 1 + −1000 ต่อการ์ดในมือ; ใบที่ 2 แทน Symphony No.1 — 2026-11-30 ตามสถิติรวม Alysion + ทัวร์นาเมนต์, ใบที่ 3 จาก BD-02 แทน GeoGreymon 1 ใบ). Kentaurosmon ลด Security Attack ของคู่แข่งได้ 5 ตัว และ Salamon/Magnadramon/Tactical Retreat ช่วยเติม security เมื่อโดนกดดัน. Kari Kamiya ให้ memory เมื่อ security เหลือ ≤3, T.K. Takaishi ×1 (ได้จาก BD-01 2026-12-02 แทน Tactical Retreat!; ใส่ 94% ของเด็คเหลือง). ใหม่จาก BD-04: Purge Shine ×2 (คู่แข่งทั้งกระดาน −3000 — กวาด Lv.3/Lv.4), Tai Kamiya (+1000 DP ทุกตัวเมื่อ security ≤3 และได้ memory เมื่อลบด้วย DP 0). Piddomon ×3 (★ Blocker วิวัฒน์ 1, ใส่ 43% ของเด็คเหลือง ส่วนใหญ่ 4 ใบ — ใบที่ 2–3 จาก BD-04 2026-12-02 แทน Angemon / Meicoomon), Antylamon (★ วิวัฒน์ถูกต่อจาก Turuiemon), Magnadramon ×2 (ใบที่ 2 จาก BD-02 2026-12-02 แทน ShineGreymon — สาย Magnadramon ใส่ 100%), Blinding Ray (ทิ้ง security 1 ใบ ได้ 2 memory — ใส่ 71% ของเด็ค Master Rank เหลือง). BushiAgumon ×3 (Rush ตีได้ทันทีที่ลง, ใส่ 56% ของสายที่เทียบ ส่วนใหญ่ 4 ใบ — ใบที่ 3 จาก BD-04 2026-12-02 แทน Tinkermon). Salamon BT2-034 ×4 (★ ใส่ 76% ของเด็คเหลือง — ใบที่ 3–4 จาก BD-02 แทน Kudamon ×2 ที่แทบไม่มีใครใส่: ตายแล้วเติม security). Lucemon ×1 (ใส่ 92% ของ archetype ที่เทียบ) เป็นตัวปลายเกม — ลงถูกเมื่อ trash ≥10 ซึ่งเด็คนี้ถึงช้า อย่าเก็บไว้ในมือแรกถ้าไม่มี Lv.3 ตัวอื่น (mulligan) (2026-12-04 ปรับตามสถิติ Master Rank: Code Cracking → Blinding Ray ×1 — ใส่ 71% ของเด็ค Master Rank เหลือง) (2026-12-08: Blinding Ray ×2 แทน GeoGreymon BT2-035 1 ใบ — ไกด์ Staple บอกใส่เต็มจำนวน, สาย WarGreymon ใส่ 88%) (2026-12-08 ปรับสัดส่วน: Blast Fire เหลือ 1 → Piddomon ใบที่ 4 — Blocker ราคาวิวัฒน์ถูก ใส่ 99% ในสาย WarGreymon) (2026-12-09 BD-03: Turuiemon ครบ 4 (94% ของสาย WarGreymon) แทน GeoGreymon 1, Salamon BT3-033 ใบที่ 2 (51%) แทน Agumon BT2-033 1) (2026-12-09 BD-01: Tsukaimon BT1-045 ใบที่ 2 (58% ของสาย WarGreymon) แทน Agumon BT2-033 ใบสุดท้าย) (2026-12-09 ตรวจการ์ดที่มีแต่ยังไม่ใส่: ไข่ Upamon ×1 + Koromon ×2 + Cupimon ×2 (เดิม Cupimon 4 — สาย WarGreymon ใส่ Koromon 85%/Upamon 80%), WarGrowlmon ใบที่ 2 (58%) แทน MagnaAngemon 1, Labramon ×1 (จั่วเมื่อลบด้วย DP เป็น 0) แทน Blast Fire)",
    "weak": "Tamer สีเหลืองมี Kari ×2 + Tai ×1 + T.K. ×1 → RizeGreymon/ShineGreymon ใช้ความสามารถได้ไม่เต็ม ; แรงบุกช้า ถ้าคู่แข่งบุกเร็วมาก security จะหมดก่อนตั้งตัว",
    "ups": [
     [
@@ -652,16 +654,16 @@
    },
    "main": {
     "BT1-068": 1,
+    "BT1-067": 1,
     "BT3-046": 2,
     "BT4-052": 2,
     "BT2-042": 4,
     "BT1-064": 3,
     "BT1-070": 3,
-    "BT1-071": 3,
+    "BT1-071": 4,
     "BT1-073": 1,
     "BT3-048": 2,
     "BT3-050": 1,
-    "BT3-051": 1,
     "BD4-004": 1,
     "BD1-009": 2,
     "BT4-059": 2,
@@ -677,11 +679,10 @@
     "BT3-094": 1,
     "BT4-095": 1,
     "BT2-100": 3,
-    "BT2-101": 1,
     "BT1-110": 1,
     "BT2-102": 2
    },
-   "plan": "ล็อกบอร์ดด้วยการ suspend: Kuwagamon / Puppet Pummel / Cherry Blast / Tentomon (inherit) ทำให้ตัวคู่แข่งนอนอยู่ → Lillymon / Puppetmon ห้าม unsuspend → Terrors Cluster ส่งตัวที่นอนอยู่ลงใต้เด็ค. ตัวบุก Kabuterimon / Gargomon ได้ +1000 DP ต่อตัวคู่แข่งที่นอนอยู่, HerculesKabuterimon ×2 มี Piercing + unsuspend ได้ (BD-01 2026-12-02: Rosemon ใบที่ 2 แทน Herc 1, Goblimon ใบที่ 3 แทน Kokuwamon 1). Dokugumon ค้น Lv5+Lv6 ช่วยหาตัวจบ. Leomon BD4-004 (inherit: ตายแล้วคู่แข่ง unsuspend ไม่ได้ = ล็อกต่อ) + GrapLeomon BD4-005 (ใส่ 40% ของเด็คเขียว, ชื่อ Leomon ต่อกับ GrapLeomon BT4-057 ×3) — เป็นทางไปสาย Leomon BD-04. Yoshino Fujieda (ใส่ 75% ของสาย Rosemon) คืน Digi-Egg จาก trash,  Goblimon ×2 (ใบที่ 2 แทน Aruraumon — 2026-11-30 ตามสถิติรวม Alysion + ทัวร์นาเมนต์). Terriermon ×2 (ใหม่ 2026-11-28; ใส่ 33% ของเด็คเขียว ส่วนใหญ่ 2 ใบ): ตราบที่อยู่บนบอร์ด คู่แข่งได้ memory จากอย่างอื่นนอกจาก Tamer ไม่ได้ — ตัด memory จาก inherit/Option ของคู่แข่ง. Argomon Digi-Egg ×4 + Argomon Lv3 ×4 (BD-02 2026-11-30: ใส่ 100%/85% ของสายที่เทียบ — แทน Frimon 1, Budmon 1, Lalamon 2). ใหม่จาก BD-04: Lalamon ×2 (inherit ของสาย Rosemon) + Lilamon ×2 (Digi-Burst suspend / ตีแล้ว suspend เพิ่มเมื่อมี Tamer) (2026-12-09 BD-03: Blossomon ×1 (★ Digisorption −3 ลดค่าวิวัฒน์, ใส่ 67% ของเด็คเขียว) แทน GrapLeomon BT4-057 1 ใบ) (2026-12-09 BD-01: Flower Cannon ×1 (suspend 1 ตัว ราคา 2, ใส่ 65% ของสาย) แทน Cherry Blast 1)",
+   "plan": "ล็อกบอร์ดด้วยการ suspend: Kuwagamon / Puppet Pummel / Flower Cannon / Tentomon (inherit) ทำให้ตัวคู่แข่งนอนอยู่ → Lillymon / Puppetmon ห้าม unsuspend → Terrors Cluster ส่งตัวที่นอนอยู่ลงใต้เด็ค. ตัวบุก Kabuterimon / Gargomon ได้ +1000 DP ต่อตัวคู่แข่งที่นอนอยู่, HerculesKabuterimon ×2 มี Piercing + unsuspend ได้ (BD-01 2026-12-02: Rosemon ใบที่ 2 แทน Herc 1, Goblimon ใบที่ 3 แทน Kokuwamon 1). Palmon ค้น Lv4 จาก 3 ใบบน. Leomon BD4-004 (inherit: ตายแล้วคู่แข่ง unsuspend ไม่ได้ = ล็อกต่อ) + GrapLeomon BD4-005 (ใส่ 40% ของเด็คเขียว, ชื่อ Leomon ต่อกับ GrapLeomon BT4-057 ×3) — เป็นทางไปสาย Leomon BD-04. Yoshino Fujieda (ใส่ 75% ของสาย Rosemon) คืน Digi-Egg จาก trash,  Goblimon ×2 (ใบที่ 2 แทน Aruraumon — 2026-11-30 ตามสถิติรวม Alysion + ทัวร์นาเมนต์). Terriermon ×2 (ใหม่ 2026-11-28; ใส่ 33% ของเด็คเขียว ส่วนใหญ่ 2 ใบ): ตราบที่อยู่บนบอร์ด คู่แข่งได้ memory จากอย่างอื่นนอกจาก Tamer ไม่ได้ — ตัด memory จาก inherit/Option ของคู่แข่ง. Argomon Digi-Egg ×4 + Argomon Lv3 ×4 (BD-02 2026-11-30: ใส่ 100%/85% ของสายที่เทียบ — แทน Frimon 1, Budmon 1, Lalamon 2). ใหม่จาก BD-04: Lalamon ×2 (inherit ของสาย Rosemon) + Lilamon ×2 (Digi-Burst suspend / ตีแล้ว suspend เพิ่มเมื่อมี Tamer) (2026-12-09 BD-03: Blossomon ×1 (★ Digisorption −3 ลดค่าวิวัฒน์, ใส่ 67% ของเด็คเขียว) แทน GrapLeomon BT4-057 1 ใบ) (2026-12-09 BD-01: Flower Cannon ×1 (suspend 1 ตัว ราคา 2, ใส่ 65% ของสาย) แทน Cherry Blast 1) (2026-12-09 ตรวจการ์ดที่มีแต่ยังไม่ใส่: Vegiemon ใบที่ 4 (63%) แทน Dokugumon, Palmon BT1-067 ×1 (41%) แทน Cherry Blast)",
    "weak": "Tamer มี Mimi/Ken/Yoshino อย่างละใบ; Rosemon มี 2 ใบ; ไม่มีการลบตัวตรงๆ เลย (พึ่งการ suspend + ตีทะลุ) — แพ้ Blocker หนาๆ (สีดำ)",
    "ups": [
     [
@@ -716,10 +717,9 @@
    },
    "main": {
     "BD3-003": 4,
-    "BT2-054": 3,
+    "BT2-054": 4,
     "BT2-055": 3,
-    "BT4-063": 1,
-    "BT2-052": 2,
+    "BT2-052": 1,
     "BD3-004": 3,
     "BT4-067": 1,
     "BT2-058": 4,
@@ -727,7 +727,7 @@
     "BT3-067": 1,
     "BT2-056": 1,
     "BD3-005": 2,
-    "BD2-006": 3,
+    "BD2-006": 4,
     "BT2-061": 3,
     "BD3-007": 1,
     "BT3-075": 1,
@@ -740,9 +740,9 @@
     "BT2-106": 1,
     "BT3-106": 2,
     "BT4-096": 2,
-    "BD3-009": 2
+    "BT4-109": 2
    },
-   "plan": "กำแพง Blocker: ตัว Blocker เต็มทุกเลเวล (Pteromon, Gotsumon, Galemon, Sealsdramon 6000, Guardromon 7000, Andromon ×3, Machinedramon (Blocker + ลงแล้ว De-Digivolve 2 ตัวคู่แข่ง 2 ตัว — ใหม่จาก BD-02),  BryweLudramon ×1 inherit Blocker, Millenniummon ×1 ปิดเกม: ส่งตัวคู่แข่งลงใต้เด็ค) + Shoto Kazama ได้ memory เมื่อมี Blocker, Izzy Izumi (★) ได้ memory/ค้นการ์ดในเด็คดำล้วน. Commandramon ×1 (ตายแล้วเรียก Commandramon ตัวใหม่จาก 3 ใบบน = แลกตัวไม่เสียบอร์ด), Numemon (★ วิวัฒน์ 1), Black Gale Armor ×2 (ทุกตัว +2000 DP จนจบเทิร์นคู่แข่ง — ส่วนใหญ่ใส่ 2). BD-03 2026-12-02: Pteromon ×2 / Galemon ×3 / Shoto Kazama ×3 (สาย Zephagamon ใส่ 90–100%) แทน Commandramon 1, Sealsdramon 1, Greymon 1, Black Gale Armor 1, Guardromon ×4 / Hagurumon ×3 (ใบที่ 3 แทน Baboongamon / Psychemon — 2026-11-30 ตามสถิติรวม Alysion + ทัวร์นาเมนต์; Guardromon ใบที่ 4 จาก BD-02 แทน Sealsdramon 1 ใบ). BD-02: Andromon BT2-061 ×1 (Blocker 7000, ใส่ 44% ของเด็คดำ) แทน MetalGreymon 1 + Andromon BD2-006 1, Machinedramon + WarGreymon ใบที่ 2 แทน BanchoGolemon ×2. ฝั่งบุกใช้ MetalGreymon BT2-063 ×2 (Reboot, inherit Security A. +1) / GrandGalemon / Zephagamon และ Beast Cyclone ×2 (★ ใบที่ 2 ได้ 2026-11-29 แทน Psychemon 1 ใบ) เพิ่ม Security A. +1 ให้ทุก Blocker/Reboot. ลบตัวด้วย Andromon BD2-006 ×3 (วิวัฒน์แล้วลบตัวคู่แข่ง; ใส่ 45% ของสาย — BD-02 2026-12-02 แทน MetalGreymon 1 + Andromon BT2-061 1), Infinity Cannon (2026-12-04: เอา WarGreymon BT2-065 ×2 ออก (เด็ค Master Rank ดำไม่ใส่เลย) → Andromon BT2-061 เป็น ×3 — แก้ Lv5/Lv6 ให้ตรงสัดส่วน) (2026-12-08 ปรับสัดส่วน: Lv5 เกิน → ตัด WereGarurumon: Sagittarius + MetalGreymon 1 ใบ (ใส่แค่ 10% ในสาย Zephagamon) ใส่ Izzy Izumi ใบที่ 2 + Hagurumon ใบที่ 4 แทน) (2026-12-09 BD-03: Pteromon ครบ 4 (ใส่ 97% ของสาย) แทน Hagurumon 2 ใบ; Craniamon BT3-075 ×1 (Blocker + ตัว Blocker ของเราไม่โดนลบจากเอฟเฟกต์คู่แข่ง, ใส่ 82% ของสาย Zephagamon) แทน MetalGreymon) (2026-12-09 BD-02: Millenniummon ×1 (เด็คสาย Zephagamon ใส่ 44%, วิวัฒน์จาก Lv6 ดำได้) แทน BryweLudramon 1 ใบ (0% ในสาย))",
+   "plan": "กำแพง Blocker: ตัว Blocker เต็มทุกเลเวล (Pteromon, Gotsumon, Galemon, Sealsdramon 6000, Guardromon 7000, Andromon ×3, Machinedramon (Blocker + ลงแล้ว De-Digivolve 2 ตัวคู่แข่ง 2 ตัว — ใหม่จาก BD-02),  BryweLudramon ×1 inherit Blocker, Millenniummon ×1 ปิดเกม: ส่งตัวคู่แข่งลงใต้เด็ค) + Shoto Kazama ได้ memory เมื่อมี Blocker, Izzy Izumi (★) ได้ memory/ค้นการ์ดในเด็คดำล้วน. Numemon (★ วิวัฒน์ 1), Final Zubagon Punch ×2 (+3000 DP จนจบเทิร์นคู่แข่ง ถ้าถึง 16000 ได้ Blocker เพิ่ม — ใส่ 56% ของสาย Zephagamon). BD-03 2026-12-02: Pteromon ×2 / Galemon ×3 / Shoto Kazama ×3 (สาย Zephagamon ใส่ 90–100%) แทน Commandramon 1, Sealsdramon 1, Greymon 1, Black Gale Armor 1, Guardromon ×4 / Hagurumon ×1. BD-02: Andromon BT2-061 ×1 (Blocker 7000, ใส่ 44% ของเด็คดำ) แทน MetalGreymon 1 + Andromon BD2-006 1, Machinedramon + WarGreymon ใบที่ 2 แทน BanchoGolemon ×2. ฝั่งบุกใช้ MetalGreymon BT2-063 ×2 (Reboot, inherit Security A. +1) / GrandGalemon / Zephagamon และ Beast Cyclone ×2 (★ ใบที่ 2 ได้ 2026-11-29 แทน Psychemon 1 ใบ) เพิ่ม Security A. +1 ให้ทุก Blocker/Reboot. ลบตัวด้วย Andromon BD2-006 ×3 (วิวัฒน์แล้วลบตัวคู่แข่ง; ใส่ 45% ของสาย — BD-02 2026-12-02 แทน MetalGreymon 1 + Andromon BT2-061 1), Infinity Cannon (2026-12-04: เอา WarGreymon BT2-065 ×2 ออก (เด็ค Master Rank ดำไม่ใส่เลย) → Andromon BT2-061 เป็น ×3 — แก้ Lv5/Lv6 ให้ตรงสัดส่วน) (2026-12-08 ปรับสัดส่วน: Lv5 เกิน → ตัด WereGarurumon: Sagittarius + MetalGreymon 1 ใบ (ใส่แค่ 10% ในสาย Zephagamon) ใส่ Izzy Izumi ใบที่ 2 + Hagurumon ใบที่ 4 แทน) (2026-12-09 BD-03: Pteromon ครบ 4 (ใส่ 97% ของสาย) แทน Hagurumon 2 ใบ; Craniamon BT3-075 ×1 (Blocker + ตัว Blocker ของเราไม่โดนลบจากเอฟเฟกต์คู่แข่ง, ใส่ 82% ของสาย Zephagamon) แทน MetalGreymon) (2026-12-09 BD-02: Millenniummon ×1 (เด็คสาย Zephagamon ใส่ 44%, วิวัฒน์จาก Lv6 ดำได้) แทน BryweLudramon 1 ใบ (0% ในสาย)) (2026-12-09 ตรวจการ์ดที่มีแต่ยังไม่ใส่: Gotsumon ใบที่ 4 (72%) แทน Commandramon, Andromon BD2-006 ใบที่ 4 (66%) แทน Hagurumon 1, Final Zubagon Punch ×2 (56%) แทน Black Wind Armor ×2)",
    "weak": "Zephagamon มี 1 ใบ (เด็คชุมชนใส่ 3–4), GrandGalemon 2 → ใช้สาย ALYSION ได้ยังไม่เต็ม; Blocker หลายตัวโจมตีไม่ได้/เสีย memory ตอนตี → เกมยาว ปิดช้า",
    "ups": [
     [
@@ -783,19 +783,19 @@
     "BT2-074": 4,
     "ST6-08": 3,
     "BT3-083": 3,
+    "BT2-072": 2,
     "BT3-088": 3,
     "BT2-075": 3,
     "BT3-085": 2,
     "P-027": 4,
-    "BT4-087": 2,
     "BT2-083": 2,
     "BT2-090": 3,
-    "ST6-16": 3,
+    "ST6-16": 4,
     "ST6-15": 2,
     "BT2-110": 2,
-    "BD4-010": 2
+    "BD4-010": 1
    },
-   "plan": "สาย MetalGarurumon ม่วง (สายนิยมสุดของสีม่วง: ทัวร์นาเมนต์ + Alysion; เปลี่ยนจากสาย Myotismon/Beelzemon 2026-11-30 เมื่อได้ MetalGarurumon P-027 ×4). บอส MetalGarurumon P-027 ×4 (วิวัฒน์จาก Lv5 ม่วง 3 memory): Digi-Burst 2 = ใช้ Option ม่วงราคา ≤7 ในมือฟรี → Trump Sword (ลบตัวที่ยังไม่นอน รวมบอส Lv6), Nail Bone (เรียก Lv3 + Lv4 จาก trash) โดยไม่เสีย memory. Dracmon ST6-04 ×2 ลงแล้วคืน Option ราคา 1 หรือ 7 จาก trash ขึ้นมือ = Trump Sword / Nail Bone / Death Claw วนใช้ได้เรื่อยๆ. Nail Bone ×3 (ใส่ 80% ของสาย) เติมบอร์ดจาก trash, security ก็เรียก Lv4 ลงมา. ทางขึ้น: Gabumon BT2-069 ×4 (ตายแล้วจั่ว 2 ทิ้ง 1) / Candlemon ×2 (2026-12-01: Lv3 ราคา 2 DP 3000 ใส่ 70% ของสาย แทน Gabumon ST6-03 ×2) / Meramon ×3 → SkullMeramon ×2 → MetalGarurumon; Devimon BT2-074 ×4 (Retaliation; ใบที่ 4 แทน Vilemon 2026-12-01) + Devimon ST6-08 ×3 (Blocker) กันหน้า, Gazimon ×2 กันคู่แข่งเพิ่ม memory, Tapirmon ×3 ตายแล้วจั่ว (ใส่ 89% ของสาย). Lv5 LadyDevimon ×2 (จั่ว 2 ทิ้ง 2 + inherit ใช้ Option แล้วลบ Lv3), Myotismon BT2-075 ×3 (วิวัฒน์แค่ 2), SkullMeramon. Anubismon ×2 วิวัฒน์ถูก ลง Lv3 จาก trash ฟรี, Millenniummon ×2 ปิดเกม. Matt Ishida ×3 ตั้ง memory เป็น 3 ทุกเทิร์น + ดึงการ์ดม่วง/Option กลับจาก trash. Death Claw ×2 สละตัวเราเพื่อลบ Lv4 ลงมา (2026-12-04 ปรับตามสถิติ Master Rank: Dark Retribution BD4-010 ×2 — ลบตัว Lv5 ลงไป ใส่ 75% ของเด็ค Master Rank ม่วง; ลด Garurumon ST6-06 4→3, Candlemon 2→1) (2026-12-08: ได้การ์ดเพิ่ม → Meramon ×2 แทน Garurumon ST6-06 2 ใบ (Meramon ★ วิวัฒน์ถูก ใส่ 61% ของสาย vs Garurumon 8%), LadyDevimon ใบที่ 3 แทน WereGarurumon ST6-11 1 ใบ (72% vs 10%)) (2026-12-09 BD-03: Meramon ใบที่ 3 แทน Garurumon ST6-06, SkullMeramon ใบที่ 2 แทน WereGarurumon ST6-11 — ทั้งคู่ใส่ 53–61% ของสาย vs 8–10%) (2026-12-09 BD-02: ได้ Millenniummon ใบที่ 2 → ×2 (ใส่ 77% ของสาย) แทน MetalGarurumon BT2-081)",
+   "plan": "สาย MetalGarurumon ม่วง (สายนิยมสุดของสีม่วง: ทัวร์นาเมนต์ + Alysion; เปลี่ยนจากสาย Myotismon/Beelzemon 2026-11-30 เมื่อได้ MetalGarurumon P-027 ×4). บอส MetalGarurumon P-027 ×4 (วิวัฒน์จาก Lv5 ม่วง 3 memory): Digi-Burst 2 = ใช้ Option ม่วงราคา ≤7 ในมือฟรี → Trump Sword (ลบตัวที่ยังไม่นอน รวมบอส Lv6), Nail Bone (เรียก Lv3 + Lv4 จาก trash) โดยไม่เสีย memory. Dracmon ST6-04 ×2 ลงแล้วคืน Option ราคา 1 หรือ 7 จาก trash ขึ้นมือ = Trump Sword / Nail Bone / Death Claw วนใช้ได้เรื่อยๆ. Nail Bone ×4 (ใส่ 86% ของสาย) เติมบอร์ดจาก trash, security ก็เรียก Lv4 ลงมา. ทางขึ้น: Gabumon BT2-069 ×4 (ตายแล้วจั่ว 2 ทิ้ง 1) / Candlemon ×2 (2026-12-01: Lv3 ราคา 2 DP 3000 ใส่ 70% ของสาย แทน Gabumon ST6-03 ×2) / Meramon ×3 → SkullMeramon ×2 → MetalGarurumon; Devimon BT2-074 ×4 (Retaliation; ใบที่ 4 แทน Vilemon 2026-12-01) + Devimon ST6-08 ×3 (Blocker) กันหน้า, Gazimon ×2 กันคู่แข่งเพิ่ม memory, Tapirmon ×3 ตายแล้วจั่ว (ใส่ 89% ของสาย). Lv5 LadyDevimon ×2 (จั่ว 2 ทิ้ง 2 + inherit ใช้ Option แล้วลบ Lv3), Myotismon BT2-075 ×3 (วิวัฒน์แค่ 2), SkullMeramon. Vilemon ×2 (Blocker Lv4 ใส่ 62% ของสาย), Millenniummon ×2 ปิดเกม. Matt Ishida ×3 ตั้ง memory เป็น 3 ทุกเทิร์น + ดึงการ์ดม่วง/Option กลับจาก trash. Death Claw ×2 สละตัวเราเพื่อลบ Lv4 ลงมา (2026-12-04 ปรับตามสถิติ Master Rank: Dark Retribution BD4-010 ×1 — ลบตัว Lv5 ลงไป ใส่ 75% ของเด็ค Master Rank ม่วง; ลด Garurumon ST6-06 4→3, Candlemon 2→1) (2026-12-08: ได้การ์ดเพิ่ม → Meramon ×2 แทน Garurumon ST6-06 2 ใบ (Meramon ★ วิวัฒน์ถูก ใส่ 61% ของสาย vs Garurumon 8%), LadyDevimon ใบที่ 3 แทน WereGarurumon ST6-11 1 ใบ (72% vs 10%)) (2026-12-09 BD-03: Meramon ใบที่ 3 แทน Garurumon ST6-06, SkullMeramon ใบที่ 2 แทน WereGarurumon ST6-11 — ทั้งคู่ใส่ 53–61% ของสาย vs 8–10%) (2026-12-09 BD-02: ได้ Millenniummon ใบที่ 2 → ×2 (ใส่ 77% ของสาย) แทน MetalGarurumon BT2-081) (2026-12-09 ตรวจการ์ดที่มีแต่ยังไม่ใส่: Vilemon ×2 แทน Anubismon ×2 (62% vs 32%), Nail Bone ใบที่ 4 แทน Dark Retribution 1)",
    "weak": "Hell's Gate (ลบ Lv6+ ใส่ 70% ของสาย) ยังไม่มี — รับมือบอสด้วย Trump Sword ×2 (วนด้วย Dracmon / ใช้ฟรีผ่าน MetalGarurumon) อย่างเดียว (Dark Retribution ลบได้แค่ Lv5 ลงไป); Meramon มี 3 ใบ (สายใส่ x4); ถ้า MetalGarurumon ไม่มา Lv5 ส่วนใหญ่ไม่มีความสามารถ → เกมช้า. สายเดิม Beelzemon (มี ×3 + Impmon ×4) ยังจัดได้ถ้าอยากเล่นแบบลบตัว Lv4 ตอนวิวัฒน์",
    "ups": [
     [

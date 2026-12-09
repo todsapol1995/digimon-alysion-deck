@@ -20,6 +20,7 @@ description: จัดเด็คแนะนำใหม่จากการ�
   node -e "const r=require('./data/recommended.json'),c=require('./data/collection.json').cards,C=require('./data/cards.json');for(const id of new Set([...Object.keys(c),...Object.keys(r.collectionSnapshot||{})])){const d=(c[id]||0)-((r.collectionSnapshot||{})[id]||0);if(d)console.log((d>0?'+':'')+d,id,C[id]?.name,C[id]?.color,C[id]?.type,'L'+C[id]?.level)}"
   ```
 - นอกจาก diff ให้เช็กด้วยว่า **การ์ดที่มีของสีนั้นใบไหนที่ใช้บ่อยในเด็คชุมชน (≥30%) แต่ไม่ได้อยู่ในเด็ค** (`node tools/dump.js . <Color>` ดู %) — กันกรณี snapshot พลาด
+  — ตรวจเร็วทุกสี: ใบที่ `score.js` ขึ้น ours < min(own, typ) และ arch% ≥40 หรือ score ≥100 (2026-12-09 เจอค้างหลายใบ เช่น Vilemon มี 6 แต่ไม่ได้ใส่)
   และถ้าผู้ใช้เอ่ยชื่อการ์ดใหม่ ให้ยืนยันว่าอยู่ในเด็คหรือมีเหตุผลที่ไม่ใส่
 - เช็ก `data/restrictions.json` (การจำกัดตาม**เกม** ไม่ใช่ตามเว็บ) — ถ้าผู้ใช้บอกว่าเกมเปลี่ยนกติกา ให้แก้ไฟล์นี้ก่อนแล้ว sync ใหม่
 
