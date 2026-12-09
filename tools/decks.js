@@ -46,7 +46,7 @@ const DECKS = {
       "BT3-088": 3, "BT2-075": 3, "BT3-085": 2,
       "P-027": 4, "BT2-083": 2,
       "BT2-090": 3,
-      "ST6-16": 4, "ST6-15": 2, "BT2-110": 2, "BD4-010": 1 } },
+      "ST6-16": 4, "ST6-15": 1, "BT2-110": 2, "BT4-112": 2 } },
 };
 module.exports = DECKS;
 if (require.main === module) {
