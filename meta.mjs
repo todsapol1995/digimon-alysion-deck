@@ -44,6 +44,45 @@ function parsePage(html, page) {
   return decks;
 }
 
+// Card names + images for cards the game doesn't have yet (used by the "พรีวิวซองถัดไป" tab).
+// digimonmeta set pages list every card as <img src=".../BT5-010_C.jpg" alt="Greymon (BT5-010) - TCG Card">.
+const CARDS_URL = "https://digimonmeta.com/cards-2/";
+const setOf = (id) => id.split("-")[0];                          // "BT5-010" → "BT5"
+function slugSet(url) {                                          // ".../bt-05-cards-battle…" → "BT5", ".../st-9-cards…" → "ST9"
+  const slug = url.split("/").filter(Boolean).pop();
+  if (/^promo/.test(slug)) return "P";
+  const m = slug.match(/^(bt|st|ex)-?0*(\d+)/i);
+  return m ? m[1].toUpperCase() + m[2] : null;
+}
+export function parseCardPage(html) {
+  const out = {};
+  for (const m of html.matchAll(/<img[^>]*?src="([^"]+)"[^>]*?alt="([^"]*?)\s*\(([A-Z0-9]+-\d+)\)[^"]*"/g)) {
+    const [, img, name, id] = m;
+    const src = img.replace(/\?.*$/, "");
+    // Prefer the plain "<id>.jpg" (normal art); otherwise keep the first image found
+    if (out[id] && !src.endsWith(`/${id}.jpg`)) continue;
+    out[id] = { name: decodeHtml(name).trim(), img: src };
+  }
+  return out;
+}
+async function syncMetaCards(dataDir, decks, cards, log) {
+  const file = path.join(dataDir, "metacards.json");
+  const need = new Set(decks.flatMap((d) => Object.keys(d.cards)).filter((id) => !cards[id]));
+  const sets = new Set([...need].map(setOf));
+  const index = await getText(CARDS_URL);
+  const urls = [...new Set([...index.matchAll(/href="(https:\/\/digimonmeta\.com\/[^"#?]+)"/g)].map((m) => m[1]))]
+    .filter((u) => sets.has(slugSet(u)));
+  const found = {};
+  for (const url of urls) {
+    try { Object.assign(found, parseCardPage(await getText(url))); } catch (e) { log(`  cards ${url}: ${e.message}`); }
+    await sleep(300);
+  }
+  const out = {};
+  for (const id of need) if (found[id]) out[id] = found[id];
+  await writeFile(file, JSON.stringify({ fetchedAt: Date.now(), cards: out }));
+  log(`  card names: ${Object.keys(out).length}/${need.size} not-in-game cards (${urls.length} set pages)`);
+}
+
 // cards = cards.json object (already synced). Returns a summary, or null when the existing file is still fresh.
 export async function syncMeta(dataDir, cards, log = console.log, { force = false } = {}) {
   const file = path.join(dataDir, "metadecks.json");
@@ -53,6 +92,9 @@ export async function syncMeta(dataDir, cards, log = console.log, { force = fals
   try { prev = JSON.parse(await readFile(file, "utf8")); } catch {}
   if (!force && prev && prev.format === FORMAT && prev.eraLimit === eraLimit && Date.now() - prev.fetchedAt < MAX_AGE) {
     log(`digimonmeta: up to date (${prev.decks.length} decks, fetched ${new Date(prev.fetchedAt).toISOString()})`);
+    try { await readFile(path.join(dataDir, "metacards.json")); } catch {
+      try { await syncMetaCards(dataDir, prev.decks, cards, log); } catch (e) { log(`  card names: ${e.message}`); }
+    }
     return null;
   }
   log(`Fetching digimonmeta deck lists (formats up to BT${eraLimit})…`);
@@ -87,5 +129,6 @@ export async function syncMeta(dataDir, cards, log = console.log, { force = fals
   const out = { format: FORMAT, source: LIST_URL, fetchedAt: Date.now(), latestBD, eraLimit, ahead: META_AHEAD, pages, decks };
   await writeFile(file, JSON.stringify(out));
   log(`  ${decks.length} tournament decks kept`);
+  try { await syncMetaCards(dataDir, decks, cards, log); } catch (e) { log(`  card names: ${e.message} (kept old metacards.json)`); }
   return { decks: decks.length, eraLimit };
 }

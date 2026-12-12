@@ -100,6 +100,15 @@ Shortcut บน Desktop: `Deck Analyzer.lnk` → `wscript "Open Deck Analyzer.vb
 - แท็บการ์ดของฉัน → เด็คที่ใกล้ต่อได้: กางเด็คแล้วมี "ดูการ์ดทั้งเด็ค (N ใบ)" (2026-12-04) — ทุกใบในเด็ค ป้าย มี/ใช้ (เขียว = ครบ, ส้ม = มีบางส่วน, แดง+ภาพจาง = ไม่มี), วาดตอนเปิดครั้งแรก (`.fulldeck` ใน `nearDeckRow`)
 - แท็บการ์ดของฉัน → เด็คที่ใกล้ต่อได้: กางเด็ค/archetype แล้วมี "ขาดแยกตามซอง" (ซอง ×ใบ · CP/coin) — `packBreakdown` ใน app.js
 
+## แท็บ 🔮 พรีวิวซองถัดไป (เพิ่ม 2026-12-12)
+- ดูสถิติเด็คทัวร์นาเมนต์ digimonmeta ของยุคหน้า (BT5/6/7 = ซองที่เกมยังไม่มี) — **ดูอย่างเดียว ไม่ใช้จัดเด็คแนะนำ** (ผู้ใช้ตกลง)
+- ยุคต่อเด็ค = BT สูงสุดในเด็ค; ปุ่มยุคแสดงตั้งแต่ BD ล่าสุดขึ้นไป · ตัวกรองอันดับ ทั้งหมด/Top4/#1 · นับการ์ด**ทุกใบ** (รวมใบที่ยังไม่มีในเกม)
+- Archetype = **ชื่อเด็คที่ผู้เล่นตั้ง** (ผู้ใช้เลือก) ผ่าน `pvArch`: ตัดคำสี/"deck", แปลงชื่อย่อ (`PV_ALIAS` เช่น lkm → LordKnightmon,
+  omega → Omnimon) + เติม "mon" ถ้าตรงชื่อการ์ด, ไม่สนลำดับคำ; กลุ่ม < 3 เด็ครวมเป็น "อื่นๆ" — เจอชื่อที่ควรรวมกันให้เพิ่มใน `PV_ALIAS`
+- ชื่อ+รูปการ์ดที่ไม่มีใน Alysion: `meta.mjs` `syncMetaCards` อ่านหน้ารายการการ์ดแต่ละซองของ digimonmeta (จาก /cards-2/, alt="Name (ID) - TCG Card")
+  → `data/metacards.json` (ไม่ commit; deploy.yml ดึงไฟล์ที่ deploy ไว้กลับมาเหมือน metadecks) — ไม่มีสี/เลเวล
+- ทดสอบ node fetch ใน cloud sandbox ต้องใช้ `NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt`
+
 ## แหล่งเด็คที่ 3: Master Rank จาก digimoncard.io (เพิ่ม 2026-12-04)
 - https://digimoncard.io/category/format/alysion/master-rank → `data/masterrank.json` (**commit ลง repo**, ไม่อยู่ใน .gitignore, workflow ไม่เขียนทับ)
 - เว็บนี้มี Cloudflare bot check + robots.txt ห้าม AI agent → **ดึงอัตโนมัติจาก GitHub Actions/Claude ไม่ได้ และห้ามทำตัวหลบ** — ผู้ใช้อัปเดตเอง (manual):

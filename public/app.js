@@ -984,6 +984,119 @@ function fillArchSelect() {
   sel.value = state.arch;
 }
 
+// ---------- พรีวิวซองถัดไป: tournament decks (digimonmeta) of one era, every card counted ----------
+// Archetype = the deck name players gave it, normalised (colour words/"deck" dropped, nicknames → card names, word order ignored).
+let META_RAW = [], META_CARDS = {};
+const PV = { era: Number(localStorage.getItem("alysion.pvEra")) || 0, place: localStorage.getItem("alysion.pvPlace") || "all",
+  show: localStorage.getItem("alysion.pvShow") || "all", open: new Set(), more: false };
+const PV_DROP = new Set(["red", "blue", "yellow", "green", "black", "purple", "violet", "white", "deck", "decks", "list", "the", "and", "with", "mono", "version", "ver"]);
+const PV_ALIAS = { lkm: "lordknightmon", lordknight: "lordknightmon", wargrey: "wargreymon", wargey: "wargreymon", omega: "omnimon", omegamon: "omnimon",
+  nidhog: "nidhoggmon", nidhogg: "nidhoggmon", granku: "grankuwagamon", ulforce: "ulforceveedramon", imperial: "imperialdramon",
+  chaosduke: "chaosdukemon", metalgaruru: "metalgarurumon", garuru: "garurumon", donedevi: "donedevimon", crusader: "crusadermon",
+  lilith: "lilithmon", shine: "shinegreymon", duke: "dukemon", hexe: "hexeblaumon", rafflesi: "rafflesimon", diaboro: "diaboromon", ragnal: "ragnaloardmon", maste: "", jes: "jesmon" };
+let PV_NAMES = null; // "wargreymon" → "WarGreymon"
+function pvNames() {
+  if (PV_NAMES) return PV_NAMES;
+  PV_NAMES = {};
+  for (const c of [...Object.values(CARDS), ...Object.values(META_CARDS)]) {
+    const n = String(c.name || "").split(/[:(]/)[0].trim();
+    if (/mon$/i.test(n)) PV_NAMES[n.toLowerCase().replace(/[^a-z0-9]/g, "")] ||= n;
+  }
+  return PV_NAMES;
+}
+function pvArch(name) {
+  const names = pvNames();
+  const toks = String(name || "").toLowerCase().replace(/d(a|o)ne ?devi(mon)?/g, "donedevi").replace(/[^a-z0-9]+/g, " ").split(" ")
+    .filter((t) => t && !PV_DROP.has(t)).map((t) => (t in PV_ALIAS ? PV_ALIAS[t] : !t.endsWith("mon") && names[t + "mon"] ? t + "mon" : t)).filter(Boolean);
+  const uniq = [...new Set(toks)].sort();
+  return { key: uniq.join(" "), label: uniq.map((t) => names[t] || t[0].toUpperCase() + t.slice(1)).join(" ") };
+}
+const pvEra = (d) => Math.max(0, ...Object.keys(d.cards).map((id) => +(id.match(/^BT(\d+)-/)?.[1] || 0)));
+function pvCard(id) {
+  const c = CARDS[id];
+  if (c) return c;
+  const m = META_CARDS[id] || {};
+  return { id, name: m.name || id, img: m.img || "", notInGame: true };
+}
+function pvStats(decks) {
+  const cnt = {};
+  for (const d of decks) for (const [id, n] of Object.entries(d.cards)) { const r = (cnt[id] ||= { id, incl: 0, copies: 0 }); r.incl++; r.copies += n; }
+  return Object.values(cnt).map((r) => ({ ...r, c: pvCard(r.id), pct: (r.incl / decks.length) * 100, avg: r.copies / r.incl })).sort((a, b) => b.incl - a.incl || b.copies - a.copies);
+}
+function pvTile(r) {
+  const c = r.c, have = owned(c.id);
+  const st = c.notInGame ? `<span class="pvst new">ใหม่</span>` : have ? `<span class="pvst own">มี ${have}</span>` : `<span class="pvst none">ยังไม่มี</span>`;
+  return `<div class="tile pvtile" title="${esc(`${c.name} (${c.id})`)}">
+    <div class="timg">${c.img ? `<img loading="lazy" src="${esc(c.img)}" data-card="${esc(c.id)}" alt="${esc(c.name)}">` : `<div class="noimg">${esc(c.name)}</div>`}
+      <span class="tcopies">×${r.avg.toFixed(1)}</span>${st}</div>
+    <div class="tbar"><div class="fill" style="width:${r.pct.toFixed(1)}%"></div></div>
+    <div class="tstat"><b>${r.pct.toFixed(0)}%</b> <span class="muted">(${r.incl})</span></div>
+    <div class="pvname">${esc(c.name)}</div></div>`;
+}
+const pvShowOk = (r) => PV.show === "all" || (PV.show === "new" ? r.c.notInGame : !r.c.notInGame);
+function renderPreview() {
+  const root = $("#pvView");
+  const latest = META?.latestBD || 0;
+  const all = META_RAW.map((d) => ({ ...d, era: pvEra(d) }));
+  const eras = [...new Set(all.map((d) => d.era))].filter((e) => e >= latest).sort((a, b) => a - b); // current pack + later
+  if (!eras.length) { root.innerHTML = `<p class="empty">ยังไม่มีข้อมูลเด็คจาก digimonmeta</p>`; return; }
+  if (!eras.includes(PV.era)) PV.era = eras.find((e) => e > latest) ?? eras[eras.length - 1];
+  const placeOk = (d) => PV.place === "all" || (PV.place === "1" ? d.placeNum === 1 : d.placeNum && d.placeNum <= 4);
+  const decks = all.filter((d) => d.era === PV.era && placeOk(d));
+  const dates = decks.map((d) => d.date).filter(Boolean).sort();
+  const groups = [...groupBy(decks, (d) => pvArch(d.name).key)].map(([key, ds]) => ({ key, label: pvArch(ds[0].name).label || "(ไม่ระบุชื่อ)", ds }))
+    .sort((a, b) => b.ds.length - a.ds.length);
+  const big = groups.filter((g) => g.ds.length >= 3), small = groups.filter((g) => g.ds.length < 3);
+  if (small.length) big.push({ key: "__other", label: `อื่นๆ (กลุ่มที่มีไม่ถึง 3 เด็ค ${small.length} กลุ่ม)`, ds: small.flatMap((g) => g.ds), other: true });
+  const eraBtn = (e) => `<button class="chip${e === PV.era ? " on" : ""}" data-era="${e}">BT${e}${e <= latest ? " (ปัจจุบัน)" : ` +${e - latest}`}</button>`;
+  const placeBtn = (k, l) => `<button class="chip${PV.place === k ? " on" : ""}" data-place="${k}">${l}</button>`;
+  const showBtn = (k, l) => `<button class="chip${PV.show === k ? " on" : ""}" data-show="${k}">${l}</button>`;
+  const cards = pvStats(decks);
+  const newShare = decks.length ? cards.filter((r) => r.c.notInGame).reduce((s, r) => s + r.copies, 0) / decks.reduce((s, d) => s + Object.values(d.cards).reduce((a, b) => a + b, 0), 0) * 100 : 0;
+  const shown = cards.filter(pvShowOk);
+  const limit = PV.more ? shown.length : 48;
+  root.innerHTML = `
+    <div class="pvhead">
+      <div><span class="muted">ยุค (ซองใหม่สุดที่เด็คใช้):</span> ${eras.map(eraBtn).join(" ")}</div>
+      <div><span class="muted">อันดับ:</span> ${placeBtn("all", "ทั้งหมด")} ${placeBtn("4", "Top 4")} ${placeBtn("1", "#1")}</div>
+    </div>
+    <p class="muted pvnote"><b>${decks.length}</b> เด็คทัวร์นาเมนต์ TCG${dates.length ? ` (${fmtDate(Date.parse(dates[0]))} – ${fmtDate(Date.parse(dates[dates.length - 1]))})` : ""}
+      · การ์ดที่ยังไม่มีใน Alysion = <b>${newShare.toFixed(0)}%</b> ของการ์ดในเด็ค · ชื่อ archetype มาจากชื่อเด็คที่ผู้เล่นตั้ง (รวมชื่อที่เขียนต่างกัน)
+      · ข้อมูลนี้ใช้ดูเท่านั้น ไม่ใช้จัดเด็คแนะนำ</p>
+    <h3 class="pvh">Archetype ยอดนิยม</h3>
+    <div class="pvarchs">${big.map((g) => {
+      const col = {}; for (const d of g.ds) for (const c of d.colors || []) col[c] = (col[c] || 0) + 1;
+      const cols = Object.entries(col).filter(([, n]) => n / g.ds.length >= 0.3).sort((a, b) => b[1] - a[1]).map(([c]) => colorDot(c)).join("");
+      const wins = g.ds.filter((d) => d.placeNum === 1).length, top4 = g.ds.filter((d) => d.placeNum && d.placeNum <= 4).length;
+      const open = PV.open.has(g.key);
+      const top = open ? pvStats(g.ds) : pvStats(g.ds).slice(0, 6);
+      return `<article class="pvarch${open ? " open" : ""}" data-key="${esc(g.key)}">
+        <div class="pvrow"><span class="pvtitle">${cols} <b>${esc(g.label)}</b></span>
+          <span><b>${g.ds.length}</b> เด็ค · ${((g.ds.length / decks.length) * 100).toFixed(1)}%</span>
+          <span class="muted">🏆 #1 ×${wins} · Top4 ×${top4}</span>
+          <span class="pvprev">${open ? "" : top.filter((r) => r.c.img).slice(0, 6).map((r) => `<img loading="lazy" src="${esc(r.c.img)}" data-card="${esc(r.c.id)}">`).join("")}</span>
+          <span class="chev">${open ? "▾" : "▸"}</span></div>
+        ${open ? `<div class="pvbody">
+          ${g.other ? `<p class="muted">ชื่อในกลุ่มนี้: ${esc(small.map((s) => `${s.label || "(ไม่มีชื่อ)"} ×${s.ds.length}`).join(", "))}</p>` : ""}
+          <div class="tgrid">${top.filter(pvShowOk).slice(0, 40).map(pvTile).join("")}</div>
+          <details class="dlist"><summary>รายชื่อเด็ค (${g.ds.length})</summary>${g.ds.slice().sort((x, y) => String(y.date).localeCompare(String(x.date))).map((d) =>
+            `<a href="https://digimonmeta.com/deck-list/deckinfo2/?${esc(d.q)}" target="_blank" rel="noopener">${esc(d.name || "(ไม่มีชื่อ)")}</a> <span class="badge meta">🏆 ${esc(placeShort(d.place))}</span> <span class="muted">${esc(d.date || "")} · ${esc(d.tournament)} · ${esc(d.country)}</span>`).join("<br>")}</details>
+        </div>` : ""}
+      </article>`;
+    }).join("")}</div>
+    <h3 class="pvh">การ์ดที่ใช้บ่อย <span class="muted">(% ของ ${decks.length} เด็คที่ใส่ · ×N = ใบเฉลี่ยในเด็คที่ใส่)</span></h3>
+    <div class="pvhead"><div>${showBtn("all", "ทุกใบ")} ${showBtn("new", "เฉพาะใบที่ยังไม่มีในเกม")} ${showBtn("game", "เฉพาะใบที่มีในเกมแล้ว")}</div></div>
+    <div class="tgrid">${shown.slice(0, limit).map(pvTile).join("")}</div>
+    ${shown.length > limit ? `<p><button class="pvmore">แสดงทั้งหมด (${shown.length} ใบ)</button></p>` : ""}`;
+  root.querySelectorAll("[data-era]").forEach((b) => b.addEventListener("click", () => { PV.era = +b.dataset.era; localStorage.setItem("alysion.pvEra", PV.era); PV.open.clear(); PV.more = false; renderPreview(); }));
+  root.querySelectorAll("[data-place]").forEach((b) => b.addEventListener("click", () => { PV.place = b.dataset.place; localStorage.setItem("alysion.pvPlace", PV.place); renderPreview(); }));
+  root.querySelectorAll("[data-show]").forEach((b) => b.addEventListener("click", () => { PV.show = b.dataset.show; localStorage.setItem("alysion.pvShow", PV.show); PV.more = false; renderPreview(); }));
+  root.querySelector(".pvmore")?.addEventListener("click", () => { PV.more = true; renderPreview(); });
+  root.querySelectorAll(".pvrow").forEach((row) => row.addEventListener("click", () => {
+    const k = row.parentElement.dataset.key; PV.open.has(k) ? PV.open.delete(k) : PV.open.add(k); renderPreview();
+  }));
+}
+
 function render() {
   const decks = filteredDecks();
   $("#coreVal").textContent = state.core; $("#flexVal").textContent = state.flex; $("#minVal").textContent = state.min;
@@ -1007,9 +1120,11 @@ function render() {
   $("#deckView").hidden = state.view !== "decks";
   $("#collView").hidden = state.view !== "coll";
   $("#recView").hidden = state.view !== "rec";
+  $("#pvView").hidden = state.view !== "pv";
+  $("#summary").style.display = state.view === "pv" ? "none" : "";
   document.querySelectorAll(".tab").forEach((b) => b.classList.toggle("active", b.dataset.view === state.view));
   renderCardInsight();
-  ({ arch: renderArch, stats: renderStats, staples: renderStaples, decks: renderDecks, coll: renderCollection, rec: renderRecommended })[state.view](decks);
+  ({ arch: renderArch, stats: renderStats, staples: renderStaples, decks: renderDecks, coll: renderCollection, rec: renderRecommended, pv: renderPreview })[state.view](decks);
 }
 
 function syncInputs() {
@@ -1202,7 +1317,7 @@ async function load() {
   const bust = ONLINE ? `?t=${Date.now()}` : ""; // GitHub Pages caches files ~10 min
   const optional = (url) => fetch(url + bust).then((r) => (r.ok ? r.json() : { cards: {} })).catch(() => ({ cards: {} }));
   const collP = ONLINE && ghToken() ? ghLoadCollection().catch(() => optional("data/collection.json")) : optional("data/collection.json");
-  const [cards, decks, staples, coll, rec, meta, mr] = await Promise.all([
+  const [cards, decks, staples, coll, rec, meta, mr, mcards] = await Promise.all([
     fetch("data/cards.json" + bust).then((r) => r.json()),
     fetch("data/decks.json" + bust).then((r) => r.json()),
     optional("data/staples.json"),
@@ -1210,11 +1325,13 @@ async function load() {
     optional("data/recommended.json"),
     fetch("data/metadecks.json" + bust).then((r) => (r.ok ? r.json() : null)).catch(() => null),
     fetch("data/masterrank.json" + bust).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    fetch("data/metacards.json" + bust).then((r) => (r.ok ? r.json() : null)).catch(() => null),
   ]);
   CARDS = cards; syncedAt = decks.syncedAt; STAPLES = staples.cards || {};
   REC = rec.decks || []; REC_META = { builtAt: rec.builtAt, snapshot: rec.collectionSnapshot || null };
   COLL = { colorsEntered: [], ...coll, cards: coll.cards || {} };
   MR_DB = mr;
+  META_RAW = meta?.decks || []; META_CARDS = mcards?.cards || {}; PV_NAMES = null;
   SRC_DECKS = { alysion: decks.decks.map((d) => prepDeck({ ...d, src: "alysion" })), mr: (mr?.decks || []).map(prepMR), meta: (meta?.decks || []).map(prepMeta) };
   META = meta ? { fetchedAt: meta.fetchedAt, latestBD: meta.latestBD, eraLimit: meta.eraLimit, ahead: meta.ahead } : null;
   buildPool();
