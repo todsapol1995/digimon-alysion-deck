@@ -1123,6 +1123,13 @@ function render() {
   $("#pvView").hidden = state.view !== "pv";
   $("#summary").style.display = state.view === "pv" ? "none" : "";
   document.querySelectorAll(".tab").forEach((b) => b.classList.toggle("active", b.dataset.view === state.view));
+  { // phone: the tab row scrolls sideways — keep the active tab in sight (without scrolling the page)
+    const nav = $("header nav"), t = nav?.querySelector(".tab.active");
+    if (t && nav.scrollWidth > nav.clientWidth) {
+      const n = nav.getBoundingClientRect(), r = t.getBoundingClientRect();
+      if (r.left < n.left || r.right > n.right) nav.scrollLeft += r.left - n.left - (n.width - r.width) / 2;
+    }
+  }
   renderCardInsight();
   ({ arch: renderArch, stats: renderStats, staples: renderStaples, decks: renderDecks, coll: renderCollection, rec: renderRecommended, pv: renderPreview })[state.view](decks);
 }

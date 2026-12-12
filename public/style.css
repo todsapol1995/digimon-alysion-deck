@@ -239,6 +239,9 @@ img[data-card] { cursor: zoom-in; }
 .ctable td { cursor: pointer; }
 .pcell { display: inline-flex; align-items: center; gap: 6px; }
 .pcell .tbar { width: 90px; margin: 0; }
+/* inside a table the cell must stay a table-cell (inline-flex cells get merged into one column) */
+td.pcell { display: table-cell; white-space: nowrap; }
+td.pcell .tbar { display: inline-block; vertical-align: middle; margin-right: 6px; }
 .nearrow { border-top: 1px solid var(--line); padding: 6px 0; }
 .nearrow summary { cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) 150px auto auto; gap: 10px; align-items: center; }
 .nearrow .nname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -286,8 +289,9 @@ body.readonly .craftinputs input { pointer-events: none; background: transparent
 @media (max-width: 700px) {
   body { overflow-x: hidden; }
   header { position: static; padding: 8px 10px; gap: 6px; }
-  .brand { font-size: 15px; width: 100%; display: flex; align-items: center; gap: 6px; }
-  .srclink { margin-left: auto; }
+  .brand { font-size: 15px; width: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; white-space: normal; }
+  .srclink { margin-left: 0; font-size: 11px; padding: 1px 7px; }
+  .brand .srclink:first-of-type { margin-left: auto; }
   nav { width: 100%; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   nav::-webkit-scrollbar { display: none; }
   .tab { padding: 6px 10px; font-size: 14px; }
@@ -320,7 +324,10 @@ body.readonly .craftinputs input { pointer-events: none; background: transparent
   /* "เด็คที่ใกล้ต่อได้" archetype table: drop the deck-count and cheapest-deck columns, shorter bars */
   #collView .ctable:has(tr.archrow) th:nth-child(2), #collView .ctable:has(tr.archrow) tr.archrow td:nth-child(2),
   #collView .ctable:has(tr.archrow) th:nth-child(5), #collView .ctable:has(tr.archrow) tr.archrow td:nth-child(5) { display: none; }
-  #collView .ctable .tbar { width: 44px; }
+  #collView .ctable .tbar { width: 36px; }
+  #collView .ctable td.pcell .muted { display: block; font-size: 11px; }
+  #collView .ctable:has(tr.archrow) tr.archrow td:last-child { white-space: nowrap; }
+  #collView .ctable:has(tr.archrow) th, #collView .ctable:has(tr.archrow) td { vertical-align: middle; }
   #collView .ctable:has(tr.archrow) { display: table; }
 }
 @media (max-width: 700px) {
