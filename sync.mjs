@@ -2,7 +2,7 @@
 import { mkdir, writeFile, readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
-import { syncMeta } from "./meta.mjs";
+import { syncMeta, releasedBD } from "./meta.mjs";
 
 const BASE = "https://alysioncards.com";
 const IMG = "https://images.alysioncards.com";
@@ -81,9 +81,8 @@ export async function sync(log = console.log) {
   try { inGame = JSON.parse(await readFile(path.join(DATA_DIR, "restrictions.json"), "utf8")).cards || {}; } catch {}
   if (inGame) for (const c of Object.values(cards)) { c.restrictionTcg = c.restriction; c.restriction = inGame[c.id] || null; }
   // Packs the game hasn't released yet (alysioncards lists them early) are left out, so their cards count as
-  // "not in Alysion" everywhere — same as other paper-TCG cards. data/game.json latestBD = newest released pack.
-  let released = Infinity;
-  try { released = +JSON.parse(await readFile(path.join(DATA_DIR, "game.json"), "utf8")).latestBD || Infinity; } catch {}
+  // "not in Alysion" everywhere — same as other paper-TCG cards. data/game.json = released packs (+ release dates).
+  const released = await releasedBD(DATA_DIR);
   let upcoming = 0;
   for (const [id, c] of Object.entries(cards)) {
     const n = +(String(c.pack || "").match(/^BD-0*(\d+)$/)?.[1] || 0);

@@ -83,12 +83,22 @@ async function syncMetaCards(dataDir, decks, cards, log) {
   log(`  card names: ${Object.keys(out).length}/${need.size} not-in-game cards (${urls.length} set pages)`);
 }
 
+// Newest pack the game has released: data/game.json latestBD, plus any pack in "releases" whose date (Thai time) has come.
+// alysioncards lists a pack before the game releases it, so the card list alone can't tell.
+export async function releasedBD(dataDir) {
+  let g;
+  try { g = JSON.parse(await readFile(path.join(dataDir, "game.json"), "utf8")); } catch { return Infinity; }
+  const today = new Date(Date.now() + 7 * 3600 * 1000).toISOString().slice(0, 10); // Asia/Bangkok date
+  let n = +g.latestBD || 0;
+  for (const [bd, date] of Object.entries(g.releases || {})) if (String(date) <= today) n = Math.max(n, +bd);
+  return n || Infinity;
+}
+
 // cards = cards.json object (already synced). Returns a summary, or null when the existing file is still fresh.
 export async function syncMeta(dataDir, cards, log = console.log, { force = false } = {}) {
   const file = path.join(dataDir, "metadecks.json");
   // Newest pack in the card list, capped by data/game.json (alysioncards can list a pack before the game releases it)
-  let cap = Infinity;
-  try { cap = +JSON.parse(await readFile(path.join(dataDir, "game.json"), "utf8")).latestBD || Infinity; } catch {}
+  const cap = await releasedBD(dataDir);
   const latestBD = Math.min(cap, Math.max(0, ...Object.values(cards).map((c) => +(String(c.pack || "").match(/^BD-0*(\d+)$/)?.[1] || 0))));
   const eraLimit = latestBD + META_AHEAD;
   let prev = null;
