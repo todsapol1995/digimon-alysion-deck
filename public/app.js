@@ -700,9 +700,13 @@ function collNear(root, colors) {
     const cd = comp.get(a.cheapDeck);
     const cheapRow = nearDeckRow(a.cheapDeck, cd, false);
     cheapRow.classList.add("cheapest");
-    cell.firstElementChild.appendChild(cheapRow);
+    // .nearlist = one sideways-scrolling block on phones (all rows move together)
+    const cheapList = document.createElement("div"); cheapList.className = "nearlist"; cheapList.appendChild(cheapRow);
+    cell.firstElementChild.appendChild(cheapList);
     cell.firstElementChild.insertAdjacentHTML("beforeend", `<div class="glabel">เด็คในกลุ่มนี้ (${ds.length}) — กดเพื่อดูใบที่ขาด</div>`);
-    for (const [d, c] of ds) cell.firstElementChild.appendChild(nearDeckRow(d, c, false));
+    const groupList = document.createElement("div"); groupList.className = "nearlist";
+    for (const [d, c] of ds) groupList.appendChild(nearDeckRow(d, c, false));
+    cell.firstElementChild.appendChild(groupList);
   };
   sec.querySelectorAll("tr.archrow").forEach((tr) => {
     if (tr.classList.contains("open")) { fillExp(tr); tr.nextElementSibling.hidden = false; }
@@ -724,7 +728,9 @@ function collNear(root, colors) {
   const list = document.createElement("article");
   list.className = "cpanel";
   list.innerHTML = `<div class="chead2"><b>เด็คที่ใกล้ต่อได้</b> <span class="muted">${top.length} จาก ${pool.length} เด็ค · กดเพื่อดูใบที่ขาด</span></div>`;
-  for (const [d, c] of top) list.appendChild(nearDeckRow(d, c, true));
+  const rows = document.createElement("div"); rows.className = "nearlist";
+  for (const [d, c] of top) rows.appendChild(nearDeckRow(d, c, true));
+  list.appendChild(rows);
   root.appendChild(list);
 }
 // Archetypes opened on the "เด็คที่ใกล้ต่อได้" table (kept while re-rendering)
