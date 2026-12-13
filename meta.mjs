@@ -86,7 +86,10 @@ async function syncMetaCards(dataDir, decks, cards, log) {
 // cards = cards.json object (already synced). Returns a summary, or null when the existing file is still fresh.
 export async function syncMeta(dataDir, cards, log = console.log, { force = false } = {}) {
   const file = path.join(dataDir, "metadecks.json");
-  const latestBD = Math.max(0, ...Object.values(cards).map((c) => +(String(c.pack || "").match(/^BD-0*(\d+)$/)?.[1] || 0)));
+  // Newest pack in the card list, capped by data/game.json (alysioncards can list a pack before the game releases it)
+  let cap = Infinity;
+  try { cap = +JSON.parse(await readFile(path.join(dataDir, "game.json"), "utf8")).latestBD || Infinity; } catch {}
+  const latestBD = Math.min(cap, Math.max(0, ...Object.values(cards).map((c) => +(String(c.pack || "").match(/^BD-0*(\d+)$/)?.[1] || 0))));
   const eraLimit = latestBD + META_AHEAD;
   let prev = null;
   try { prev = JSON.parse(await readFile(file, "utf8")); } catch {}

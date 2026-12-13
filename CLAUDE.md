@@ -88,6 +88,8 @@ Shortcut บน Desktop: `Deck Analyzer.lnk` → `wscript "Open Deck Analyzer.vb
 - ปุ่มบนสุดของ Filter: **Alysion / Master Rank / digimonmeta** เลือกได้หลายอัน (`alysion.src`; ดูหัวข้อแหล่งเด็คที่ 3) — มีผลทุกแท็บที่ใช้เด็ค (Archetypes, สถิติ, Staple %, Decks, การ์ดของฉัน) ยกเว้นเด็คแนะนำ
 - digimonmeta: หน้า https://digimonmeta.com/deck-list/ แยก ~38 หน้าตามยุคซอง; แต่ละแถวมีลิงก์ `deckinfo2?dn=&date=&cn=&au=&pl=&tn=&dg=4nBT1-001a…`
   - ซองในเกม BD-0N = BT N ของ TCG → เก็บเฉพาะหน้าที่ยุค (BT สูงสุดที่เด็คในหน้าใช้) ≤ BD ล่าสุด + `META_AHEAD` (3) — เกมออกซองใหม่แล้วขยายเอง
+  - **BD ล่าสุด = ซองที่เปิดในเกมจริง** จาก `data/game.json` (`latestBD`, แก้มือ) — alysioncards ลงการ์ด BD-05 (122 ใบ) ไว้ก่อนเกมเปิด (เห็น 2026-12-13)
+    ทำให้ "ปัจจุบัน" กลายเป็น BT5; meta.mjs ใช้ min(game.json, ซองสูงสุดใน cards.json) → **เกมเปิดซองใหม่เมื่อไหร่ให้แก้ game.json**
   - ณ 2026-11-30: 2,456 เด็ค (ถึง BT7), ครบ 100% Alysion ~783 เด็ค
   - ลิงก์เด็ค = `https://digimonmeta.com/deck-list/deckinfo2/?<q>` (`q` = query string เดิมของแถว, เก็บใน metadecks.json; `FORMAT` ใน meta.mjs เปลี่ยนเมื่อ field เปลี่ยน → ดึงใหม่ทันที)
   - GitHub Actions: ดึงไฟล์ที่ deploy ไว้กลับมาก่อน (`curl …/data/metadecks.json`) แล้ว sync จะข้ามถ้ายังไม่ครบ 20 ชม. (`META_FORCE=1` บังคับ)
