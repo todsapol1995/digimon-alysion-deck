@@ -412,3 +412,13 @@ body.readonly .craftinputs input { pointer-events: none; background: transparent
   /* opened deck: its cards stay in view while the list is scrolled */
   .nearlist .nearrow > :not(summary) { position: sticky; left: 0; width: calc(100vw - 60px); box-sizing: border-box; }
 }
+/* Collapsible groups */
+.foldbar { display: flex; gap: 6px; margin: 4px 0 10px; }
+.foldbar button { font-size: 12px; padding: 4px 10px; }
+.fold > .chead2 { cursor: pointer; user-select: none; }
+.foldcaret { display: inline-block; width: 14px; color: var(--muted); transition: transform .15s; }
+.fold:not(.closed) > .chead2 .foldcaret { transform: rotate(90deg); }
+.fold.closed > :not(.chead2) { display: none !important; }
+.fold.closed > .chead2 { margin-bottom: 0; }
+.needpack { border-top: 1px solid var(--line); padding: 8px 0 2px; }
+.needpack:first-child { border-top: 0; }

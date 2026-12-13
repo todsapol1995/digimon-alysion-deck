@@ -645,6 +645,8 @@ function renderCollection() {
   root.querySelector(".share").appendChild(craftSettings());
   if (!colors.length) { root.insertAdjacentHTML("beforeend", `<p class="empty">ยังไม่ได้กรอกการ์ด — เลือกสีใน filter แล้วไปที่ "คอลเลกชัน / แก้จำนวน"</p>`); return; }
   ({ near: collNear, have: collHave, need: collNeed })[collMode](root, colors);
+  if (collMode === "have") applyFolds(root, "coll-have", ":scope > .cpanel[data-fold]");
+  if (collMode === "need") applyFolds(root, "coll-need", ".needpack");
 }
 
 // 1) Decks / archetypes you are closest to building
@@ -861,6 +863,7 @@ function collHave(root, colors) {
     const sec = document.createElement("article");
     sec.className = "cpanel";
     const have = cs.filter((c) => owned(c.id)).length;
+    sec.dataset.fold = p;
     sec.innerHTML = `<div class="chead2"><b>${esc(packLabel(p) || p)}</b> <span class="muted">มี ${have}/${cs.length} แบบ</span></div><div class="tgrid"></div>`;
     const grid = sec.querySelector(".tgrid");
     for (const c of cs) {
@@ -910,9 +913,16 @@ function collNeed(root, colors) {
   head.className = "cpanel";
   head.innerHTML = `<div class="chead2"><b>การ์ดที่ควรหาเพิ่ม</b> <span class="muted">${list.length} การ์ด · จากเด็คสี ${esc(colors.join(", "))} ${pool.length} เด็ค ·
       แสดงการ์ดที่ใส่ ≥${state.flex}% (Flex ขึ้นไป) หรือเป็น ★ Staple แต่มีไม่ถึงจำนวนใบที่นิยมใส่</span>${hasCraft() ? ` <span>· ใช้ทั้งหมด ${fmtCraft(allCraft)}</span>` : ""}</div>
-    <div class="sharelegend">${packs.map(([p, s]) => `<span class="pklink">${esc(packLabel(p) || p)} <b>${s.copies}</b> ใบ <span class="muted">(${s.cards} แบบ)</span>${hasCraft() ? ` ${fmtCraft(craftTotal(s.list))}` : ""}</span>`).join("")}</div>
-    <div class="tgrid"></div>`;
-  const grid = head.querySelector(".tgrid");
+    <div class="sharelegend">${packs.map(([p, s]) => `<span class="pklink" data-fold="${esc(p)}" style="cursor:pointer">${esc(packLabel(p) || p)} <b>${s.copies}</b> ใบ <span class="muted">(${s.cards} แบบ)</span>${hasCraft() ? ` ${fmtCraft(craftTotal(s.list))}` : ""}</span>`).join("")}</div>
+    <div class="needpacks"></div>`;
+  // One foldable group per pack (most missing copies first)
+  const packBox = head.querySelector(".needpacks"), gridOf = {};
+  for (const [p, st] of packs) {
+    packBox.insertAdjacentHTML("beforeend", `<div class="needpack" data-fold="${esc(p)}"><div class="chead2"><b>${esc(packLabel(p) || p)}</b>
+      <span class="muted">${st.copies} ใบ (${st.cards} แบบ)${hasCraft() ? ` · ${fmtCraft(craftTotal(st.list))}` : ""}</span></div><div class="tgrid"></div></div>`);
+    gridOf[p] = packBox.lastElementChild.querySelector(".tgrid");
+  }
+  const grid = packBox;
   for (const w of list) {
     const el = document.createElement("div");
     el.className = "tile";
@@ -920,7 +930,7 @@ function collNeed(root, colors) {
       <div class="sname">${esc(w.c.name)} <span class="badge tier-${w.tier}">${w.tier}</span></div>
       ${pctBar(w.pct)}<div class="tstat"><b>${w.pct.toFixed(0)}%</b> <span class="muted">(${w.n} เด็ค) · ${esc(w.c.rarity || "")} · ${esc(w.c.pack || "?")}</span>
       ${craftOf(w.c) ? ` · ${fmtPrice(w.c, w.target - owned(w.c.id))}` : ""}</div>`;
-    grid.appendChild(el);
+    (gridOf[w.c.pack || "?"] || packBox).appendChild(el);
   }
   if (!list.length) grid.outerHTML = `<p class="empty">มีครบแล้ว หรือไม่มีการ์ดที่ตรงกับ filter</p>`;
   root.appendChild(head);
@@ -945,6 +955,7 @@ function renderStats(decks) {
   for (const [color, ds] of byColor) {
     const panel = document.createElement("article");
     panel.className = "cpanel";
+    panel.dataset.fold = color;
     const archs = [...groupBy(ds, (d) => d.arch)].sort((a, b) => b[1].length - a[1].length);
     const a = analyze(ds);
     a.rows = a.rows.filter((r) => cardVisible(r.c));
@@ -1104,6 +1115,45 @@ function renderPreview() {
   }));
 }
 
+// ---------- Collapsible groups (stats colours, packs, recommended decks) ----------
+// Closed by default; what you open stays open while the page is loaded (not saved across visits — user's choice).
+const FOLD_OPEN = {}; // view → Set of open group keys
+function applyFolds(root, view, sel) {
+  const groups = [...root.querySelectorAll(sel)].filter((g) => g.querySelector(":scope > .chead2"));
+  if (!groups.length) return;
+  const open = (FOLD_OPEN[view] ||= new Set());
+  const keyOf = (g, i) => g.dataset.fold || g.id || String(i);
+  groups.forEach((g, i) => {
+    const k = keyOf(g, i), head = g.querySelector(":scope > .chead2");
+    g.classList.add("fold"); g.classList.toggle("closed", !open.has(k));
+    if (!head.querySelector(".foldcaret")) head.insertAdjacentHTML("afterbegin", `<span class="foldcaret">▸</span>`);
+    head.onclick = (e) => {
+      if (e.target.closest("a, button, input, select, label, img")) return;
+      const closed = g.classList.toggle("closed");
+      closed ? open.delete(k) : open.add(k);
+    };
+  });
+  const bar = document.createElement("div");
+  bar.className = "foldbar";
+  bar.innerHTML = `<button data-f="open">▾ กางทั้งหมด</button><button data-f="close">▸ ยุบทั้งหมด</button>`;
+  bar.onclick = (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    const c = b.dataset.f === "close";
+    groups.forEach((g, i) => { g.classList.toggle("closed", c); c ? open.delete(keyOf(g, i)) : open.add(keyOf(g, i)); });
+  };
+  groups[0].before(bar);
+  // Jump links (#pack-…, #rec-…) open the group they point to
+  root.querySelectorAll('a[href^="#"]').forEach((a) => {
+    const i = groups.findIndex((g) => "#" + g.id === a.getAttribute("href"));
+    if (i >= 0) a.addEventListener("click", () => { groups[i].classList.remove("closed"); open.add(keyOf(groups[i], i)); });
+  });
+  // "ควรหาเพิ่ม" summary chips: tap a pack to open it
+  root.querySelectorAll(".pklink[data-fold]").forEach((a) => a.addEventListener("click", () => {
+    const i = groups.findIndex((g) => g.dataset.fold === a.dataset.fold);
+    if (i >= 0) { groups[i].classList.remove("closed"); open.add(keyOf(groups[i], i)); groups[i].scrollIntoView({ behavior: "smooth", block: "start" }); }
+  }));
+}
+
 function render() {
   const decks = filteredDecks();
   $("#coreVal").textContent = state.core; $("#flexVal").textContent = state.flex; $("#minVal").textContent = state.min;
@@ -1139,6 +1189,9 @@ function render() {
   }
   renderCardInsight();
   ({ arch: renderArch, stats: renderStats, staples: renderStaples, decks: renderDecks, coll: renderCollection, rec: renderRecommended, pv: renderPreview })[state.view](decks);
+  if (state.view === "stats") applyFolds($("#statsView"), "stats", ":scope > .cpanel[data-fold]");
+  if (state.view === "staples") applyFolds($("#staplesView"), "staples", ":scope > .cpanel[id^=pack-]");
+  if (state.view === "rec") applyFolds($("#recView"), "rec", ":scope > .recdeck");
 }
 
 function syncInputs() {
