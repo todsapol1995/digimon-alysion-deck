@@ -105,7 +105,10 @@ export async function syncMeta(dataDir, cards, log = console.log, { force = fals
   try { prev = JSON.parse(await readFile(file, "utf8")); } catch {}
   if (!force && prev && prev.format === FORMAT && prev.eraLimit === eraLimit && Date.now() - prev.fetchedAt < MAX_AGE) {
     log(`digimonmeta: up to date (${prev.decks.length} decks, fetched ${new Date(prev.fetchedAt).toISOString()})`);
-    try { await readFile(path.join(dataDir, "metacards.json")); } catch {
+    // Card names: re-read when some not-in-game card has none (file missing, or a pack left the game's card list)
+    let have = {};
+    try { have = JSON.parse(await readFile(path.join(dataDir, "metacards.json"), "utf8")).cards || {}; } catch {}
+    if (prev.decks.some((d) => Object.keys(d.cards).some((id) => !cards[id] && !have[id]))) {
       try { await syncMetaCards(dataDir, prev.decks, cards, log); } catch (e) { log(`  card names: ${e.message}`); }
     }
     return null;
