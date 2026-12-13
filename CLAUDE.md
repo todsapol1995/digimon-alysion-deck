@@ -90,6 +90,8 @@ Shortcut บน Desktop: `Deck Analyzer.lnk` → `wscript "Open Deck Analyzer.vb
   - ซองในเกม BD-0N = BT N ของ TCG → เก็บเฉพาะหน้าที่ยุค (BT สูงสุดที่เด็คในหน้าใช้) ≤ BD ล่าสุด + `META_AHEAD` (3) — เกมออกซองใหม่แล้วขยายเอง
   - **BD ล่าสุด = ซองที่เปิดในเกมจริง** จาก `data/game.json` (`latestBD`, แก้มือ) — alysioncards ลงการ์ด BD-05 (122 ใบ) ไว้ก่อนเกมเปิด (เห็น 2026-12-13)
     ทำให้ "ปัจจุบัน" กลายเป็น BT5; meta.mjs ใช้ min(game.json, ซองสูงสุดใน cards.json) → **เกมเปิดซองใหม่เมื่อไหร่ให้แก้ game.json**
+    · `sync.mjs` **ตัดการ์ดจากซอง BD-0N ที่ N > latestBD ออกจาก cards.json** (2026-12-13, ผู้ใช้ตกลง) → การ์ดพวกนี้ = "ไม่มีใน Alysion" ทุกที่
+    (สถิติ, ตัวกรอง 100% Alysion, เครื่องมือจัดเด็ค, ป้าย "ใหม่" ในพรีวิว) จนกว่าจะแก้ game.json; เด็คชุมชนที่ลองจัดด้วยการ์ด BD-05 (9 เด็ค) จะเห็นการ์ดพวกนั้นเป็นกล่องเทา
   - ณ 2026-11-30: 2,456 เด็ค (ถึง BT7), ครบ 100% Alysion ~783 เด็ค
   - ลิงก์เด็ค = `https://digimonmeta.com/deck-list/deckinfo2/?<q>` (`q` = query string เดิมของแถว, เก็บใน metadecks.json; `FORMAT` ใน meta.mjs เปลี่ยนเมื่อ field เปลี่ยน → ดึงใหม่ทันที)
   - GitHub Actions: ดึงไฟล์ที่ deploy ไว้กลับมาก่อน (`curl …/data/metadecks.json`) แล้ว sync จะข้ามถ้ายังไม่ครบ 20 ชม. (`META_FORCE=1` บังคับ)

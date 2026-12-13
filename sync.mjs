@@ -80,7 +80,16 @@ export async function sync(log = console.log) {
   let inGame = null;
   try { inGame = JSON.parse(await readFile(path.join(DATA_DIR, "restrictions.json"), "utf8")).cards || {}; } catch {}
   if (inGame) for (const c of Object.values(cards)) { c.restrictionTcg = c.restriction; c.restriction = inGame[c.id] || null; }
-  log(`  ${Object.keys(cards).length} cards`);
+  // Packs the game hasn't released yet (alysioncards lists them early) are left out, so their cards count as
+  // "not in Alysion" everywhere — same as other paper-TCG cards. data/game.json latestBD = newest released pack.
+  let released = Infinity;
+  try { released = +JSON.parse(await readFile(path.join(DATA_DIR, "game.json"), "utf8")).latestBD || Infinity; } catch {}
+  let upcoming = 0;
+  for (const [id, c] of Object.entries(cards)) {
+    const n = +(String(c.pack || "").match(/^BD-0*(\d+)$/)?.[1] || 0);
+    if (n > released) { delete cards[id]; upcoming++; }
+  }
+  log(`  ${Object.keys(cards).length} cards${upcoming ? ` (${upcoming} from packs after BD-0${released} left out — see data/game.json)` : ""}`);
 
   log("Fetching community decks…");
   const decks = [];
