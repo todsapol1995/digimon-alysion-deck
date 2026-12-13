@@ -47,7 +47,7 @@ const server = http.createServer(async (req, res) => {
       const body = JSON.parse(raw);
       const cards = {};
       for (const [id, n] of Object.entries(body.cards || {})) {
-        if (/^[A-Za-z0-9-]{2,20}$/.test(id) && Number.isInteger(n) && n > 0 && n < 100) cards[id] = n;
+        if (/^[A-Za-z0-9-]{2,20}$/.test(id) && Number.isInteger(n) && n > 0) cards[id] = Math.min(n, 4); // game max 4 copies
       }
       const colorsEntered = (Array.isArray(body.colorsEntered) ? body.colorsEntered : []).filter((c) => /^[A-Za-z]{2,12}$/.test(c));
       const craftCost = {};

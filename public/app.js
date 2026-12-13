@@ -551,8 +551,9 @@ function saveColl() {
     } catch (e) { collMsg(`บันทึกไม่สำเร็จ: ${e.message}`); }
   }, ONLINE ? 1500 : 500);
 }
+const MAX_COPIES = 4; // the game keeps at most 4 copies of a card number
 function setOwned(id, n) {
-  n = Math.max(0, Math.min(99, n));
+  n = Math.max(0, Math.min(MAX_COPIES, n));
   if (n) COLL.cards[id] = n; else delete COLL.cards[id];
   for (const col of cardColors(CARDS[id])) if (!COLL.colorsEntered.includes(col)) COLL.colorsEntered.push(col);
   COLL.updatedAt = new Date().toISOString().slice(0, 10);
@@ -867,7 +868,7 @@ function collHave(root, colors) {
       el.className = "tile ctile" + (owned(c.id) ? "" : " own0");
       el.innerHTML = `<div class="timg">${imgTag(c)}${stapleBadge(c.id, "tstaple")}</div>
         <div class="sname">${esc(c.name)} <span class="muted">${esc(c.id)}</span></div>
-        <div class="qty"><button data-d="-1" title="ลด">−</button><b>${owned(c.id)}</b><button data-d="1" title="เพิ่ม">+</button></div>`;
+        <div class="qty"><button data-d="-1" title="ลด">−</button><b>${owned(c.id)}</b><button data-d="1" title="เพิ่ม"${owned(c.id) >= MAX_COPIES ? " disabled" : ""}>+</button></div>`;
       el.querySelector(".qty").addEventListener("click", (e) => {
         const b = e.target.closest("button"); if (!b) return;
         setOwned(c.id, owned(c.id) + Number(b.dataset.d));
@@ -1342,7 +1343,7 @@ async function load() {
   ]);
   CARDS = cards; syncedAt = decks.syncedAt; STAPLES = staples.cards || {};
   REC = rec.decks || []; REC_META = { builtAt: rec.builtAt, snapshot: rec.collectionSnapshot || null };
-  COLL = { colorsEntered: [], ...coll, cards: coll.cards || {} };
+  COLL = { colorsEntered: [], ...coll, cards: Object.fromEntries(Object.entries(coll.cards || {}).map(([id, n]) => [id, Math.min(n, MAX_COPIES)])) };
   MR_DB = mr;
   META_RAW = meta?.decks || []; META_CARDS = mcards?.cards || {}; PV_NAMES = null;
   SRC_DECKS = { alysion: decks.decks.map((d) => prepDeck({ ...d, src: "alysion" })), mr: (mr?.decks || []).map(prepMR), meta: (meta?.decks || []).map(prepMeta) };
