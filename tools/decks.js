@@ -19,7 +19,7 @@ const DECKS = {
       "SD2-05": 4, "BD2-005": 2, "BT1-084": 2,
       "SD2-06": 4, "BD2-008": 3,
       "ST2-13": 4, "ST2-16": 1 } },
-  Yellow: { name: "Yellow Angel −DP Control", arch: ["Magnadramon", "Seraphimon", "WarGreymon"], egg: { "BT1-006": 2, "BT4-003": 2, "BT3-003": 1 },
+  Yellow: { name: "Yellow Angel −DP Control", arch: ["Magnadramon", "Seraphimon", "WarGreymon"], egg: { "BT1-006": 1, "BT4-003": 2, "BT3-003": 2 },
     main: { "BT2-034": 4, "BT3-033": 2, "BT4-038": 3, "BT4-115": 1, "BT1-045": 2, "BT1-049": 1, "BT4-094": 1,
       "BT2-035": 1, "BT3-037": 4, "BT4-042": 4, "BT1-051": 1,
       "BD1-008": 1, "BT3-038": 1, "BT3-039": 2, "BT2-038": 2, "BT4-046": 2, "BT1-061": 1,
