@@ -43,7 +43,7 @@ const DECKS = {
   Purple: { name: "Purple MetalGarurumon (Option Burst)", arch: ["MetalGarurumon"], egg: { "BT3-006": 4, "BT4-006": 1 },
     main: { "BT2-069": 4, "ST6-04": 2, "BT3-077": 2, "BT2-070": 3, "BT3-076": 1,
       "BT2-074": 4, "ST6-08": 3, "BT3-083": 3, "BT2-072": 2,
-      "BT3-088": 3, "BT2-075": 3, "BT3-085": 2,
+      "BT3-088": 4, "BT2-075": 2, "BT3-085": 2,
       "P-027": 4, "BT2-083": 2,
       "BT2-090": 3,
       "ST6-16": 4, "ST6-15": 1, "BT2-110": 2, "BT4-112": 2 } },
