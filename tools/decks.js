@@ -6,12 +6,12 @@ const COLL = JSON.parse(fs.readFileSync(path.join(P, "data/collection.json")));
 const own = COLL.cards;
 const DECKS = {
   Red: { name: "Red Rubeusdramon (ALYSION)", arch: ["Rubeusdramon"], egg: { "SD1-01": 4, "BD1-001": 1 },
-    main: { "SD1-02": 4, "BD1-002": 3, "BT1-010": 3, "BT1-009": 2,
+    main: { "SD1-02": 4, "BD1-002": 3, "BT1-010": 1, "ST1-03": 2, "BT1-009": 2,
       "SD1-03": 4, "BD1-003": 2, "BT1-019": 3, "BT4-011": 2,
       "SD1-04": 4, "BD1-005": 1, "BT2-016": 1, "BT4-017": 2,
       "SD1-05": 4, "BT1-084": 2, "BT2-018": 1,
       "SD1-06": 4, "BD1-010": 1,
-      "BT1-090": 2, "SD1-07": 4, "BT4-100": 1 } },
+      "BT1-090": 2, "SD1-07": 2, "ST1-16": 3 } },
   Blue: { name: "Blue Yukinamon (ALYSION ตัดใต้การ์ด)", arch: ["Yukinamon"], egg: { "SD2-01": 1, "BD2-001": 4 },
     main: { "SD2-02": 4, "BD2-002": 4, "BT1-029": 2, "ST2-03": 1, "P-004": 1,
       "SD2-03": 4, "BD2-003": 4, "BT4-025": 2,
