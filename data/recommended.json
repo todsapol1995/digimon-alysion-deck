@@ -95,7 +95,7 @@
   "BT1-090": 3,
   "BT1-091": 2,
   "BT1-092": 4,
-  "BT1-093": 2,
+  "BT1-093": 3,
   "BT1-094": 4,
   "BT1-095": 1,
   "BD1-001": 1,
@@ -111,7 +111,7 @@
   "BT4-028": 4,
   "BT4-029": 4,
   "BT4-030": 4,
-  "BT4-031": 2,
+  "BT4-031": 3,
   "BT4-034": 4,
   "BT4-093": 4,
   "BT4-102": 4,
@@ -136,7 +136,7 @@
   "BT2-030": 3,
   "BT2-031": 4,
   "BT2-085": 1,
-  "BT2-086": 2,
+  "BT2-086": 3,
   "BT2-094": 4,
   "BT2-095": 4,
   "BT2-096": 3,
@@ -150,7 +150,7 @@
   "BT1-036": 4,
   "BT1-037": 4,
   "BT1-039": 3,
-  "BT1-040": 1,
+  "BT1-040": 2,
   "BT1-041": 1,
   "BT1-042": 3,
   "BT1-043": 1,
@@ -364,9 +364,9 @@
   "BT4-033": 1,
   "BT4-011": 4,
   "BT4-101": 4,
-  "BT4-005": 3,
+  "BT4-005": 4,
   "BT4-004": 4,
-  "BT4-044": 3,
+  "BT4-044": 4,
   "BT4-042": 4,
   "BT4-098": 3,
   "BT4-085": 4,
@@ -382,14 +382,14 @@
   "BT3-020": 3,
   "BT3-009": 4,
   "BT2-081": 2,
-  "BT2-051": 1,
+  "BT2-051": 2,
   "BT2-017": 1,
   "BT2-062": 1,
   "BT2-040": 2,
   "BT2-105": 2,
   "BT2-078": 2,
   "BT2-066": 3,
-  "BT2-032": 1,
+  "BT2-032": 2,
   "BT2-019": 2,
   "ST6-02": 4,
   "ST6-03": 4,
@@ -408,11 +408,11 @@
   "ST6-01": 4,
   "P-027": 4,
   "BT4-032": 4,
-  "BT4-047": 1,
+  "BT4-047": 2,
   "BT2-067": 3,
   "BT4-027": 4,
   "BT1-086": 2,
-  "BT1-087": 1,
+  "BT1-087": 2,
   "BT1-034": 1,
   "BT1-088": 1,
   "BT1-053": 2,
@@ -423,7 +423,7 @@
   "BT1-078": 2,
   "BT1-049": 1,
   "BT1-077": 2,
-  "BT1-104": 1,
+  "BT1-104": 2,
   "BT1-038": 2,
   "BT1-018": 2,
   "BT2-099": 2,
@@ -490,7 +490,9 @@
   "P-010": 4,
   "ST1-16": 4,
   "ST1-01": 1,
-  "BT3-030": 1
+  "BT3-030": 1,
+  "BT1-012": 1,
+  "BT1-098": 1
  },
  "decks": [
   {
@@ -627,17 +629,17 @@
     "BT2-039": 2,
     "BT4-048": 1,
     "BT2-087": 2,
-    "BT1-087": 1,
+    "BT1-087": 2,
     "BT4-104": 2,
     "BT2-098": 3,
-    "BT4-106": 2
+    "BT4-106": 1
    },
-   "plan": "คอนโทรลลด DP: แทบทุกตัวมีเอฟเฟกต์ −DP ตอนลง/วิวัฒน์ (Angewomon ×3 ให้ Security A. −1, WarGrowlmon ×2 Digi-Burst −4000, Mistymon 2×−3000, SlashAngemon −8000, WarGrowlmon Digi-Burst −4000) + option Eden's Javelin ×3 (จั่ว 1 + −1000 ต่อการ์ดในมือ; ใบที่ 2 แทน Symphony No.1 — 2026-11-30 ตามสถิติรวม Alysion + ทัวร์นาเมนต์, ใบที่ 3 จาก BD-02 แทน GeoGreymon 1 ใบ). Kentaurosmon ลด Security Attack ของคู่แข่งได้ 5 ตัว และ Salamon/Magnadramon/Tactical Retreat ช่วยเติม security เมื่อโดนกดดัน. Kari Kamiya ให้ memory เมื่อ security เหลือ ≤3, T.K. Takaishi ×1 (ได้จาก BD-01 2026-12-02 แทน Tactical Retreat!; ใส่ 94% ของเด็คเหลือง). ใหม่จาก BD-04: Purge Shine ×2 (คู่แข่งทั้งกระดาน −3000 — กวาด Lv.3/Lv.4), Tai Kamiya (+1000 DP ทุกตัวเมื่อ security ≤3 และได้ memory เมื่อลบด้วย DP 0). Piddomon ×3 (★ Blocker วิวัฒน์ 1, ใส่ 43% ของเด็คเหลือง ส่วนใหญ่ 4 ใบ — ใบที่ 2–3 จาก BD-04 2026-12-02 แทน Angemon / Meicoomon), Antylamon (★ วิวัฒน์ถูกต่อจาก Turuiemon), Magnadramon ×2 (ใบที่ 2 จาก BD-02 2026-12-02 แทน ShineGreymon — สาย Magnadramon ใส่ 100%), Blinding Ray (ทิ้ง security 1 ใบ ได้ 2 memory — ใส่ 71% ของเด็ค Master Rank เหลือง). BushiAgumon ×3 (Rush ตีได้ทันทีที่ลง, ใส่ 56% ของสายที่เทียบ ส่วนใหญ่ 4 ใบ — ใบที่ 3 จาก BD-04 2026-12-02 แทน Tinkermon). Salamon BT2-034 ×4 (★ ใส่ 76% ของเด็คเหลือง — ใบที่ 3–4 จาก BD-02 แทน Kudamon ×2 ที่แทบไม่มีใครใส่: ตายแล้วเติม security). Lucemon ×1 (ใส่ 92% ของ archetype ที่เทียบ) เป็นตัวปลายเกม — ลงถูกเมื่อ trash ≥10 ซึ่งเด็คนี้ถึงช้า อย่าเก็บไว้ในมือแรกถ้าไม่มี Lv.3 ตัวอื่น (mulligan) (2026-12-04 ปรับตามสถิติ Master Rank: Code Cracking → Blinding Ray ×1 — ใส่ 71% ของเด็ค Master Rank เหลือง) (2026-12-08: Blinding Ray ×2 แทน GeoGreymon BT2-035 1 ใบ — ไกด์ Staple บอกใส่เต็มจำนวน, สาย WarGreymon ใส่ 88%) (2026-12-08 ปรับสัดส่วน: Blast Fire เหลือ 1 → Piddomon ใบที่ 4 — Blocker ราคาวิวัฒน์ถูก ใส่ 99% ในสาย WarGreymon) (2026-12-09 BD-03: Turuiemon ครบ 4 (94% ของสาย WarGreymon) แทน GeoGreymon 1, Salamon BT3-033 ใบที่ 2 (51%) แทน Agumon BT2-033 1) (2026-12-09 BD-01: Tsukaimon BT1-045 ใบที่ 2 (58% ของสาย WarGreymon) แทน Agumon BT2-033 ใบสุดท้าย) (2026-12-09 ตรวจการ์ดที่มีแต่ยังไม่ใส่: ไข่ Upamon ×2 + Koromon ×2 + Cupimon ×1 (เดิม Cupimon 4 — สาย WarGreymon ใส่ Koromon 85%/Upamon 80%), WarGrowlmon ใบที่ 2 (58%) แทน MagnaAngemon 1, Labramon ×1 (จั่วเมื่อลบด้วย DP เป็น 0) แทน Blast Fire) (2026-12-10 BD-04: Chaosmon: Valdur Arm ×1 (Lv7 วิวัฒน์จาก Lv6 เหลือง/เขียว: ตอนวิวัฒน์ −7000 DP 2 ครั้ง, ตายแล้วได้ 3 memory — สาย WarGreymon ใส่ 89%) แทน Kentaurosmon 1)",
+   "plan": "คอนโทรลลด DP: แทบทุกตัวมีเอฟเฟกต์ −DP ตอนลง/วิวัฒน์ (Angewomon ×3 ให้ Security A. −1, WarGrowlmon ×2 Digi-Burst −4000, Mistymon 2×−3000, SlashAngemon −8000, WarGrowlmon Digi-Burst −4000) + option Eden's Javelin ×3 (จั่ว 1 + −1000 ต่อการ์ดในมือ; ใบที่ 2 แทน Symphony No.1 — 2026-11-30 ตามสถิติรวม Alysion + ทัวร์นาเมนต์, ใบที่ 3 จาก BD-02 แทน GeoGreymon 1 ใบ). Kentaurosmon ลด Security Attack ของคู่แข่งได้ 5 ตัว และ Salamon/Magnadramon/Tactical Retreat ช่วยเติม security เมื่อโดนกดดัน. Kari Kamiya ให้ memory เมื่อ security เหลือ ≤3, T.K. Takaishi ×2 (ใบที่ 2 แทน Purge Shine 1 ใบ 2026-12-21; ได้จาก BD-01 2026-12-02 แทน Tactical Retreat!; ใส่ 94% ของเด็คเหลือง). ใหม่จาก BD-04: Purge Shine ×2 (คู่แข่งทั้งกระดาน −3000 — กวาด Lv.3/Lv.4), Tai Kamiya (+1000 DP ทุกตัวเมื่อ security ≤3 และได้ memory เมื่อลบด้วย DP 0). Piddomon ×3 (★ Blocker วิวัฒน์ 1, ใส่ 43% ของเด็คเหลือง ส่วนใหญ่ 4 ใบ — ใบที่ 2–3 จาก BD-04 2026-12-02 แทน Angemon / Meicoomon), Antylamon (★ วิวัฒน์ถูกต่อจาก Turuiemon), Magnadramon ×2 (ใบที่ 2 จาก BD-02 2026-12-02 แทน ShineGreymon — สาย Magnadramon ใส่ 100%), Blinding Ray (ทิ้ง security 1 ใบ ได้ 2 memory — ใส่ 71% ของเด็ค Master Rank เหลือง). BushiAgumon ×3 (Rush ตีได้ทันทีที่ลง, ใส่ 56% ของสายที่เทียบ ส่วนใหญ่ 4 ใบ — ใบที่ 3 จาก BD-04 2026-12-02 แทน Tinkermon). Salamon BT2-034 ×4 (★ ใส่ 76% ของเด็คเหลือง — ใบที่ 3–4 จาก BD-02 แทน Kudamon ×2 ที่แทบไม่มีใครใส่: ตายแล้วเติม security). Lucemon ×1 (ใส่ 92% ของ archetype ที่เทียบ) เป็นตัวปลายเกม — ลงถูกเมื่อ trash ≥10 ซึ่งเด็คนี้ถึงช้า อย่าเก็บไว้ในมือแรกถ้าไม่มี Lv.3 ตัวอื่น (mulligan) (2026-12-04 ปรับตามสถิติ Master Rank: Code Cracking → Blinding Ray ×1 — ใส่ 71% ของเด็ค Master Rank เหลือง) (2026-12-08: Blinding Ray ×2 แทน GeoGreymon BT2-035 1 ใบ — ไกด์ Staple บอกใส่เต็มจำนวน, สาย WarGreymon ใส่ 88%) (2026-12-08 ปรับสัดส่วน: Blast Fire เหลือ 1 → Piddomon ใบที่ 4 — Blocker ราคาวิวัฒน์ถูก ใส่ 99% ในสาย WarGreymon) (2026-12-09 BD-03: Turuiemon ครบ 4 (94% ของสาย WarGreymon) แทน GeoGreymon 1, Salamon BT3-033 ใบที่ 2 (51%) แทน Agumon BT2-033 1) (2026-12-09 BD-01: Tsukaimon BT1-045 ใบที่ 2 (58% ของสาย WarGreymon) แทน Agumon BT2-033 ใบสุดท้าย) (2026-12-09 ตรวจการ์ดที่มีแต่ยังไม่ใส่: ไข่ Upamon ×2 + Koromon ×2 + Cupimon ×1 (เดิม Cupimon 4 — สาย WarGreymon ใส่ Koromon 85%/Upamon 80%), WarGrowlmon ใบที่ 2 (58%) แทน MagnaAngemon 1, Labramon ×1 (จั่วเมื่อลบด้วย DP เป็น 0) แทน Blast Fire) (2026-12-10 BD-04: Chaosmon: Valdur Arm ×1 (Lv7 วิวัฒน์จาก Lv6 เหลือง/เขียว: ตอนวิวัฒน์ −7000 DP 2 ครั้ง, ตายแล้วได้ 3 memory — สาย WarGreymon ใส่ 89%) แทน Kentaurosmon 1)",
    "weak": "Tamer สีเหลืองมี Kari ×2 + Tai ×1 + T.K. ×1 → RizeGreymon/ShineGreymon ใช้ความสามารถได้ไม่เต็ม ; แรงบุกช้า ถ้าคู่แข่งบุกเร็วมาก security จะหมดก่อนตั้งตัว",
    "ups": [
     [
      "BT1-087",
-     3
+     2
     ],
     [
      "BT2-039",
@@ -652,7 +654,7 @@
      1
     ]
    ],
-   "upsNote": "T.K. Takaishi ใส่ 100% ในเด็คเหลืองชุมชน (memory + ค้น security) — มีแล้ว 1 คราฟอีก 3, Magnadramon เพิ่มอีก 2 ให้ครบ 3, Holy Wave / Upamon ราคาถูก. Lucemon ใบที่ 2 ค่อยคราฟเมื่อเด็คนี้เติม trash ได้เร็วขึ้น. จุดอ่อนจากการจำลอง: Lv3 ราคาลง 4–5 (Salamon/BushiAgumon) ทำให้เทิร์นแรกๆ ติดขัดบ่อยกว่าสีอื่น (~1.9 เทิร์น/เกม) — T.K. ช่วยเรื่อง memory ได้ตรงจุด"
+   "upsNote": "T.K. Takaishi ใส่ 100% ในเด็คเหลืองชุมชน (memory + ค้น security) — มีแล้ว 2 คราฟอีก 2, Magnadramon เพิ่มอีก 2 ให้ครบ 3, Holy Wave / Upamon ราคาถูก. Lucemon ใบที่ 2 ค่อยคราฟเมื่อเด็คนี้เติม trash ได้เร็วขึ้น. จุดอ่อนจากการจำลอง: Lv3 ราคาลง 4–5 (Salamon/BushiAgumon) ทำให้เทิร์นแรกๆ ติดขัดบ่อยกว่าสีอื่น (~1.9 เทิร์น/เกม) — T.K. ช่วยเรื่อง memory ได้ตรงจุด"
   },
   {
    "color": "Green",
