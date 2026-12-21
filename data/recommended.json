@@ -757,10 +757,6 @@
    "weak": "Zephagamon มี 1 ใบ (เด็คชุมชนใส่ 3–4), GrandGalemon 2 → ใช้สาย ALYSION ได้ยังไม่เต็ม; Blocker หลายตัวโจมตีไม่ได้/เสีย memory ตอนตี → เกมยาว ปิดช้า",
    "ups": [
     [
-     "BD3-004",
-     1
-    ],
-    [
      "BD3-005",
      2
     ],
@@ -773,7 +769,7 @@
      3
     ]
    ],
-   "upsNote": "การ์ดชุด BD-03 สาย Zephagamon ใส่ 76–94% ของเด็คดำชุมชน; ในยอดนี้รวม Zephagamon ×3 (2,400 CP) ซึ่งเป็นตัวที่เปลี่ยนเด็คนี้เป็นเด็ค meta ได้เลย (ได้ Pteromon/Galemon/Shoto เพิ่มจาก BD-03 2026-12-02, Pteromon ครบ 4 + Craniamon 2026-12-09 แล้ว)"
+   "upsNote": "การ์ดชุด BD-03 สาย Zephagamon ใส่ 76–94% ของเด็คดำชุมชน; ในยอดนี้รวม Zephagamon ×3 (2,400 CP) ซึ่งเป็นตัวที่เปลี่ยนเด็คนี้เป็นเด็ค meta ได้เลย (ได้ Pteromon/Galemon/Shoto เพิ่มจาก BD-03 2026-12-02, Galemon ครบ 4 แล้ว 2026-12-21, Pteromon ครบ 4 + Craniamon 2026-12-09 แล้ว)"
   },
   {
    "color": "Purple",
