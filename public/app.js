@@ -26,7 +26,8 @@ const state = { view: "arch", search: "", card: "", colors: new Set(), arch: "",
   srcs: parseSrc(localStorage.getItem("alysion.src")),
   metaMiss: Number(localStorage.getItem("alysion.metaMiss") ?? 0), // max copies of cards not in Alysion (-1 = any)
   metaEra: Number(localStorage.getItem("alysion.metaEra") ?? 0),   // packs ahead of the game's latest BD pack
-  metaPlace: Number(localStorage.getItem("alysion.metaPlace") ?? 0) }; // 0 = any placement, else top N
+  metaPlace: Number(localStorage.getItem("alysion.metaPlace") ?? 0), // 0 = any placement, else top N
+  mrSeason: localStorage.getItem("alysion.mrSeason") || "latest" }; // Master Rank season: "latest" | "all" | "<n>" // 0 = any placement, else top N
 
 // Exact duplicates = identical card list AND identical copy counts. Keep the newest upload of each list
 // and remember how many uploads it stands for (d.dupes). Most duplicates are the same deck re-uploaded.
@@ -41,12 +42,15 @@ function dedupeDecks(all) {
 }
 // Pool of decks for the chosen source; digimonmeta decks are filtered by missing cards / era / placement
 const latestBD = () => META?.latestBD || 0;
+const mrSeasons = () => [...new Set(SRC_DECKS.mr.map((d) => d.season).filter((s) => s != null))].sort((a, b) => a - b);
 function buildPool() {
   const meta = SRC_DECKS.meta.filter((d) =>
     (state.metaMiss < 0 || d.missCopies <= state.metaMiss) &&
     d.era <= latestBD() + state.metaEra &&
     (!state.metaPlace || (d.placeNum && d.placeNum <= state.metaPlace)));
-  ALL_DECKS = [...(state.srcs.has("alysion") ? SRC_DECKS.alysion : []), ...(state.srcs.has("mr") ? SRC_DECKS.mr : []), ...(state.srcs.has("meta") ? meta : [])];
+  const seasons = mrSeasons(), want = state.mrSeason === "latest" ? seasons.at(-1) : state.mrSeason === "all" ? null : Number(state.mrSeason);
+  const mr = want == null ? SRC_DECKS.mr : SRC_DECKS.mr.filter((d) => d.season === want);
+  ALL_DECKS = [...(state.srcs.has("alysion") ? SRC_DECKS.alysion : []), ...(state.srcs.has("mr") ? mr : []), ...(state.srcs.has("meta") ? meta : [])];
 }
 function applyDedupe() {
   buildPool();
@@ -1201,6 +1205,13 @@ function syncInputs() {
   const allOn = Object.keys(SOURCES).every((k) => state.srcs.has(k));
   document.querySelectorAll("#fSrc button").forEach((b) => b.classList.toggle("on", b.dataset.s === "all" ? allOn : !allOn && state.srcs.has(b.dataset.s)));
   $("#metaOpts").hidden = !state.srcs.has("meta");
+  $("#mrOpts").hidden = !state.srcs.has("mr");
+  { const ss = mrSeasons(), cnt = (s) => SRC_DECKS.mr.filter((d) => d.season === s).length;
+    if (state.mrSeason !== "latest" && state.mrSeason !== "all" && !ss.includes(Number(state.mrSeason))) state.mrSeason = "latest";
+    $("#fMrSeason").innerHTML = [`<option value="latest">ซีซันล่าสุด${ss.length ? ` (S${ss.at(-1)} · ${cnt(ss.at(-1))} เด็ค)` : ""}</option>`,
+      ...ss.map((s) => `<option value="${s}">ซีซัน ${s} (${cnt(s)} เด็ค)</option>`),
+      `<option value="all">ทุกซีซัน (${SRC_DECKS.mr.length} เด็ค)</option>`].join("");
+    $("#fMrSeason").value = state.mrSeason; }
   $("#fMiss").value = state.metaMiss; $("#fPlace").value = state.metaPlace;
   $("#fEra").innerHTML = [0, 1, 2, 3].filter((k) => !META || k <= (META.ahead ?? 3)).map((k) =>
     `<option value="${k}">${k ? `+${k} ซอง (ถึง BT${latestBD() + k})` : `ปัจจุบัน (ถึง BT${latestBD()} = BD-0${latestBD()})`}</option>`).join("");
@@ -1456,6 +1467,7 @@ $("#fSrc").addEventListener("click", (e) => {
 });
 for (const [id, key] of [["#fMiss", "metaMiss"], ["#fEra", "metaEra"], ["#fPlace", "metaPlace"]])
   $(id).addEventListener("change", (e) => { state[key] = Number(e.target.value); localStorage.setItem("alysion." + key, state[key]); applyDedupe(); syncInputs(); render(); });
+$("#fMrSeason").addEventListener("change", (e) => { state.mrSeason = e.target.value; localStorage.setItem("alysion.mrSeason", state.mrSeason); state.arch = ""; applyDedupe(); syncInputs(); render(); });
 $("#fDedupe").addEventListener("change", (e) => {
   state.dedupe = e.target.checked; localStorage.setItem("alysion.dedupe", state.dedupe ? "1" : "0");
   applyDedupe(); render();

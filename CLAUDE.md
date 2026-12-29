@@ -139,6 +139,9 @@ Shortcut บน Desktop: `Deck Analyzer.lnk` → `wscript "Open Deck Analyzer.vb
     ถ้า digimoncard.io เปลี่ยนตามเมื่อไหร่ต้องลบ `MR_RENUMBER` (เช็ก: เด็คดำ Andromon ต้องได้ BD2-006)
     · `data/cards.json` ในเครื่องอาจเก่า (ไม่ commit) — รัน `node sync.mjs` ก่อนเชื่อชื่อการ์ดจากรหัส
 - 178 เด็คแรก (2026-12-04) มาจาก export เก่าที่ไม่มีวันที่ (`date: null`)
+- **ตัวกรองซีซัน (2026-12-29)**: Filter → ใต้ปุ่มแหล่งเด็ค มี select "ซีซัน Master Rank" (`#mrOpts`, โชว์เมื่อเปิด Master Rank) ค่าเริ่ม **ซีซันล่าสุด**
+  (`alysion.mrSeason` = latest/all/<n>, กรองใน `buildPool`) มีผลทุกแท็บที่ใช้เด็ค · `tools/pool.js` ใช้ทุกซีซัน แต่ซีซันเก่าน้ำหนักลดครึ่งต่อซีซัน (ล่าสุด 1.3, ก่อนหน้า 0.65)
+  · ณ 2026-12-29 มีแต่ S1 (398 เด็ค)
 - หน้าเว็บ (2026-12-04): ปุ่มแหล่งเด็ค **Alysion / Master Rank / digimonmeta เลือกได้หลายอัน** (toggle, ต้องเหลืออย่างน้อย 1) + ปุ่ม **ทั้งหมด**
   (ตอนเปิดทั้งหมดแล้วกดแหล่งเดียว = เหลือแหล่งนั้นแหล่งเดียว)
   - deploy.yml ใส่ `?v=<commit>` ให้ app.js/style.css ใน index.html — Pages cache 10 นาที เคยเจอ index.html ใหม่ + app.js เก่า → "undefined" + ปุ่ม Master Rank โชว์ 1140 เด็ค

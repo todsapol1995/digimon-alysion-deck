@@ -5,7 +5,8 @@
 //
 // How the two sources are combined (agreed with the user 2026-11-30):
 // - Tournament decks are used only when EVERY card exists in Alysion (no stand-ins for missing cards).
-// - Weight per deck: Master Rank 1.3 (in-game decks that reached the top rank — weighted highest, user 2026-12-04);
+// - Weight per deck: Master Rank 1.3 (in-game decks that reached the top rank — weighted highest, user 2026-12-04;
+//   older seasons halved per season back: latest 1.3, previous 0.65, … — user 2026-12-29);
 //   tournament 1st place 1.0, top 4 0.8, other placings 0.6; Alysion community deck 0.7.
 // - Alysion-only cards (BD-xx / SD-xx ids) can never appear in a paper deck, so their play rate is computed
 //   from in-game decks only (Alysion community + Master Rank). Every other card uses every source.
@@ -31,7 +32,10 @@ module.exports = function pool(P = ".", opts = {}) {
 
   const all = [];
   if (use.has("alysion")) for (const d of (Array.isArray(D) ? D : D.decks)) all.push({ id: d.id, name: d.name, src: "alysion", w: 0.7, t: d.publishedAt || 0, cards: capCards(d.cards) });
-  if (use.has("mr")) for (const d of R.decks || []) all.push({ id: "mr" + d.id, name: `${d.name} [Master Rank]`, src: "mr", w: 1.3, t: Date.parse(d.date) || 0, cards: capCards(d.cards) });
+  // Older Master Rank seasons count less (user 2026-12-29): 1.3 for the latest season, halved per season back
+  const mrLatest = Math.max(0, ...(R.decks || []).map((d) => d.season || 0));
+  const mrW = (d) => 1.3 * 0.5 ** Math.max(0, mrLatest - (d.season || mrLatest));
+  if (use.has("mr")) for (const d of R.decks || []) all.push({ id: "mr" + d.id, name: `${d.name} [Master Rank S${d.season ?? "?"}]`, src: "mr", w: mrW(d), t: Date.parse(d.date) || 0, cards: capCards(d.cards) });
   if (use.has("meta")) for (const d of M.decks || []) {
     if (!Object.keys(d.cards).every((id) => C[id])) continue; // 100% Alysion cards only
     all.push({ id: d.id, name: `${d.name} [${d.place} ${d.tournament}]`, src: "meta", w: metaWeight(d.placeNum), t: Date.parse(d.date) || 0, cards: capCards(d.cards) });
