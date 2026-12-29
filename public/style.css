@@ -422,3 +422,8 @@ body.readonly .craftinputs input { pointer-events: none; background: transparent
 .fold.closed > .chead2 { margin-bottom: 0; }
 .needpack { border-top: 1px solid var(--line); padding: 8px 0 2px; }
 .needpack:first-child { border-top: 0; }
+
+.mrmobile { margin-top: 6px; }
+.mrmobile summary { cursor: pointer; }
+.mrmobile ol { padding-left: 18px; margin: 6px 0; }
+.mrmobile code { background: rgba(255,255,255,.08); padding: 0 4px; border-radius: 4px; }

@@ -1364,6 +1364,18 @@ fetch("masterrank-bookmarklet.js").then((r) => (r.ok ? r.text() : "")).then((cod
   const app = location.origin + location.pathname.replace(/index\.html$/, "");
   a.href = "javascript:" + encodeURIComponent(code.replace('"__APP__"', JSON.stringify(app)));
 }).catch(() => {});
+$("#mrCopyCode")?.addEventListener("click", async () => {
+  const code = $("#mrBookmarklet")?.getAttribute("href") || "";
+  const msg = $("#mrCopyMsg");
+  if (!code.startsWith("javascript:")) { msg.textContent = "ยังโหลดโค้ดไม่เสร็จ ลองใหม่อีกครั้ง"; return; }
+  let ok = false;
+  try { await navigator.clipboard.writeText(code); ok = true; } catch {
+    const ta = document.createElement("textarea"); ta.value = code; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, code.length);
+    try { ok = document.execCommand("copy"); } catch {} ta.remove();
+  }
+  msg.textContent = ok ? "คัดลอกแล้ว ✓ ไปวางในช่อง URL ของบุ๊กมาร์ก" : "คัดลอกไม่ได้ — ลองกดค้างที่ปุ่ม 👑 ด้านบนแล้วเลือกคัดลอกลิงก์";
+});
 $("#mrBookmarklet")?.addEventListener("click", (e) => { e.preventDefault(); alert("ลากปุ่มนี้ไปวางที่แถบ Bookmark (Ctrl+Shift+B ถ้ายังไม่เห็นแถบ)\nแล้วกดปุ่มนั้นตอนเปิดหน้า Master Rank ของ digimoncard.io"); });
 
 $("#editBtn").addEventListener("click", async () => {

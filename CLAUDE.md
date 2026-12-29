@@ -130,6 +130,7 @@ Shortcut บน Desktop: `Deck Analyzer.lnk` → `wscript "Open Deck Analyzer.vb
     - **ไม่ใช้ postMessage/window.opener**: digimoncard.io อาจส่ง `Cross-Origin-Opener-Policy: same-origin` ซึ่งตัดการเชื่อมแท็บ
     - ลิงก์ข้อมูลใครก็สร้างได้ → ต้องตรวจทุก field + ต้องกดยืนยันก่อนบันทึกเสมอ; บน localhost ได้ปุ่มดาวน์โหลดไฟล์แทน (ใช้กับ importer)
     - แก้ bookmarklet แล้วผู้ใช้ต้องลากปุ่มไปวางใหม่ (โค้ดอยู่ใน bookmark)
+    - **มือถือ (2026-12-29)**: ในกล่องเดียวกันมี "📱 ใช้ในมือถือ" + ปุ่ม `#mrCopyCode` คัดลอก `javascript:` ของปุ่ม 👑 ไปวางเป็น URL บุ๊กมาร์กเอง (iPhone Safari กดจาก Bookmarks; Android Chrome ต้องพิมพ์ชื่อบุ๊กมาร์กในช่อง URL) — ยังไม่ได้ยืนยันบนมือถือจริง
 - เด็ค: `{ id (deck_num), name, url, pilot, season, date, code (Alysion deck code), cp (Synthesis CP), colors, cards (main+egg, รหัสแบบ alysioncards), egg: [ids], side, addedAt }`
 - รหัสการ์ด digimoncard.io → alysioncards: `BD04-07` → `BD4-007`, `SD02-03` → `SD2-03` (`toAlysionId` ใน importer); ชื่อบางใบต่างกัน (SD1-07 = "Crimson Impale" vs "Burning Drive")
   - **alysioncards เปลี่ยนเลข BD-02 สามใบ** ให้ตรงกับเลขที่พิมพ์บนการ์ด (เห็นครั้งแรกราว 2026-12-04, ย้ายข้อมูล 2026-12-08):
