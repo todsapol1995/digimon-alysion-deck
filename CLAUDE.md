@@ -130,7 +130,7 @@ Shortcut บน Desktop: `Deck Analyzer.lnk` → `wscript "Open Deck Analyzer.vb
     - **ไม่ใช้ postMessage/window.opener**: digimoncard.io อาจส่ง `Cross-Origin-Opener-Policy: same-origin` ซึ่งตัดการเชื่อมแท็บ
     - ลิงก์ข้อมูลใครก็สร้างได้ → ต้องตรวจทุก field + ต้องกดยืนยันก่อนบันทึกเสมอ; บน localhost ได้ปุ่มดาวน์โหลดไฟล์แทน (ใช้กับ importer)
     - แก้ bookmarklet แล้วผู้ใช้ต้องลากปุ่มไปวางใหม่ (โค้ดอยู่ใน bookmark)
-    - **มือถือ (2026-12-29)**: ในกล่องเดียวกันมี "📱 ใช้ในมือถือ" + ปุ่ม `#mrCopyCode` คัดลอก `javascript:` ของปุ่ม 👑 ไปวางเป็น URL บุ๊กมาร์กเอง (iPhone Safari กดจาก Bookmarks; Android Chrome ต้องพิมพ์ชื่อบุ๊กมาร์กในช่อง URL) — ยังไม่ได้ยืนยันบนมือถือจริง
+    - **มือถือ (2026-12-29)**: ในกล่องเดียวกันมี "📱 ใช้ในมือถือ" + ปุ่ม `#mrCopyCode` คัดลอก `javascript:` ของปุ่ม 👑 ไปวางเป็น URL บุ๊กมาร์กเอง (iPhone Safari กดจาก Bookmarks; Android Chrome ต้องพิมพ์ชื่อบุ๊กมาร์กในช่อง URL) — **ใช้ได้บน iPhone แล้ว** (ผู้ใช้ทดสอบ 2026-12-29: +124 เด็ค); Android ยังไม่ได้ลอง
 - เด็ค: `{ id (deck_num), name, url, pilot, season, date, code (Alysion deck code), cp (Synthesis CP), colors, cards (main+egg, รหัสแบบ alysioncards), egg: [ids], side, addedAt }`
 - รหัสการ์ด digimoncard.io → alysioncards: `BD04-07` → `BD4-007`, `SD02-03` → `SD2-03` (`toAlysionId` ใน importer); ชื่อบางใบต่างกัน (SD1-07 = "Crimson Impale" vs "Burning Drive")
   - **alysioncards เปลี่ยนเลข BD-02 สามใบ** ให้ตรงกับเลขที่พิมพ์บนการ์ด (เห็นครั้งแรกราว 2026-12-04, ย้ายข้อมูล 2026-12-08):
@@ -141,7 +141,7 @@ Shortcut บน Desktop: `Deck Analyzer.lnk` → `wscript "Open Deck Analyzer.vb
 - 178 เด็คแรก (2026-12-04) มาจาก export เก่าที่ไม่มีวันที่ (`date: null`)
 - **ตัวกรองซีซัน (2026-12-29)**: Filter → ใต้ปุ่มแหล่งเด็ค มี select "ซีซัน Master Rank" (`#mrOpts`, โชว์เมื่อเปิด Master Rank) ค่าเริ่ม **ซีซันล่าสุด**
   (`alysion.mrSeason` = latest/all/<n>, กรองใน `buildPool`) มีผลทุกแท็บที่ใช้เด็ค · `tools/pool.js` ใช้ทุกซีซัน แต่ซีซันเก่าน้ำหนักลดครึ่งต่อซีซัน (ล่าสุด 1.3, ก่อนหน้า 0.65)
-  · ณ 2026-12-29 มีแต่ S1 (398 เด็ค)
+  · ณ 2026-12-29: 522 เด็ค (S1 412, S2 110)
 - หน้าเว็บ (2026-12-04): ปุ่มแหล่งเด็ค **Alysion / Master Rank / digimonmeta เลือกได้หลายอัน** (toggle, ต้องเหลืออย่างน้อย 1) + ปุ่ม **ทั้งหมด**
   (ตอนเปิดทั้งหมดแล้วกดแหล่งเดียว = เหลือแหล่งนั้นแหล่งเดียว)
   - deploy.yml ใส่ `?v=<commit>` ให้ app.js/style.css ใน index.html — Pages cache 10 นาที เคยเจอ index.html ใหม่ + app.js เก่า → "undefined" + ปุ่ม Master Rank โชว์ 1140 เด็ค
