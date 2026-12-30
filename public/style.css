@@ -427,3 +427,15 @@ body.readonly .craftinputs input { pointer-events: none; background: transparent
 .mrmobile summary { cursor: pointer; }
 .mrmobile ol { padding-left: 18px; margin: 6px 0; }
 .mrmobile code { background: rgba(255,255,255,.08); padding: 0 4px; border-radius: 4px; }
+
+.craftpick { margin: 8px 0; border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; }
+.craftpick > summary { cursor: pointer; font-weight: 600; }
+.cplist { display: grid; gap: 4px; margin: 6px 0; }
+.cprow { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 3px 6px; border-radius: 6px; }
+.cprow.on { background: rgba(80, 180, 120, .15); }
+.cpname { min-width: 0; overflow-wrap: anywhere; }
+.cpstep { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.cpstep b { min-width: 1.2em; text-align: center; }
+.cpbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.cpsave:disabled { opacity: .5; cursor: default; }
+.craftpick button { width: auto; flex: 0 0 auto; margin: 0; }

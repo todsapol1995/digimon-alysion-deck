@@ -744,6 +744,41 @@ function collNear(root, colors) {
 const collArchOpen = new Set();
 const missTile = (m) => `<div class="tile"><div class="timg">${imgTag(m.c)}<span class="tcopies miss">ขาด ×${m.n}</span>${stapleBadge(m.c.id, "tstaple")}</div>
   <div class="sname">${m.c.notInGame ? `<span class="muted">ยังไม่มีในเกม</span>` : `${esc(m.c.name)}`} <span class="muted">${esc(m.c.rarity || "")} · ${esc(m.c.pack || "")}${craftOf(m.c) && colorEntered(m.c) ? ` · ${fmtPrice(m.c, m.n)}` : ""}</span></div></div>`;
+// "ได้แล้ว" picker under a deck's missing cards (user 2026-12-30): pick how many of each missing card you crafted /
+// bought in the game (0 … missing, card by card, P cards too), then save them all to the collection at once.
+function craftPicker(missing) {
+  const list = missing.filter((m) => !m.c.notInGame && owned(m.c.id) < MAX_COPIES)
+    .map((m) => ({ ...m, max: Math.min(m.n, MAX_COPIES - owned(m.c.id)) })).filter((m) => m.max > 0);
+  if (!list.length) return "";
+  return `<details class="craftpick"><summary>✅ บันทึกการ์ดที่คราฟ/แลกมาแล้ว</summary>
+    <p class="muted small">เลือกจำนวนที่ได้มาของแต่ละใบ แล้วกดบันทึกทีเดียว${ONLINE && !ghToken() ? " — <b>ต้องเปิดโหมดแก้ไข 🔒 ก่อน</b>" : ""}</p>
+    <div class="cplist">${list.map((m) => `<div class="cprow" data-id="${esc(m.c.id)}" data-max="${m.max}">
+      <span class="cpname">${esc(m.c.name)} <span class="muted small">${esc(m.c.id)} · ${esc(m.c.rarity || "")}${craftOf(m.c) ? ` · ${fmtPrice(m.c)}/ใบ` : ""}</span></span>
+      <span class="cpstep"><button type="button" class="ghost small" data-d="-1">−</button><b>0</b><span class="muted small">/${m.max}</span><button type="button" class="ghost small" data-d="1">+</button></span></div>`).join("")}</div>
+    <div class="cpbar"><button type="button" class="ghost small cpall">เลือกทั้งหมด</button> <button type="button" class="ghost small cpnone">ล้าง</button>
+      <span class="cptotal muted small"></span> <button type="button" class="cpsave" disabled>บันทึกว่าได้แล้ว</button></div></details>`;
+}
+document.addEventListener("click", (e) => {
+  const box = e.target.closest(".craftpick"); if (!box) return;
+  const rows = [...box.querySelectorAll(".cprow")];
+  const get = (r) => Number(r.querySelector(".cpstep b").textContent);
+  const set = (r, v) => { r.querySelector(".cpstep b").textContent = Math.max(0, Math.min(Number(r.dataset.max), v)); r.classList.toggle("on", get(r) > 0); };
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.d) set(b.closest(".cprow"), get(b.closest(".cprow")) + Number(b.dataset.d));
+  else if (b.classList.contains("cpall")) rows.forEach((r) => set(r, Number(r.dataset.max)));
+  else if (b.classList.contains("cpnone")) rows.forEach((r) => set(r, 0));
+  else if (b.classList.contains("cpsave")) {
+    if (ONLINE && !ghToken()) { alert("เปิดโหมดแก้ไข 🔒 ก่อน แล้วค่อยกดบันทึก"); return; }
+    const picked = rows.filter((r) => get(r) > 0);
+    for (const r of picked) setOwned(r.dataset.id, owned(r.dataset.id) + get(r));
+    collMsg(`เพิ่ม ${picked.reduce((s, r) => s + get(r), 0)} ใบเข้าคอลเลกชันแล้ว — กำลังบันทึก…`);
+    renderCollection(); return;
+  }
+  const sel = rows.filter((r) => get(r) > 0).map((r) => ({ c: CARDS[r.dataset.id], n: get(r) }));
+  const n = sel.reduce((s, x) => s + x.n, 0), t = craftTotal(sel);
+  box.querySelector(".cptotal").innerHTML = n ? `เลือก ${n} ใบ${hasCraft() ? ` · ${fmtCraft(t)}` : ""}` : "";
+  box.querySelector(".cpsave").disabled = !n;
+});
 // One deck as an expandable row showing the cards you're missing
 function nearDeckRow(d, c, showArch) {
   const det = document.createElement("details");
@@ -755,6 +790,7 @@ function nearDeckRow(d, c, showArch) {
     <a href="${esc(deckLink(d))}" target="_blank" rel="noopener" class="muted small">ต้นฉบับ ↗</a></summary>
     ${packBreakdown(c.missing)}
     <div class="tgrid">${c.missing.map(missTile).join("") || `<p class="muted">ครบทุกใบแล้ว 🎉</p>`}</div>
+    ${craftPicker(c.missing)}
     <details class="fulldeck"><summary>ดูการ์ดทั้งเด็ค (${d.total} ใบ)</summary><div class="dgrid"></div></details>`;
   // Whole list, drawn the first time it is opened: owned copies vs copies the deck runs
   const full = det.querySelector(".fulldeck");
